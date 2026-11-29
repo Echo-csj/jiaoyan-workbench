@@ -348,6 +348,50 @@ body:not(.refs-open) .refsec{display:none}
 .repfold>summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:12.5px;color:var(--gold-lit)}
 .repfold>summary::-webkit-details-marker{display:none}
 @media(max-width:768px){.daystrip{grid-template-columns:repeat(4,1fr)}.weekrow{grid-template-columns:1fr}}
+
+/* ---- v4 依据与事件 ---- */
+.basisbar{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 13px;margin-top:10px;border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:var(--radius);background:var(--panel);font-size:11px;color:var(--text-2);line-height:1.7}
+.basisbar b{color:var(--gold-lit);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.v4bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:9px 12px;margin-bottom:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);font-size:11px;color:var(--text-2)}
+.v4bar b{font-family:var(--mono);color:var(--gold);font-size:12px}
+.v4bar .warn{color:var(--red-lit)}
+.filterbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:11px}
+.filterbar select,.filterbar input{background:var(--panel-2);border:1px solid var(--line-strong);color:var(--text);border-radius:5px;padding:5px 8px;font-size:11px;font-family:var(--sans);max-width:190px}
+.filterbar input{min-width:200px}
+.badge{display:inline-block;font-family:var(--mono);font-size:9px;padding:1px 5px;border-radius:3px;border:1px solid var(--line-strong);color:var(--text-2);white-space:nowrap}
+.badge.A{border-color:var(--qing);color:var(--qing)}
+.badge.B{border-color:var(--gold);color:var(--gold-lit)}
+.badge.C{border-color:var(--red);color:var(--red-lit);background:var(--red-soft)}
+.badge.hi{border-color:var(--red);color:var(--red-lit)}
+.badge.push{border-color:var(--line-strong);color:var(--text-3)}
+.cygroup{border:1px solid var(--line);border-radius:6px;margin-bottom:10px;overflow:hidden}
+.cygroup>summary{cursor:pointer;list-style:none;padding:9px 12px;background:var(--panel-2);font-family:var(--serif);font-size:12.5px;color:var(--gold-lit)}
+.cygroup>summary::-webkit-details-marker{display:none}
+.cytable{width:100%;border-collapse:collapse;font-size:11px}
+.cytable th{text-align:left;padding:7px 9px;background:var(--panel);color:var(--text-3);font-family:var(--mono);font-size:9.5px;font-weight:400;border-bottom:1px solid var(--line)}
+.cytable td{padding:8px 9px;border-bottom:1px solid var(--line);color:var(--text-2);vertical-align:top;line-height:1.65}
+.cytable td.t{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap}
+.cytable td.done{color:var(--text-3);text-decoration:line-through}
+.calgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.calmonth{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:11px}
+.calmonth h5{font-family:var(--serif);font-size:12.5px;color:var(--gold-lit);margin-bottom:8px;font-weight:500}
+.ev2{border-top:1px solid var(--line);padding:8px 0;font-size:11px;line-height:1.7}
+.ev2:first-of-type{border-top:0}
+.ev2 .eh{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.ev2 .en2{color:var(--text);font-size:11.5px}
+.ev2 .em{color:var(--text-3);font-size:10px;margin-top:3px;line-height:1.7}
+.ev2 .ea{color:var(--text-2);margin-top:4px;padding-left:8px;border-left:2px solid var(--line-strong);font-size:10.5px}
+.ev2 .eops{margin-top:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ev2 .eops input{background:var(--panel-2);border:1px solid var(--line-strong);color:var(--text);border-radius:4px;padding:3px 6px;font-size:10px;font-family:var(--mono)}
+.weekrow2{margin-bottom:9px;border:1px solid var(--line);border-radius:6px;padding:9px 11px;background:var(--panel)}
+.weekrow2 .wh{font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:5px}
+.drvcard{border-left:2px solid var(--line-strong);padding:8px 11px;margin-bottom:7px;background:var(--panel-2);font-size:11px;color:var(--text-2);line-height:1.7}
+.drvcard.hot{border-left-color:var(--red);background:var(--red-soft)}
+.drvcard b{color:var(--text)}
+.drvcard .dk{font-family:var(--mono);font-size:9.5px;color:var(--text-3)}
+.mini{font-size:10px;color:var(--text-3);line-height:1.8}
+@media(max-width:1024px){.calgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.calgrid{grid-template-columns:1fr}.filterbar input{min-width:100%}}
 </style>
 </head>
 <body class="supervisor-page" data-view="supervisor">
@@ -379,6 +423,12 @@ body:not(.refs-open) .refsec{display:none}
     <a href="#m9" class="mgr-only"><i>09</i>下发任务</a>
     <a href="#m10" class="mgr-only"><i>10</i>反馈复核</a>
     <a href="#m12" class="mgr-only"><i>12</i>日 / 周反馈</a>
+    <div class="navgrp">依据与事件 · 2027</div>
+    <a href="#m13"><i>13</i>周期台账</a>
+    <a href="#m14"><i>14</i>事件日历</a>
+    <a href="#m15"><i>15</i>驱动任务</a>
+    <a href="#m16"><i>16</i>口径校准</a>
+
     <div class="navgrp mgr-only">参考资料</div>
     <a href="#m3" class="mgr-only"><i>03</i>周度五日</a>
     <a href="#m4" class="mgr-only"><i>04</i>月度节点</a>
@@ -406,6 +456,7 @@ body:not(.refs-open) .refsec{display:none}
     <p id="heroDesc">今日要事已置顶；周月季节点、分档标准与口径设置收在下方参考资料。</p>
     <div class="motto">教研的价值不在于把流程做齐，而在于把「学生为什么没学会」追问到可改进的那一步。</div>
     <div class="crumb">季度定目标 <span>→</span> 月度定节点 <span>→</span> 周度定重点 <span>→</span> 每天做留痕</div>
+    <div class="basisbar"><b>时间基准</b><span>新模块（13–16）以 <b>2027 自然年 1–12 月</b> 为主轴：校历 46 条事件按原表日期落位，岗位职责 12 / 3 / 6 / 9 月底按自然季度验收。现有财年视图仍为「27财年 2026.3–2027.2」推排，<b>标注待校准、不删除</b>。</span></div>
     <div class="todaybar" id="todaybar"></div>
   </div>
 
@@ -661,6 +712,54 @@ body:not(.refs-open) .refsec{display:none}
       <h4>未完成事项 <small>缺反馈日 + 当日未完成清单</small></h4>
       <div id="undoneList"></div>
     </div>
+  </section>
+
+  <section id="m13">
+    <div class="sec-hd"><span class="no">13 / 台账</span><h3>岗位职责周期台账</h3><span class="desc">2027 自然年 · 原表原文时点 · 按角色自动分流</span></div>
+    <div class="card">
+      <div class="v4bar" id="cyStat"></div>
+      <div class="filterbar">
+        <select id="cyDim"></select><select id="cyKind"></select>
+        <input id="cyText" placeholder="搜索职责项 / 说明 / 时间周期"><button class="btn sm ghost" id="cyReset" type="button">重置</button>
+      </div>
+      <div id="cyList"></div>
+      <div class="mini" style="margin-top:10px">「时间周期」「说明/要求」为 .xls 原文；「触发规则」是工作台为生成待办而做的解析，非原表字段，已标「推排」。勾选仅留痕，不改变原表内容。</div>
+    </div>
+  </section>
+
+  <section id="m14">
+    <div class="sec-hd"><span class="no">14 / 日历</span><h3>2027 教学事件日历</h3><span class="desc">46 条事件 · A 已官宣 / B / C 待官宣 · 月 / 周视图</span></div>
+    <div class="card">
+      <div class="v4bar" id="calStat"></div>
+      <div class="filterbar">
+        <select id="calMonth"></select><select id="calCat"></select><select id="calCert"></select><select id="calOwner"></select>
+        <input id="calText" placeholder="搜索事件 / 联动动作 / 依据来源">
+        <button class="btn sm ghost" id="calView" type="button">切到周视图</button>
+        <button class="btn sm ghost" id="calReset" type="button">重置</button>
+      </div>
+      <div id="calList"></div>
+      <div class="mini" id="calRule" style="margin-top:11px"></div>
+    </div>
+  </section>
+
+  <section id="m15">
+    <div class="sec-hd"><span class="no">15 / 驱动</span><h3>事件驱动任务与提醒</h3><span class="desc">周期规则 + 事件窗口 · 按角色自动分流 · C 类仅参考</span></div>
+    <div class="card"><div class="v4bar" id="drvStat"></div><h4>即将触发 <small>周期规则 6 条 + 事件窗口 8 条 · 日期按运行时推算</small></h4><div id="drvNow"></div></div>
+    <div class="card" style="margin-top:12px"><h4>全年驱动规则表 <small>按角色自动分流 · 标「推排」者为工作台解析</small></h4><div id="drvRules"></div></div>
+    <div class="card" style="margin-top:12px">
+      <h4>接入现有「时间口径」事件设置</h4>
+      <p class="mini" style="margin:6px 0 9px">现有「07 时间口径」里的事件由你手工录入，并驱动今日应办的考前 2 个月 / 考前 2 周 / 考后 1 周窗口。可把校历中 <b>A / B 类</b>确定事件一次性写入该设置（<b>C 类待官宣不写入</b>）；写入后现有窗口提醒也会对真实事件生效。此操作需你手动点击，不自动改动已有事件。</p>
+      <button class="btn sm" id="syncEvents" type="button">同步 A / B 类事件到现有设置</button>
+    </div>
+  </section>
+
+  <section id="m16">
+    <div class="sec-hd"><span class="no">16 / 口径</span><h3>口径校准与待确认</h3><span class="desc">时间基准 / 确定性 / 责任组映射 / 原文冲突</span></div>
+    <div class="card"><h4>时间基准</h4><div id="basisBody"></div></div>
+    <div class="card" style="margin-top:12px"><h4>确定性口径</h4><div id="certBody"></div></div>
+    <div class="card" style="margin-top:12px"><h4>责任项目组 → 角色映射 <small>此项为本次推排，非原表明文</small></h4><div id="mapBody"></div></div>
+    <div class="card" style="margin-top:12px"><h4>待确认项 <small>原表写法不统一 / 未释义</small></h4><div id="todoBody"></div></div>
+    <div class="card" style="margin-top:12px"><h4>学期节奏 <small>校历原文</small></h4><div id="phaseBody"></div></div>
   </section>
 
   <footer>
@@ -1289,7 +1388,200 @@ body:not(.refs-open) .refsec{display:none}
     }).join('');
   }
 
-  function renderAll(){renderBar();renderToday();renderMetrics();renderWeek();renderDaily();renderEvents();renderStatic();renderGrade();renderBasisOpts();renderDispatch();renderFeedback();renderSup();renderFocus();renderAlerts();fillSelects();renderView()}
+  var CAL_EVENTS=[{"row":3,"no":1,"start":"2027-01-01","end":"2027-01-03","when":"周五至周日","days":"3","term":"秋季学期末","cat":"法定节假日","name":"元旦放假3天","stage":"全学段","cert":"A","level":"中","action":"假期短训与体验课；排课组提前排3天假日课表；客服部节前回访","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":"与寒假不重叠"},{"row":4,"no":2,"start":"2027-01-09","end":"2027-01-11","when":"周六至周一","days":"3","term":"秋季学期末","cat":"考试","name":"江苏高中学业水平合格性考试·信息技术机考","stage":"高中","cert":"A","level":"中","action":"合格考冲刺小班与答疑；大考备考组出机考专项讲义","owner":"大考备考组","source":"江苏省教育考试院2027年合格性考试安排","note":""},{"row":5,"no":3,"start":"2027-01-16","end":"2027-01-18","when":"周六至周一","days":"3","term":"秋季学期末","cat":"考试","name":"合格考笔试（语数外政史地物化生）","stage":"高中","cert":"A","level":"高","action":"高一高二合格考冲刺班结课；预警组筛未达标学生转寒假补强","owner":"大考备考组","source":"江苏省教育考试院2027年合格性考试安排","note":""},{"row":6,"no":4,"start":"2027-01-19","end":"2027-01-22","when":"周二至周五","days":"4","term":"秋季学期末","cat":"考试","name":"中小学期末考试","stage":"全学段","cert":"B","level":"高","action":"期末冲刺班结课并出具学情诊断报告；预警组输出寒假补强名单","owner":"预警组","source":"无锡与常州2026-2027学年第一学期校历","note":"徐州以本校通知为准"},{"row":7,"no":5,"start":"2027-01-26","end":"2027-01-26","when":"周二","days":"1","term":"秋季学期末","cat":"学期节点","name":"学期结束与散学典礼","stage":"全学段","cert":"A","level":"中","action":"寒假班开班前最后转化窗口；客服部集中外呼与到店测评","owner":"客服部","source":"江苏多地市教育局2026-2027学年第一学期校历","note":""},{"row":8,"no":6,"start":"2027-01-27","end":"2027-01-27","when":"周三","days":"1","term":"寒假","cat":"学期节点","name":"寒假开始","stage":"全学段","cert":"A","level":"高","action":"寒假班开课（1/27–2/21）；排课组按4周排课；讲义检查组完成寒假讲义核验","owner":"排课组","source":"徐州市教育局2026-2027学年第一学期校历","note":""},{"row":9,"no":7,"start":"2027-01-31","end":"2027-01-31","when":"周日","days":"1","term":"寒假","cat":"法定节假日","name":"春节调休上班日（机关单位）","stage":"全学段","cert":"A","level":"低","action":"教职工排班核对；学生仍在寒假；不安排面授","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":10,"no":8,"start":"2027-02-05","end":"2027-02-13","when":"周五至周六","days":"9","term":"寒假","cat":"法定节假日","name":"春节放假9天（除夕至正月初八）","stage":"全学段","cert":"A","level":"高","action":"校区停课与调课预案；提前发调课通知；保留线上答疑与作业打卡","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":"寒假班需扣除9天或顺延"},{"row":11,"no":9,"start":"2027-02-14","end":"2027-02-14","when":"周日","days":"1","term":"寒假","cat":"法定节假日","name":"春节调休上班日","stage":"全学段","cert":"A","level":"低","action":"教职工返岗；春季班续报与课表终稿","owner":"客服部","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":12,"no":10,"start":"2027-02-21","end":"2027-02-21","when":"周日","days":"1","term":"寒假","cat":"学期节点","name":"寒假结束与春季报到注册","stage":"全学段","cert":"B","level":"中","action":"新生组做插班测评与分班；客服部续报收口","owner":"新生组","source":"江苏省2026-2027学年第二学期校历","note":""},{"row":13,"no":11,"start":"2027-02-22","end":"2027-02-22","when":"周一","days":"1","term":"春季学期","cat":"学期节点","name":"春季学期正式开学与行课","stage":"全学段","cert":"B","level":"高","action":"春季班开课；教学部核对公校教学进度并同步调整讲义","owner":"教学部","source":"江苏省2026-2027学年第二学期校历","note":"本学期在校约89天"},{"row":14,"no":12,"start":"2027-03-01","end":"2027-03-31","when":"月度窗口","days":"31","term":"春季学期","cat":"升学","name":"中考报名·高三一模·高考政策发布","stage":"初三与高三","cert":"C","level":"中","action":"中高考政策讲座与一模诊断；大考备考组启动冲刺产品","owner":"大考备考组","source":"参考2026-2027学年江苏高考每月大事记","note":"具体日期待官宣"},{"row":15,"no":13,"start":"2027-03-31","end":"2027-04-02","when":"周三至周五","days":"3","term":"春季学期","cat":"假期","name":"春假（预估；仅义务教育）","stage":"义务教育","cert":"C","level":"中","action":"与清明连休6天；排短期集训与研学营；排课组提前锁教师档期","owner":"排课组","source":"江苏省2026-2027学年第二学期周历（预估）","note":"徐州部分渠道口径为4/1–4/3"},{"row":16,"no":14,"start":"2027-04-03","end":"2027-04-05","when":"周六至周一","days":"3","term":"春季学期","cat":"法定节假日","name":"清明节放假3天","stage":"全学段","cert":"A","level":"中","action":"与春假连休形成6天小长假；主推短训营与体验课","owner":"新生组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":17,"no":15,"start":"2027-04-01","end":"2027-04-30","when":"月度窗口","days":"30","term":"春季学期","cat":"校园活动","name":"春季运动会·体育中考·英语听力口语考试","stage":"初中与全学段","cert":"C","level":"中","action":"体育中考期间文化课不停；加排初三文化课冲刺并做考后转化","owner":"大考备考组","source":"参考2027届中考时间轴","note":"各地时间不一"},{"row":18,"no":16,"start":"2027-04-19","end":"2027-04-30","when":"第9至10周","days":"12","term":"春季学期","cat":"考试","name":"初三一模与中小学期中考试（预估）","stage":"全学段","cert":"C","level":"高","action":"期中复习短课与测评转化；预警组出期中预警名单与家长会约谈","owner":"预警组","source":"江苏省2026-2027学年第二学期周历（预估）","note":""},{"row":19,"no":17,"start":"2027-05-01","end":"2027-05-05","when":"周六至周三","days":"5","term":"春季学期","cat":"法定节假日","name":"劳动节放假5天","stage":"全学段","cert":"A","level":"高","action":"5天假期主推短训营与体验课与转介绍；新生组主抓线索转化","owner":"新生组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":20,"no":18,"start":"2027-05-08","end":"2027-05-08","when":"周六","days":"1","term":"春季学期","cat":"法定节假日","name":"劳动节调休上班与公校补课","stage":"全学段","cert":"A","level":"低","action":"公校补课日；校区晚间课表顺延；排课组核对师生冲突","owner":"排课组","source":"国务院办公厅通知与春季校历","note":""},{"row":21,"no":19,"start":"2027-05-10","end":"2027-05-31","when":"月度窗口","days":"22","term":"春季学期","cat":"考试","name":"初三二模·高三二模三模·理化实验考查","stage":"初三与高三","cert":"C","level":"高","action":"目标校定位讲座；大考备考组出压轴卷与错题专项","owner":"大考备考组","source":"参考江苏高考每月大事记与中考时间轴","note":""},{"row":22,"no":20,"start":"2027-05-04","end":"2027-05-04","when":"周二","days":"1","term":"春季学期","cat":"校园活动","name":"五四青年节中学主题教育","stage":"初中与高中","cert":"C","level":"低","action":"可结合做中学生生涯与学法讲座","owner":"教学部","source":"参考往年公校活动安排","note":""},{"row":23,"no":21,"start":"2027-06-01","end":"2027-06-01","when":"周二","days":"1","term":"春季学期","cat":"校园活动","name":"六一儿童节小学活动","stage":"小学","cert":"C","level":"中","action":"小学段体验课与亲子开放日；新生组获客","owner":"新生组","source":"参考往年公校活动安排","note":""},{"row":24,"no":22,"start":"2027-06-07","end":"2027-06-09","when":"周一至周三","days":"3","term":"春季学期","cat":"升学","name":"江苏高考（6/7语数·6/8物史与外语·6/9化地政生）","stage":"高三","cert":"A","level":"高","action":"高考期间主推考后规划与志愿咨询与初升高衔接预售；客服部约访","owner":"客服部","source":"江苏省2027年高考时间日程","note":""},{"row":25,"no":23,"start":"2027-06-09","end":"2027-06-09","when":"周三","days":"1","term":"春季学期","cat":"法定节假日","name":"端午节放假1天","stage":"全学段","cert":"A","level":"中","action":"与高考第3天同日；不单独排大型活动以避免冲突","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":26,"no":24,"start":"2027-06-17","end":"2027-06-20","when":"周四至周日","days":"4","term":"春季学期","cat":"升学","name":"徐州中考（预计；含八年级地生考试）","stage":"初三与初二","cert":"C","level":"高","action":"中考期间启动暑期预科与初升高衔接班预售及家长说明会","owner":"新生组","source":"参考徐州往年中考安排","note":"2027年时间待市考试院官宣"},{"row":27,"no":25,"start":"2027-06-21","end":"2027-06-30","when":"月末窗口","days":"10","term":"春季学期","cat":"考试","name":"中小学期末考试（预估）","stage":"全学段","cert":"C","level":"高","action":"期末冲刺结课与暑期班续报；预警组输出学期学情报告","owner":"预警组","source":"江苏省2026-2027学年第二学期周历（预估）","note":"义教期末区间以市校历为准"},{"row":28,"no":26,"start":"2027-06-24","end":"2027-06-24","when":"周四","days":"1","term":"春季学期","cat":"升学","name":"高考成绩查询与省控线公布（预计）","stage":"高三","cert":"C","level":"中","action":"志愿填报咨询会与一对一规划；承接高考后转化","owner":"客服部","source":"参考2026年6月24日","note":""},{"row":29,"no":27,"start":"2027-06-28","end":"2027-07-02","when":"周一至周五","days":"5","term":"春季学期末","cat":"升学","name":"高考本科与提前批志愿填报（预计）","stage":"高三","cert":"C","level":"中","action":"志愿公益讲座与新高一衔接班联动","owner":"新生组","source":"参考2026年6月28日至7月2日","note":""},{"row":30,"no":28,"start":"2027-06-30","end":"2027-06-30","when":"周三","days":"1","term":"春季学期","cat":"学期节点","name":"学期结束与散学典礼与毕业典礼","stage":"全学段","cert":"B","level":"中","action":"暑期班开班前最后转化；客服部完成续报收口","owner":"客服部","source":"江苏省2026-2027学年第二学期校历","note":"7月1日起暑假"},{"row":31,"no":29,"start":"2027-07-01","end":"2027-07-01","when":"周四","days":"1","term":"暑假","cat":"学期节点","name":"暑假开始","stage":"全学段","cert":"B","level":"高","action":"暑期班主战场开课；排课组出7至8月课表；新师培训组完成暑期师资培训；讲义检查组审暑期讲义","owner":"排课组","source":"江苏省2026-2027学年第二学期校历","note":""},{"row":32,"no":30,"start":"2027-07-01","end":"2027-08-31","when":"周四至周二","days":"62","term":"暑假","cat":"假期","name":"暑假（7/1–8/31）","stage":"全学段","cert":"B","level":"高","action":"暑期班分两期排课；预警组跟踪续报；教学部做暑期质量巡检","owner":"教学部","source":"江苏省2026-2027学年第二学期校历","note":""},{"row":33,"no":31,"start":"2027-07-05","end":"2027-07-20","when":"月度窗口","days":"16","term":"暑假","cat":"升学","name":"中考录取结果公布与高一新生报到（预计）","stage":"初三","cert":"C","level":"中","action":"新高一与新初一衔接班招生主窗口；新生组主抓","owner":"新生组","source":"参考2026年7月录取节奏","note":""},{"row":34,"no":32,"start":"2027-08-31","end":"2027-08-31","when":"周二","days":"1","term":"暑假","cat":"学期节点","name":"秋季报到注册（预计）","stage":"全学段","cert":"C","level":"中","action":"秋季班课表终稿与师资确认；客服部开学回访","owner":"客服部","source":"按江苏学年惯例推算","note":"2027-2028学年校历待官宣"},{"row":35,"no":33,"start":"2027-09-01","end":"2027-09-01","when":"周三","days":"1","term":"秋季学期","cat":"学期节点","name":"秋季学期正式开学（2027-2028学年第一学期）","stage":"全学段","cert":"C","level":"高","action":"秋季班开课与新生测评分班；教学部对齐新学年教材与进度","owner":"教学部","source":"按江苏省学年惯例推算","note":"以2027-2028学年校历为准"},{"row":36,"no":34,"start":"2027-09-10","end":"2027-09-10","when":"周五","days":"1","term":"秋季学期","cat":"校园活动","name":"教师节","stage":"全学段","cert":"C","level":"低","action":"师资展示与公开课与教研开放日；新师培训组组织","owner":"新师培训组","source":"参考往年公校活动安排","note":""},{"row":37,"no":35,"start":"2027-09-15","end":"2027-09-15","when":"周三","days":"1","term":"秋季学期","cat":"法定节假日","name":"中秋节放假1天","stage":"全学段","cert":"A","level":"中","action":"单日假；排课组微调课表；可安排半天体验课","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":"不与国庆连休"},{"row":38,"no":36,"start":"2027-09-26","end":"2027-09-26","when":"周日","days":"1","term":"秋季学期","cat":"法定节假日","name":"国庆调休上班日","stage":"全学段","cert":"A","level":"低","action":"核对国庆前后课表与教师排班","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":39,"no":37,"start":"2027-10-01","end":"2027-10-07","when":"周五至周四","days":"7","term":"秋季学期","cat":"法定节假日","name":"国庆节放假7天","stage":"全学段","cert":"A","level":"高","action":"7天主推国庆集训与短期班；排课组排7天课表；同步做秋季班第一波转化","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":40,"no":38,"start":"2027-10-09","end":"2027-10-09","when":"周六","days":"1","term":"秋季学期","cat":"法定节假日","name":"国庆调休上班与公校补课","stage":"全学段","cert":"A","level":"低","action":"公校补课日；校区晚间课顺延；排课组核对冲突","owner":"排课组","source":"国务院办公厅关于2027年部分节假日安排的通知","note":""},{"row":41,"no":39,"start":"2027-10-13","end":"2027-10-13","when":"周三","days":"1","term":"秋季学期","cat":"校园活动","name":"少先队建队日小学活动","stage":"小学","cert":"C","level":"低","action":"小学段亲子与素养活动可结合","owner":"新生组","source":"参考往年公校活动安排","note":""},{"row":42,"no":40,"start":"2027-10-01","end":"2027-11-15","when":"月度窗口","days":"46","term":"秋季学期","cat":"校园活动","name":"秋季运动会与研学社会实践窗口","stage":"全学段","cert":"C","level":"低","action":"周末营地与素质类产品；新生组获客","owner":"新生组","source":"参考往年校历","note":""},{"row":43,"no":41,"start":"2027-11-01","end":"2027-11-07","when":"月度窗口","days":"7","term":"秋季学期","cat":"升学","name":"2028届高考报名（预计）","stage":"高三","cert":"C","level":"中","action":"高三政策解读与一轮复习规划讲座","owner":"大考备考组","source":"参考2027届高考报名11月1日至4日","note":""},{"row":44,"no":42,"start":"2027-11-08","end":"2027-11-12","when":"周一至周五","days":"5","term":"秋季学期","cat":"考试","name":"秋季期中考试（预计；高三略早）","stage":"全学段","cert":"C","level":"高","action":"期中复习短课与测评转化；预警组出期中预警名单；客服部约家长会后沟通","owner":"预警组","source":"参考无锡2026年11月10日至13日期中安排","note":""},{"row":45,"no":43,"start":"2027-11-17","end":"2027-11-21","when":"周三至周日","days":"5","term":"秋季学期","cat":"假期","name":"秋假（徐州主城四区；预计与周末连休5天）","stage":"义务教育","cert":"C","level":"中","action":"5天连休排秋假短训营（仅义教客群）；排课组提前排期","owner":"排课组","source":"参考徐州2026年秋假11月18日至20日","note":"2027年时间待市教育局官宣"},{"row":46,"no":44,"start":"2027-11-15","end":"2027-11-30","when":"月度窗口","days":"16","term":"秋季学期","cat":"教研","name":"期中质量分析与家长会与教学检查窗口","stage":"全学段","cert":"C","level":"中","action":"家长会后一对一学情沟通由客服部承接；教学部做期中教学质量复盘","owner":"教学部","source":"参考公校常规教学安排","note":""},{"row":47,"no":45,"start":"2027-12-01","end":"2027-12-31","when":"月度窗口","days":"31","term":"秋季学期","cat":"教研","name":"期末复习启动与学情调研质量监测窗口","stage":"全学段","cert":"C","level":"中","action":"寒春续报启动；讲义检查组审期末复习讲义；大考备考组出期末冲刺资料","owner":"讲义检查组","source":"参考公校常规教学安排","note":""},{"row":48,"no":46,"start":"2027-12-31","end":"2027-12-31","when":"周五","days":"1","term":"秋季学期","cat":"学期节点","name":"年末与年度教学复盘","stage":"全学段","cert":"C","level":"中","action":"6项目组年度复盘与次年校历对齐与数据归档","owner":"校区","source":"内部管理建议","note":"2028年元旦假期不在本表范围"}];
+  var CYCLES=[{"role":"manager","row":4,"dim":"人员管理","item":"梯队搭建","req":"1.梯队搭建相对完整（学科教研主管≥3个、初中高级教研员基本满足）","period":"26年12月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":5,"dim":"人员管理","item":"梯队搭建","req":"2.梯队搭建完整（学科教研主管配齐、初中高级教研员基本满足）","period":"27年3月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":6,"dim":"人员管理","item":"梯队搭建","req":"3.梯队搭建相对完美（学科教研主管配齐且第一梯队的主管≥2个、初中高级教研员基本满足）","period":"27年6月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":7,"dim":"人员管理","item":"教研主管带教","req":"有带教计划但带教结果不明显","period":"26年12月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":8,"dim":"人员管理","item":"教研主管带教","req":"有带教计划且达成目标","period":"27年3月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":9,"dim":"人员管理","item":"教研主管带教","req":"有带教计划，达成目标，个人的思考力及主动性提升，能发挥个人优势","period":"27年6月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":10,"dim":"教学质量","item":"进步率","req":"整体进步率≥65%，且教研员进步率≥70%","period":"4月，6月，9月，11月，1月为进步率调查月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":11,"dim":"教学质量","item":"进步率","req":"整体进步率≥70%，且教研员进步率≥75%","period":"4月，6月，9月，11月，1月为进步率调查月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":12,"dim":"教学质量","item":"进步率","req":"整体进步率≥75%，且教研员进步率≥85%","period":"4月，6月，9月，11月，1月为进步率调查月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":13,"dim":"资源管理","item":"讲义库建设","req":"同步、专题、中高考讲义库建设达到60%","period":"27年3月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":14,"dim":"资源管理","item":"讲义库建设","req":"同步、专题、中高考讲义库建设达到80%","period":"27年6月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":15,"dim":"资源管理","item":"讲义库建设","req":"同步、专题、中高考讲义库建设达到100%","period":"27年9月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":16,"dim":"资源管理","item":"题库建设","req":"大考试卷（周边重点公校试卷）每家校区收集80%且当年真题试卷全科收集，并上传至资源库","period":"4月，6月，9月，11月，1月为考试月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":17,"dim":"资源管理","item":"题库建设","req":"大考试卷收集90%且当年真题试卷全科收集，有试卷分析，并上传至资源库","period":"4月，6月，9月，11月，1月为考试月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":18,"dim":"资源管理","item":"题库建设","req":"大考试卷收集100%且当年真题试卷全科收集，有试卷分析，有上传，有下阶段的授课计划","period":"4月，6月，9月，11月，1月为考试月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":19,"dim":"项目管理","item":"技能考、押题大赛、校区支援","req":"流程缺乏，只是完成","period":"9月开始筹办，10月校区初赛完成，11月集团决赛","drv":{"kind":"skill","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":20,"dim":"项目管理","item":"技能考、押题大赛、校区支援","req":"按照总部节奏完成工作，形式规范，结果可见","period":"9月开始筹办，10月校区初赛完成，11月集团决赛","drv":{"kind":"skill","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":21,"dim":"项目管理","item":"技能考、押题大赛、校区支援","req":"流程规范，借助项目，建设成体系，优质人员有选拔和激发，形成正向积极的影响","period":"9月开始筹办，10月校区初赛完成，11月集团决赛","drv":{"kind":"skill","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":22,"dim":"项目管理","item":"两本一测","req":"流程缺乏，只是完成","period":"每周周三下午1点进校区检查","drv":{"kind":"weeklyWed","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":23,"dim":"项目管理","item":"两本一测","req":"有标准，有节奏的完成检查，并能发现问题，指导解决","period":"每周周三下午1点进校区检查","drv":{"kind":"weeklyWed","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":24,"dim":"项目管理","item":"两本一测","req":"流程规范，标准完善，能够发现优秀，形成可复制的经验","period":"每周周三下午1点进校区检查","drv":{"kind":"weeklyWed","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":25,"dim":"常规管理","item":"教研开展","req":"教研主管相关教研管理工作能正常完成","period":"26年12月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":26,"dim":"常规管理","item":"教研开展","req":"教研主管相关教研管理工作能正常完成且有一定结果达成（制度流程清晰）","period":"27年3月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":27,"dim":"常规管理","item":"教研开展","req":"教研体系成熟且有1-2项教研示范亮点（有创新型教研体现）","period":"27年6月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":28,"dim":"常规管理","item":"培训","req":"有学科培训但缺少系统性，培训主题零散，实际指导性不足60%","period":"26年12月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":29,"dim":"常规管理","item":"培训","req":"有培训，有一定系统性，有PPT，但少配套资源（如讲义）","period":"27年3月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":30,"dim":"常规管理","item":"培训","req":"季度有系列培训且培训流程规范，有成果的留存及二次学习，做好季度复盘","period":"27年6月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":31,"dim":"常规管理","item":"专业考","req":"有小错误且大于2个学科","period":"3月，6月，9月，12月的第二周周三1点为专业考","drv":{"kind":"proctor","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":32,"dim":"常规管理","item":"专业考","req":"0错误且符合专业提升要求","period":"3月，6月，9月，12月的第二周周三1点为专业考","drv":{"kind":"proctor","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":33,"dim":"教法研究","item":"教学设计","req":"有计划有产品","period":"26年12月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":34,"dim":"教法研究","item":"教学设计","req":"有计划有产品有培训","period":"27年3月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":35,"dim":"教法研究","item":"教学设计","req":"培训落地有实际效果","period":"27年6月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":36,"dim":"教法研究","item":"示范课","req":"有示范课但科目级别不完整","period":"26年12月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":37,"dim":"教法研究","item":"示范课","req":"有示范课且科目级别完整","period":"27年3月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"manager","row":38,"dim":"教法研究","item":"示范课","req":"有示范课，科目级别完整，且能实际应用到新师带教中","period":"27年6月底","drv":{"kind":"milestone","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":4,"dim":"教研管理","item":"季度工作规划","req":"1.集团学科教研年历\n2.集团学科教研季度规划","period":"12月底出具新财年的教研年历\n3月，6月，9月，12月出具次季度的教研规划","drv":{"kind":"quarterly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":5,"dim":"教研管理","item":"教研反馈","req":"每周教研反馈周一17：00前完成邮件反馈；","period":"周一17:00","drv":{"kind":"weeklyMon","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":6,"dim":"教研管理","item":"教研支持","req":"1.根据校区提出需求，针对性解决教研流程、教研标准、教研质量、新师带教的问题；\n2.结合各校区科组的新师占比、进步率、季度考数据定点支持校区，完成教研会整个流程的跟进、监督、指导/季度；\n3.每个季度解决至少1个校区的教研/专业培训问题，帮助学科组提升教研质量，教师专业能力。","period":"3月，6月，9月，12月反馈本季度解决的问题，次季度的规划","drv":{"kind":"quarterly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":7,"dim":"教研管理","item":"教研计划审核","req":"1.当月第一周的周二22：00前完成反馈\n2.根据学科教研年历，季度规划以及“教学事件”完成月度教研计划的审核，对当月教研目标及对应内容的针对性、可落地性做出点评，邮件反馈，对于修改计划的校区明确重新提交的时间，并做好二次反馈\n3.修改时间上限为一周，二次反馈时间为次周周二22：00。","period":"每月第一周周二22:00","drv":{"kind":"monthlyPlan","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":8,"dim":"教研管理","item":"专业考","req":"1.专业考前2个月开始进行试卷出具，开考前2周前定稿，并做试卷封存，不得修改\n2.考后一周完成试卷批阅、数据统计提交，反馈邮件发送","period":"3月，6月，9月，12月的第二周周三为专业考","drv":{"kind":"proctor","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":9,"dim":"教研管理","item":"技能考","req":"协助技能考相关统筹工作","period":"9月开始筹办，10月校区初赛完成，11月集团决赛","drv":{"kind":"skill","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":10,"dim":"教研管理","item":"教改研究","req":"针对教材改革、考试情况进行研究学习，季度至少1次学科培训","period":"3月，6月，9月，12月反馈本季度培训的课题，次季度的培训规划","drv":{"kind":"quarterly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":11,"dim":"教研管理","item":"教法研究","req":"根据负责科目特点，以知识点为核心，形成可复制的教学设计、教学流程，季度至少1次教法培训","period":"3月，6月，9月，12月反馈本季度教法培训的课题，次季度的培训规划","drv":{"kind":"quarterly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":12,"dim":"教研管理","item":"课模建设","req":"根据负责科目特点，以知识点为核心，录制Demo课，实际用于新师带教、教研指导","period":"3月，6月，9月，12月反馈本季度形成的课模，次季度的规划","drv":{"kind":"quarterly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":13,"dim":"教学指导","item":"两本一测检查","req":"1.月度参与校区两本一测检查\n2.重点检查教研员、学员问题较多的老师的讲义，根据问题进行指导带教\n3.一个季度需覆盖所有校区的讲义检查","period":"每周周三下午1点进校区检查\n每周检查2-3家校区","drv":{"kind":"weeklyWed","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":14,"dim":"教学指导","item":"教研会指导","req":"1.根据实际情况或教研经理安排参与校区教研会议\n2.实际了解校区教研存在的问题，做针对性的辅导","period":"月度反馈当月参与的校区教研会议，次月参会的规划","drv":{"kind":"monthlyFeedback","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":15,"dim":"教学指导","item":"听课","req":"每月至少听课两次并填写听课反馈，及时对接TR/M/S/DOS，进行问题解决","period":"两周一次","drv":{"kind":"biweekly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":16,"dim":"教学指导","item":"新师授课评估","req":"参与新师授课评估，给到专业方面的点评建议，从严选拔新师","period":"月度反馈当月新师评估结果","drv":{"kind":"monthlyFeedback","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":17,"dim":"教学指导","item":"课题打磨","req":"一个季度至少跟进一位老师一个学生的6-8次课（年级，性格，程度，教学计划）","period":"3月，6月，9月，12月反馈本季度跟进的教师具体情况，次季度的规划","drv":{"kind":"quarterly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":18,"dim":"教学指导","item":"培训","req":"1.参与新师培训\n2.参与教师专业深度培训\n3.结合校区实际需求，进行学科培训主题的收集及确定、讲师安排、课程打磨、通知的发送和培训后的反馈，专业培训后出具测试试卷进行考查","period":"每月参与新师培训","drv":{"kind":"monthly","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":19,"dim":"资源管理","item":"常规资源建设","req":"1.讲义、汇编——同步，专题，备考，毕业班\n2.审核教研员上传讲义：命名规范、统一标准，针对不规范的资源给予“驳回”处理\n3.建立并完善本学科资源库","period":"每月第一周的周四、周五检查上个月的教研员任务","drv":{"kind":"monthlyFirstThuFri","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":20,"dim":"资源管理","item":"题库建设","req":"1.试卷分类汇总，建立试卷库\n2.根据考试周期，分配试卷收集编辑任务，做好审核工作\n3.出具阶段测试试卷","period":"4月，6月，9月，11月，1月为考试月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":21,"dim":"资源管理","item":"大考试卷收集","req":"类型：期中，期末，中高考、模拟考\n时间：考后1-2周完成收集反馈\n教研主管审核后统一安排上传","period":"4月，6月，9月，11月，1月为考试月","drv":{"kind":"postexam","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":22,"dim":"教研员管理","item":"教研员任务包","req":"月度任务包（布置，审核，下发，质量指导）：\n结合教研员实际情况，给到讲义制作、资源整理、主题汇编、试卷出具等方面的任务，并进行指导跟进","period":"每月第一周的周四、周五检查上个月的教研员任务","drv":{"kind":"monthlyFirstThuFri","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":23,"dim":"教研员管理","item":"教研员带教","req":"1.确定带教人员，根据带教需求组织专业问题交流会\n2.每周例会汇报带教情况\n3.形成带教案例、解决问题案例、学员问题案例","period":"月度反馈当月带教的教研员情况，形成的案例，次月带教的规划","drv":{"kind":"monthlyFeedback","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":24,"dim":"教研员管理","item":"教研团队建设","req":"1.教研理念、教研目标的设定\n2.教研团队的专业打造\n3.教研团队的技能打造\n4.形成课模，优秀的标杆","period":"无时间要求","drv":{"kind":"none","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":25,"dim":"进步率管理","item":"备考","req":"1.教研员进步率管理(目标制定，过程跟进，结果达成)","period":"4月，6月，9月，11月，1月为考试月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}},{"role":"supervisor","row":26,"dim":"进步率管理","item":"备考","req":"2.学科备考跟进和指导（备考清单推进）","period":"4月，6月，9月，11月，1月为考试月","drv":{"kind":"examMonths","derived":true,"note":"由时间周期原文推排的任务触发规则，非原表字段"}}];
+  var PHASES=[{"phase":"寒假（含秋季期末）","range":"2027/1/27–2/21","weeks":"约4周","public":"期末考与合格考·1/26散学·春节9天","ops":"寒假班4周排课·春节调课·春季班续报","mile":"1/27寒假班开课｜2/5–13停课｜2/21报到"},{"phase":"春季学期","range":"2027/2/22–6/30","weeks":"约19周（在校约89天）","public":"开学·春假与清明连休6天·期中·一模二模·高考·中考·期末","ops":"中高考冲刺·假期短训营·期末诊断转暑期","mile":"2/22开课｜4月期中｜6/7–9高考｜7/1暑假"},{"phase":"暑假","range":"2027/7/1–8/31","weeks":"约9周","public":"中考录取·高一新生报到","ops":"暑期班两期·新师培训·讲义检查·寒春预收","mile":"7/1暑期班开课｜8/31报到"},{"phase":"秋季学期","range":"2027/9/1–12/31（延续至2028年1月下旬）","weeks":"约18周（本表覆盖至12月）","public":"开学·中秋·国庆·期中·秋假·期末复习","ops":"秋季班·国庆集训·期中预警·寒春续报","mile":"9/1开课｜10/1–7集训｜11月期中｜12月续报"},{"phase":"跨年提示","range":"2028年1月上旬至下旬","weeks":"约4周","public":"期末考试·散学·寒假开始（约1/26）","ops":"寒假班预售与课表预案","mile":"不在2027自然年范围；2027-2028学年校历待官宣"}];
+  var CERT_LABEL={A:'A 已官宣',B:'B 类（表内未给释义）',C:'C 待官宣'};
+  var ROLE_MAP=[
+    {g:'讲义检查组',mgr:'验收：季度覆盖所有校区讲义检查、审核标准是否落地',sup:'执行：审核教研员上传讲义，命名不规范予以驳回',k:'both'},
+    {g:'大考备考组',mgr:'验收：大考试卷收集率与试卷分析、下阶段授课计划',sup:'执行：试卷分类汇总、分配收集编辑任务、审核上传',k:'both'},
+    {g:'预警组',mgr:'验收：进步率调查月结果、预警名单闭环',sup:'执行：学科备考清单推进与教研员进步率过程跟进',k:'both'},
+    {g:'新师培训组',mgr:'验收：系列培训流程与成果留存、季度复盘',sup:'执行：参与新师培训、学科培训主题收集与课程打磨',k:'both'},
+    {g:'教学部',mgr:'背景参考：公校进度对齐、期中教学质量复盘',sup:'执行：对齐公校教学进度并同步调整讲义',k:'both'},
+    {g:'排课组',mgr:'背景参考：假日课表与教师档期',sup:'背景参考：不直接转教研待办',k:'ref'},
+    {g:'客服部',mgr:'背景参考：续报与转化节点',sup:'背景参考：不直接转教研待办',k:'ref'},
+    {g:'新生组',mgr:'背景参考：招生与测评分班节点',sup:'背景参考：不直接转教研待办',k:'ref'},
+    {g:'校区',mgr:'背景参考：年度复盘与数据归档',sup:'背景参考：不直接转教研待办',k:'ref'}
+  ];
+  var KIND_LABEL={weeklyMon:'每周一 17:00',weeklyWed:'每周三 13:00',biweekly:'两周一次',monthlyPlan:'每月首周周二 22:00 + 次周二次反馈',monthlyFirstThuFri:'每月首周周四 / 周五',monthly:'每月',monthlyFeedback:'月度反馈 + 次月规划',quarterly:'3 / 6 / 9 / 12 月季度反馈',proctor:'3 / 6 / 9 / 12 月第二周周三专业考',examMonths:'1 / 4 / 6 / 9 / 11 月考试月',skill:'9 月筹办 / 10 月初赛 / 11 月决赛',milestone:'12 / 3 / 6 / 9 月底验收节点',postexam:'考后 1–2 周试卷收集',none:'原表写「无时间要求」'};
+  var calViewMode='month';
+  function activeRole(){return state.viewRole==='supervisor'?'supervisor':'manager'}
+  function evState(n){return (state.eventState||{})[n]||{cert:'',date:'',note:''}}
+  function evCert(e){return evState(e.no).cert||e.cert}
+  function evDate(e){return evState(e.no).date||e.start}
+  function cyState(role,r){return (state.cycleState||{})[role+'|'+r]||{done:false,at:''}}
+  function opt(id,arr,label){var s=document.getElementById(id);if(!s)return '';var cur=s.value;s.innerHTML='<option value="">'+label+'</option>'+arr.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>'}).join('');s.value=(cur===''||arr.indexOf(cur)>=0)?cur:'';return s.value}
+  function dimsOf(role){var a=[];CYCLES.forEach(function(c){if(c.role===role&&a.indexOf(c.dim)<0)a.push(c.dim)});return a}
+  function kindsOf(role){var a=[];CYCLES.forEach(function(c){if(c.role===role&&a.indexOf(c.drv.kind)<0)a.push(c.drv.kind)});return a}
+  function renderCycles(){
+    var role=activeRole(),all=CYCLES.filter(function(c){return c.role===role});
+    var fd=opt('cyDim',dimsOf(role),'全部维度'),fk=opt('cyKind',kindsOf(role),'全部触发规则');
+    var ft=(document.getElementById('cyText')||{}).value||'';
+    var rows=all.filter(function(c){return (!fd||c.dim===fd)&&(!fk||c.drv.kind===fk)&&(!ft||(c.item+c.req+c.period).indexOf(ft)>=0)});
+    var done=all.filter(function(c){return cyState(role,c.row).done}).length;
+    var stat=document.getElementById('cyStat');
+    if(stat)stat.innerHTML='<span>当前角色</span><b>'+(role==='manager'?'教研经理':'教研主管')+'</b><span>原表条目</span><b>'+all.length+'</b><span>已勾选留痕</span><b>'+done+'</b><span>筛选结果</span><b>'+rows.length+'</b><span style="flex:1"></span><span class="mini">时点均为 .xls 原文；2027 自然年基准</span>';
+    var host=document.getElementById('cyList');if(!host)return;
+    var groups={};rows.forEach(function(c){(groups[c.dim]=groups[c.dim]||[]).push(c)});
+    var html=Object.keys(groups).map(function(d){
+      return '<details class="cygroup" open><summary>'+esc(d)+'　·　'+groups[d].length+' 项</summary><table class="cytable"><thead><tr><th>行</th><th>职责项</th><th>说明 / 要求（原文）</th><th>时间周期（原文）</th><th>触发规则</th><th>留痕</th></tr></thead><tbody>'
+        +groups[d].map(function(c){var s=cyState(role,c.row);
+          return '<tr><td class="t">R'+c.row+'</td><td><b style="color:var(--text)">'+esc(c.item)+'</b></td><td'+(s.done?' class="done"':'')+'>'+esc(c.req).replace(/\n/g,'<br>')+'</td><td>'+esc(c.period).replace(/\n/g,'<br>')+'</td><td><span class="badge push">推排</span><br><span class="mini">'+esc(KIND_LABEL[c.drv.kind]||c.drv.kind)+'</span></td><td><button class="btn sm '+(s.done?'':'ghost')+'" data-cy="'+role+'|'+c.row+'" type="button">'+(s.done?'✓ 已完成':'标记完成')+'</button>'+(s.at?'<div class="mini">'+esc(s.at)+'</div>':'')+'</td></tr>';
+        }).join('')+'</tbody></table></details>';
+    }).join('');
+    host.innerHTML=html||'<div class="empty">没有符合条件的条目</div>';
+  }
+  function weekMonday(s){var d=new Date(s+'T00:00:00'),w=d.getDay();d.setDate(d.getDate()+(w===0?-6:1-w));return dkey(d)}
+  function renderCalendar(){
+    var fm=opt('calMonth',['1','2','3','4','5','6','7','8','9','10','11','12'],'全部月份');
+    var fc=opt('calCat',['法定节假日','升学','考试','假期','学期节点','校园活动','教研'],'全部类别');
+    var fq=opt('calCert',['A','B','C'],'全部确定性');
+    var fo=opt('calOwner',ROLE_MAP.map(function(x){return x.g}),'全部责任方');
+    var ft=(document.getElementById('calText')||{}).value||'';
+    var nA=0,nB=0,nC=0,hi=0;
+    var list=CAL_EVENTS.filter(function(e){
+      var c=evCert(e);if(c==='A')nA++;else if(c==='B')nB++;else nC++;
+      if(e.level==='高')hi++;
+      return (!fm||String(+e.start.slice(5,7))===fm)&&(!fc||e.cat===fc)&&(!fq||c===fq)&&(!fo||e.owner===fo)
+        &&(!ft||(e.name+e.action+e.source+e.note+e.owner).indexOf(ft)>=0);
+    });
+    var stat=document.getElementById('calStat');
+    if(stat)stat.innerHTML='<span>校历事件</span><b>46</b><span>A 已官宣</span><b>'+nA+'</b><span>B 类</span><b>'+nB+'</b><span>C 待官宣</span><b class="warn">'+nC+'</b><span>高重要级</span><b>'+hi+'</b><span>当前显示</span><b>'+list.length+'</b><span style="flex:1"></span><span class="mini">'+(calViewMode==='month'?'按月视图':'按自然周视图（推算，非周历原文）')+'</span>';
+    var rule=document.getElementById('calRule');
+    if(rule)rule.innerHTML='判定口径：C 类含「预估 / 预计 / 待官宣 / 以…为准」等措辞，默认带「待官宣」标记且<b>不生成硬提醒</b>；可在下方逐条「确认官宣」或「改期」。周历 L 列是组合值（A,C 等），事件明细 J 列是单值 A/B/C，两者不直接映射。B 类 6 条在原表「全年总览」里未被统计，表内也未给出 B 的释义，此处如实标注。';
+    var host=document.getElementById('calList');if(!host)return;
+    function card(e){
+      var c=evCert(e),st=evState(e.no),d=evDate(e);
+      return '<div class="ev2"><div class="eh"><span class="badge '+c+'">'+esc(CERT_LABEL[c])+'</span>'+(e.level==='高'?'<span class="badge hi">高</span>':'')+'<span class="badge">'+esc(e.cat)+'</span><span class="en2">'+esc(e.name)+'</span></div>'
+        +'<div class="em">'+esc(e.start)+(e.end!==e.start?' – '+esc(e.end):'')+'　·　'+esc(e.when)+'　·　'+esc(e.stage)+'　·　主责 '+esc(e.owner)+(st.date?'　·　<b style="color:var(--gold)">已改期 '+esc(st.date)+'</b>':'')+'</div>'
+        +'<div class="ea">'+esc(e.action)+'<div class="mini" style="margin-top:4px">依据：'+esc(e.source)+(e.note?'　｜　备注：'+esc(e.note):'')+'</div></div>'
+        +'<div class="eops">'+(c==='C'?'<button class="btn sm ghost" data-cert="'+e.no+'" type="button">确认官宣</button>':'')+'<input type="date" data-date="'+e.no+'" value="'+esc(st.date||e.start)+'"><button class="btn sm ghost" data-setdate="'+e.no+'" type="button">改期</button></div></div>';
+    }
+    if(calViewMode==='month'){
+      var by={};list.forEach(function(e){var m=+e.start.slice(5,7);(by[m]=by[m]||[]).push(e)});
+      host.innerHTML='<div class="calgrid">'+Object.keys(by).sort(function(a,b){return a-b}).map(function(m){
+        return '<div class="calmonth"><h5>'+m+' 月 · '+by[m].length+' 条</h5>'+by[m].sort(function(a,b){return a.start<b.start?-1:1}).map(card).join('')+'</div>';
+      }).join('')+'</div>'||'<div class="empty">没有符合条件的事件</div>';
+      if(!Object.keys(by).length)host.innerHTML='<div class="empty">没有符合条件的事件</div>';
+    }else{
+      var bw={};list.forEach(function(e){var k=weekMonday(evDate(e));(bw[k]=bw[k]||[]).push(e)});
+      host.innerHTML=Object.keys(bw).sort().map(function(k){
+        return '<div class="weekrow2"><div class="wh">自然周 '+esc(k)+' 起　·　'+bw[k].length+' 条</div>'+bw[k].map(card).join('')+'</div>';
+      }).join('')||'<div class="empty">没有符合条件的事件</div>';
+    }
+  }
+  function firstWeekday(dow){var d=new Date(Y,M-1,1);d.setDate(1+(dow-d.getDay()+7)%7);return dkey(d)}
+  function nextDow(dow){var d=new Date(TODAY+'T00:00:00');d.setDate(d.getDate()+(dow-d.getDay()+7)%7);return dkey(d)}
+  function nextFrom(ms){for(var i=0;i<ms.length;i++){if(ms[i]>M)return Y+'-'+pad(ms[i])+'-01'}return (Y+1)+'-'+pad(ms[0])+'-01'}
+  function secondWed(y,m){var d=new Date(y,m-1,1),c=0;while(c<2){if(d.getDay()===3)c++;if(c<2)d.setDate(d.getDate()+1)}return dkey(d)}
+  function cycleDue(c){
+    var k=c.drv.kind,t=c.period,y=2027,m=0,d=0;
+    if(k==='weeklyMon')return nextDow(1);
+    if(k==='weeklyWed')return nextDow(3);
+    if(k==='biweekly')return dkey(new Date(new Date(TODAY+'T00:00:00').getTime()+14*86400000));
+    if(k==='monthlyPlan')return firstWeekday(2);
+    if(k==='monthlyFirstThuFri')return firstWeekday(4);
+    if(k==='monthly'||k==='monthlyFeedback')return Y+'-'+pad(M)+'-28';
+    if(k==='quarterly'||k==='proctor'){var q=nextFrom([3,6,9,12]);return secondWed(+q.slice(0,4),+q.slice(5,7));}
+    if(k==='examMonths')return nextFrom([1,4,6,9,11]);
+    if(k==='skill')return (M<=9?Y:Y+1)+'-09-01';
+    if(k==='postexam')return dkey(new Date(new Date(TODAY+'T00:00:00').getTime()+14*86400000));
+    if(k==='milestone'){
+      if(t.indexOf('12月底')>=0){y=2026;m=12;d=31}
+      else if(t.indexOf('3月底')>=0){m=3;d=31}
+      else if(t.indexOf('6月底')>=0){m=6;d=30}
+      else if(t.indexOf('9月底')>=0){m=9;d=30}
+      else return '';
+      return y+'-'+pad(m)+'-'+pad(d);
+    }
+    return '';
+  }
+  function drivenRows(){
+    var role=activeRole(),out=[];
+    CYCLES.filter(function(c){return c.role===role}).forEach(function(c){
+      var due=cycleDue(c),k=c.drv.kind;
+      out.push({due:due,text:c.item+'｜'+c.period.replace(/\n/g,'；'),kind:KIND_LABEL[k]||k,origin:'原表原文 + 推排触发',hot:due!=='',src:'cycle'});
+    });
+    CAL_EVENTS.forEach(function(e){
+      var c=evCert(e),m=ROLE_MAP.filter(function(x){return x.g===e.owner})[0];
+      if(!m)return;
+      var txt=(role==='manager'?m.mgr:m.sup);
+      out.push({due:evDate(e),text:'【'+e.name+'】'+txt+(m.k==='ref'?'（仅背景参考）':''),kind:'事件窗口 · '+CERT_LABEL[c],origin:'校历原文 + 推排映射',hot:(m.k==='both'&&e.level==='高'&&c!=='C'),cert:c,src:'event'});
+    });
+    return out;
+  }
+  function renderDriven(){
+    var role=activeRole(),rows=drivenRows(),base=new Date(TODAY+'T00:00:00').getTime();
+    var future=rows.filter(function(r){if(!r.due)return false;var n=Math.round((new Date(r.due+'T00:00:00').getTime()-base)/86400000);return n>=0});
+    var srt=function(a,b){return a.due<b.due?-1:1};
+    var cyc=future.filter(function(r){return r.src==='cycle'}).sort(srt).slice(0,6);
+    var evt=future.filter(function(r){return r.src==='event'}).sort(srt).slice(0,8);
+    var soon=cyc.concat(evt).sort(srt);
+    var stat=document.getElementById('drvStat');
+    if(stat)stat.innerHTML='<span>当前角色</span><b>'+(role==='manager'?'教研经理':'教研主管')+'</b><span>驱动规则</span><b>'+rows.length+'</b><span>即将触发</span><b class="'+(soon.length?'warn':'')+'">'+soon.length+'</b><span style="flex:1"></span><span class="mini">日期按运行时推算 · C 类待官宣仅参考</span>';
+    var now=document.getElementById('drvNow');
+    if(now)now.innerHTML=soon.map(function(r){
+      var n=Math.round((new Date(r.due+'T00:00:00').getTime()-base)/86400000);
+      return '<div class="drvcard '+(r.hot?'hot':'')+'"><b>'+esc(r.due)+'</b>　'+esc(r.text)+'<div class="dk">'+esc(r.kind)+'　·　T-'+n+' 天　·　'+esc(r.origin)+'</div></div>';
+    }).join('')||'<div class="empty">暂无即将触发的驱动项</div>';
+    var rs=document.getElementById('drvRules');
+    if(rs)rs.innerHTML=rows.filter(function(r){return r.due}).sort(function(a,b){return a.due<b.due?-1:1}).slice(0,80).map(function(r){
+      return '<div class="drvcard"><b>'+esc(r.due)+'</b>　'+esc(r.text)+'<div class="dk">'+esc(r.kind)+'　·　'+esc(r.origin)+'</div></div>';
+    }).join('');
+  }
+  function renderBasis(){
+    var b=document.getElementById('basisBody');
+    if(b)b.innerHTML='<div class="mini">新模块（13–16）与 46 条事件以 <b>2027 自然年 1–12 月</b> 为主轴，日期按校历原文落位；岗位职责里程碑「26年12月底 / 27年3月底 / 6月底 / 9月底」按自然季度验收。现有工作台的财年、四时与季度卡仍是「27财年 2026.3–2027.2」推排（Q1 3–5月…Q4 12–2月），<b>保留不删除，明确标注为待校准</b>，以免误改你已有的本机数据。若后续集团确认财年起止，可在此统一校准。</div>';
+    var c=document.getElementById('certBody');
+    if(c)c.innerHTML='<div class="mini">事件明细 J 列：<b>A 已官宣 17 条 / B 类 6 条 / C 待官宣 23 条</b>（46|17|6|23 已核验）。<b>B 类在原表未给释义</b>，且「全年总览」只统计 A 与 C、未展示 B，故此处只如实标注、不臆断含义。C 类含「预估 / 预计 / 待官宣 / 以…为准 / 时间待市考试院官宣」等措辞，默认不生成硬提醒。周历 L 列为组合值（A,C / B,C 等），与明细 J 列单值口径不同，不可直接映射。事件明细 J/K 列颜色来自条件格式，规则配色无法回读，工作台未复用其配色。</div>';
+    var m=document.getElementById('mapBody');
+    if(m)m.innerHTML='<table class="cytable"><thead><tr><th>责任项目组</th><th>经理侧（验收 / 检查 / 警示）</th><th>主管侧（执行 / 反馈）</th><th>性质</th></tr></thead><tbody>'+ROLE_MAP.map(function(x){
+      return '<tr><td class="t">'+esc(x.g)+'</td><td>'+esc(x.mgr)+'</td><td>'+esc(x.sup)+'</td><td><span class="badge push">'+(x.k==='both'?'推排转待办':'仅背景参考')+'</span></td></tr>';
+    }).join('')+'</tbody></table><div class="mini" style="margin-top:9px">原表 M 列只给主责；L 列联动动作文本常同时点名多个组（如「排课组＋新师培训组＋讲义检查组」）。此处 9 组 → 经理 / 主管的映射是工作台推排，非原表明文，需你审核确认。</div>';
+    var t=document.getElementById('todoBody');
+    var TODO=[
+      '时间冒号写法不统一：主管 C5「17：00」(全角) vs D5「17:00」(半角)；C7「22：00」 vs D7「22:00」。',
+      '「专业考」经理写「第二周周三1点」，主管只写「第二周周三」，无「1点」；且经理该项只有两档（R31–R32），其余职责项为三档。',
+      'Sheet2 C15 含缩写「TR/M/S/DOS」，表内未给口径解释。',
+      '阈值均为文本：「≥65% / ≥70% / ≥75% / ≥85%」「60% / 80% / 100%」「收集 80% / 90% / 100%」「实际指导性不足60%」，未注明计算口径。',
+      'Sheet2 D24「教研团队建设」写「无时间要求」，工作台不为其生成时点。',
+      'C 类 23 条待官宣事件含「预估 / 预计 / 待官宣 / 2027-2028学年校历待官宣」等措辞，须逐条确认后才能转硬提醒。',
+      'B 类 6 条在原表未给释义，且「全年总览」未统计 B 类。',
+      '校历跨年提示：「不在2027自然年范围；2027-2028学年校历待官宣」。',
+      '27财年起止月份（原表仅写「27财年」）与校历 2027 自然年不一致，须以集团学科教研年历为准。'
+    ];
+    if(t)t.innerHTML=TODO.map(function(x,i){return '<div class="undone"><b>'+pad(i+1)+'</b>'+esc(x)+'</div>'}).join('');
+    var p=document.getElementById('phaseBody');
+    if(p)p.innerHTML='<table class="cytable"><thead><tr><th>阶段</th><th>起止</th><th>教学周数</th><th>公校主线</th><th>教培主线</th><th>里程碑</th></tr></thead><tbody>'+PHASES.map(function(x){
+      return '<tr><td class="t">'+esc(x.phase)+'</td><td>'+esc(x.range)+'</td><td>'+esc(x.weeks)+'</td><td>'+esc(x.public)+'</td><td>'+esc(x.ops)+'</td><td>'+esc(x.mile)+'</td></tr>';
+    }).join('')+'</tbody></table>';
+  }
+  function renderV4(){renderCycles();renderCalendar();renderDriven();renderBasis()}
+  function v4Filter(e){var id=e.target.id;if(['cyDim','cyKind','cyText','calMonth','calCat','calCert','calOwner','calText'].indexOf(id)>=0){if(id.indexOf('cy')===0)renderCycles();else renderCalendar()}}
+  document.addEventListener('change',v4Filter);
+  document.addEventListener('input',function(e){var id=e.target.id;if(id==='cyText'||id==='calText')v4Filter(e)});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+    if(b.id==='viewMgr'||b.id==='viewSup'){setTimeout(renderV4,0);return}
+    if(b.id==='cyReset'){document.getElementById('cyDim').value='';document.getElementById('cyKind').value='';document.getElementById('cyText').value='';renderCycles();return}
+    if(b.id==='calReset'){['calMonth','calCat','calCert','calOwner'].forEach(function(i){document.getElementById(i).value=''});document.getElementById('calText').value='';renderCalendar();return}
+    if(b.id==='calView'){calViewMode=calViewMode==='month'?'week':'month';b.textContent=calViewMode==='month'?'切到周视图':'切到月视图';renderCalendar();return}
+    if(b.dataset.cy){var k=b.dataset.cy;(state.cycleState=state.cycleState||{});var s=state.cycleState[k]||(state.cycleState[k]={done:false,at:''});s.done=!s.done;s.at=s.done?TODAY:'';save();renderCycles();toast(s.done?'已标记完成':'已取消');return}
+    if(b.dataset.cert){(state.eventState=state.eventState||{});var n1=+b.dataset.cert,o1=state.eventState[n1]||(state.eventState[n1]={cert:'',date:'',note:''});o1.cert='A';save();renderCalendar();renderDriven();toast('已确认官宣，C 类改判 A 类');return}
+    if(b.dataset.setdate){var n=+b.dataset.setdate,inp=document.querySelector('[data-date="'+n+'"]');if(inp&&inp.value){(state.eventState=state.eventState||{});var o2=state.eventState[n]||(state.eventState[n]={cert:'',date:'',note:''});o2.date=inp.value;save();renderCalendar();renderDriven();toast('事件日期已改期');}return}
+    if(b.id==='syncEvents'){
+      var added=0;
+      CAL_EVENTS.forEach(function(ev){
+        var c=evState(ev.no).cert||ev.cert;if(c==='C')return;
+        var id='cal_'+ev.no;
+        if(state.settings.events.some(function(x){return x.id===id}))return;
+        state.settings.events.push({id:id,name:ev.name,date:evState(ev.no).date||ev.start,type:ev.cat==='考试'?'exam':'other',cal:ev.no});added++;
+      });
+      save();renderEvents();renderToday();toast(added?'已同步 '+added+' 条 A/B 类事件到现有设置':'没有需要同步的新事件');return;
+    }
+  });
+
+  function renderAll(){renderBar();renderToday();renderMetrics();renderWeek();renderDaily();renderEvents();renderStatic();renderGrade();renderBasisOpts();renderDispatch();renderFeedback();renderSup();renderFocus();renderAlerts();fillSelects();renderView();renderV4()}
 
   function fillSelects(){
     var fd=document.getElementById('fDim'),nd=document.getElementById('newDim'),cur=fd.value;
