@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教研管理工作台 · 27财年 · 五行四时</title>
+<style>
+:root{
+  --bg:#14100F; --panel:#1C1614; --panel-2:#241C19;
+  --line:rgba(212,175,55,.16); --line-strong:rgba(212,175,55,.34);
+  --text:#F3EADD; --text-2:#C6B6A6; --text-3:#8B7C70;
+  --red:#9B2B38; --red-lit:#C25258; --red-soft:rgba(155,43,56,.18);
+  --gold:#D4AF37; --gold-lit:#E9CE7C; --gold-soft:rgba(212,175,55,.12);
+  --ochre:#B08A46; --qing:#5F8577; --xuan:#4A5D6B;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:'Songti SC','STSong','Noto Serif SC','SimSun',serif;
+  --radius:8px;
+}
+[data-theme="day"]{
+  --bg:#FAF6EF; --panel:#FFFFFF; --panel-2:#F4EDE1;
+  --line:rgba(140,38,51,.14); --line-strong:rgba(140,38,51,.30);
+  --text:#2A1C17; --text-2:#6B574A; --text-3:#9A887A;
+  --red:#8C2633; --red-lit:#8C2633; --red-soft:rgba(140,38,51,.07);
+  --gold:#8A6A1F; --gold-lit:#8A6A1F; --gold-soft:rgba(138,106,31,.09);
+  --ochre:#8A6A1F; --qing:#3E6B5C; --xuan:#3A4A57;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1440px;margin:0 auto}
+
+/* 侧栏 */
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:30px 20px;display:flex;flex-direction:column;gap:26px;background:var(--panel)}
+.brand .seal{display:inline-block;width:34px;height:34px;border:1px solid var(--gold);border-radius:5px;color:var(--gold);font-family:var(--serif);font-size:19px;line-height:32px;text-align:center;margin-bottom:14px}
+.brand h1{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.06em;line-height:1.4}
+.brand .en{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--text-3);text-transform:uppercase;margin-top:6px}
+.wuxing{display:flex;flex-direction:column;gap:7px}
+.wuxing .wx{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-2)}
+.wuxing .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.wuxing .wx b{font-family:var(--serif);font-size:13px;color:var(--text);font-weight:600;width:18px}
+.wuxing .wx span{color:var(--text-3);font-size:11px;margin-left:auto;font-family:var(--mono)}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:6px;color:var(--text-2);text-decoration:none;font-size:13px;transition:all .22s cubic-bezier(.2,.8,.2,1);border:1px solid transparent}
+.side nav a:hover{background:var(--panel-2);color:var(--text);transform:translateX(2px)}
+.side nav a.on{background:var(--red-soft);border-color:var(--line-strong);color:var(--text)}
+.side nav a i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--gold);width:16px}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.side .foot p{font-size:10.5px;color:var(--text-3);line-height:1.6}
+.theme-btn{border:1px solid var(--line-strong);background:transparent;color:var(--gold);border-radius:6px;padding:8px 12px;font-size:11.5px;font-family:var(--mono);cursor:pointer;transition:all .22s}
+.theme-btn:hover{background:var(--gold-soft)}
+
+/* 主区 */
+main{padding:0 40px 90px;min-width:0}
+.hero{padding:44px 0 26px;border-bottom:1px solid var(--line)}
+.hero .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.hero h2{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.04em;line-height:1.35}
+.hero p{color:var(--text-2);font-size:13px;margin-top:10px;max-width:760px}
+
+/* 相生轴 */
+.chain{display:flex;align-items:stretch;gap:0;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
+.chain .node{flex:1;min-width:104px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);padding:12px 13px;position:relative}
+.chain .node:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+.chain .node:last-child{border-radius:0 var(--radius) var(--radius) 0}
+.chain .node+.node{border-left:0}
+.chain .node .n{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--c)}
+.chain .node .s{font-size:11px;color:var(--text-2);margin-top:3px;font-family:var(--mono)}
+.chain .node .t{font-size:11px;color:var(--text-3);margin-top:5px;line-height:1.5}
+.chain .gen{display:flex;align-items:center;padding:0 9px;font-family:var(--mono);font-size:10px;color:var(--gold);background:var(--panel);border-top:3px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+
+/* 今日条 */
+.todaybar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:14px 18px;background:var(--panel-2);border:1px solid var(--line-strong);border-left:3px solid var(--red-lit);border-radius:var(--radius)}
+.todaybar .d{font-family:var(--serif);font-size:17px;color:var(--text)}
+.todaybar .pill{font-family:var(--mono);font-size:11px;padding:4px 9px;border:1px solid var(--line-strong);border-radius:4px;color:var(--gold)}
+.todaybar .pill.hot{background:var(--red-soft);color:var(--red-lit);border-color:var(--red)}
+.todaybar .spacer{flex:1}
+.todaybar .qi{font-size:11.5px;color:var(--text-2)}
+
+/* 模块 */
+section{padding-top:44px;scroll-margin-top:20px}
+.sec-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sec-hd .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
+.sec-hd h3{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.04em}
+.sec-hd .desc{font-size:12px;color:var(--text-3);margin-left:auto;text-align:right}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.card h4{font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.card h4::before{content:'';width:3px;height:13px;background:var(--red-lit);border-radius:2px}
+.card h4 small{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text-3);font-weight:400}
+
+/* 任务清单 */
+.task{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.task:last-child{border-bottom:0}
+.task input{appearance:none;flex:none;width:15px;height:15px;border:1px solid var(--line-strong);border-radius:3px;margin-top:4px;cursor:pointer;transition:all .2s;position:relative}
+.task input:checked{background:var(--red);border-color:var(--red)}
+.task input:checked::after{content:'✓';position:absolute;left:2px;top:-4px;font-size:12px;color:#fff}
+.task .tx{flex:1;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.task.done .tx{text-decoration:line-through;color:var(--text-3)}
+.task .when{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap;margin-top:3px}
+.task .when.hot{color:var(--red-lit)}
+
+/* 进度条 */
+.metric{margin-bottom:15px}
+.metric .top{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.metric .top .nm{color:var(--text-2)}
+.metric .top .vl{font-family:var(--mono);font-size:11px;color:var(--gold)}
+.bar{height:5px;background:var(--panel-2);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.metric input[type=range]{width:100%;margin-top:8px;accent-color:var(--red);height:14px;cursor:pointer;background:transparent}
+.metric .std{font-size:10.5px;color:var(--text-3);margin-top:2px}
+
+/* 四时季度卡 */
+.seasons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.season{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--radius);padding:18px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.season:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.season .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.season .sh .nm{font-family:var(--serif);font-size:17px;color:var(--c)}
+.season .sh .tm{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+.season .goal{font-size:11.5px;color:var(--text-2);background:var(--panel-2);border-radius:5px;padding:8px 10px;margin-bottom:10px;line-height:1.6}
+.season ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.season li{font-size:12px;color:var(--text-2);padding-left:15px;position:relative;line-height:1.6}
+.season li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--c);border-radius:50%}
+.season li b{font-family:var(--mono);font-size:10.5px;color:var(--gold);margin-right:7px}
+.season .tu{margin-top:11px;border-top:1px dashed var(--line);padding-top:9px;font-size:11px;color:var(--ochre)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);font-weight:400;padding:11px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--text-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--panel-2)}
+td.t{font-family:var(--mono);color:var(--gold);white-space:nowrap;font-size:11px}
+td.a{color:var(--text)}
+td.hot{color:var(--red-lit)}
+
+/* 周度五日 */
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.day:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.day.key{background:var(--red-soft);border-color:var(--red)}
+.day .dd{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.08em;margin-bottom:9px}
+.day.key .dd{color:var(--red-lit)}
+.day .cc{font-size:12px;color:var(--text-2);line-height:1.65}
+.day .cc b{color:var(--text);font-weight:600}
+
+/* 每日 */
+.daily{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ditem{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.ditem input{appearance:none;flex:none;width:14px;height:14px;border:1px solid var(--line-strong);border-radius:3px;margin-top:3px;cursor:pointer;position:relative}
+.ditem input:checked{background:var(--gold);border-color:var(--gold)}
+.ditem input:checked::after{content:'✓';position:absolute;left:2px;top:-4px;font-size:11px;color:var(--bg)}
+.ditem .dt{flex:1;font-size:12px;color:var(--text-2);line-height:1.55}
+.ditem.ok .dt{color:var(--text-3);text-decoration:line-through}
+.ditem .dk{font-family:var(--mono);font-size:9.5px;color:var(--text-3);white-space:nowrap;margin-top:2px}
+
+/* 说明 */
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius);padding:16px 18px;font-size:12.5px;color:var(--text-2);line-height:1.8}
+.note b{color:var(--text);font-weight:600}
+.note .serif{font-family:var(--serif);color:var(--gold-lit);font-size:14px}
+footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:11px;color:var(--text-3);font-family:var(--mono);line-height:1.9}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;list-style:none;margin-top:12px;font-family:var(--sans);font-size:12px}
+.chk li{padding-left:16px;position:relative;line-height:1.7}
+.chk li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--ochre);transform:rotate(45deg)}
+
+.toast{position:fixed;right:24px;bottom:24px;z-index:60;background:var(--panel-2);border:1px solid var(--line-strong);border-left:3px solid var(--gold);color:var(--text);padding:11px 16px;border-radius:6px;font-size:12px;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.toast.on{opacity:1;transform:none}
+
+@media(max-width:1024px){.grid2{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);flex-direction:column;gap:16px;padding:20px}
+  .side nav{flex-direction:row;flex-wrap:wrap}
+  .side .foot{margin-top:0}
+  main{padding:0 18px 60px}
+  .hero h2{font-size:23px}
+  .seasons,.daily{grid-template-columns:1fr}
+  .days{grid-template-columns:1fr}
+  .chain .node{min-width:96px}
+  .chk{grid-template-columns:1fr}
+  .sec-hd .desc{display:none}
+}
+@media print{
+  .side,.theme-btn,.toast,input[type=range]{display:none!important}
+  .app{grid-template-columns:1fr}
+  main{padding:0}
+  section{page-break-inside:avoid}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="side">
+  <div class="brand">
+    <div class="seal">研</div>
+    <h1>教研管理<br>工作台</h1>
+    <div class="en">27 FY · Wuxing Cadence</div>
+  </div>
+
+  <div class="wuxing">
+    <div class="wx"><span class="dot" style="background:var(--qing)"></span><b>木</b>春 · 青<span>Q1</span></div>
+    <div class="wx"><span class="dot" style="background:var(--red-lit)"></span><b>火</b>夏 · 赤<span>Q2</span></div>
+    <div class="wx"><span class="dot" style="background:var(--ochre)"></span><b>土</b>中央 · 赭<span>季末</span></div>
+    <div class="wx"><span class="dot" style="background:var(--gold)"></span><b>金</b>秋 · 金<span>Q3</span></div>
+    <div class="wx"><span class="dot" style="background:var(--xuan)"></span><b>水</b>冬 · 玄<span>Q4</span></div>
+  </div>
+
+  <nav>
+    <a href="#m1" class="on"><i>01</i>今日指挥台</a>
+    <a href="#m2"><i>02</i>季度 · 四时</a>
+    <a href="#m3"><i>03</i>月度 · 节点</a>
+    <a href="#m4"><i>04</i>周度 · 五日</a>
+    <a href="#m5"><i>05</i>每日 · 日课</a>
+    <a href="#m6"><i>06</i>口径 · 待确认</a>
+  </nav>
+
+  <div class="foot">
+    <button class="theme-btn" id="themeBtn" type="button">◐ 玄夜 / 素昼</button>
+    <p>纯静态单页 · 数据存本机<br>⌘1–6 跳转 · Esc 回今日</p>
+  </div>
+</aside>
+
+<main>
+  <div class="hero">
+    <div class="kicker">Teaching &amp; Research Command Desk</div>
+    <h2>四时有序，五行相生</h2>
+    <p>以「夏火 · 绛赤」与「秋金 · 鎏金」为双主色：火生土、土生金，故取中央赭土过渡，成相生之势而非火金相克；玄底取水主冬藏，青色取木主春生。27财年起于 3 月，Q1 春木 → Q2 夏火 → Q3 秋金 → Q4 冬水，恰与四时五行同序；土旺四季之交，对应每季末的复盘与收口。</p>
+
+    <div class="chain">
+      <div class="node" style="--c:var(--qing)"><div class="n">木</div><div class="s">春 · Q1</div><div class="t">生发立项<br>定标准建底座</div></div>
+      <div class="gen">生 →</div>
+      <div class="node" style="--c:var(--red-lit)"><div class="n">火</div><div class="s">夏 · Q2</div><div class="t">推进执行<br>大考补资源</div></div>
+      <div class="gen">生 →</div>
+      <div class="node" style="--c:var(--ochre)"><div class="n">土</div><div class="s">中央 · 季末</div><div class="t">承载转化<br>复盘与收口</div></div>
+      <div class="gen">生 →</div>
+      <div class="node" style="--c:var(--gold)"><div class="n">金</div><div class="s">秋 · Q3</div><div class="t">收敛精炼<br>专业考验收</div></div>
+      <div class="gen">生 →</div>
+      <div class="node" style="--c:var(--xuan)"><div class="n">水</div><div class="s">冬 · Q4</div><div class="t">蓄藏归藏<br>总复盘蓄势</div></div>
+      <div class="gen">生木 ↺</div>
+    </div>
+
+    <div class="todaybar" id="todaybar"></div>
+  </div>
+
+  <!-- 01 今日 -->
+  <section id="m1">
+    <div class="sec-hd"><span class="no">01 / 土 · 中央统摄</span><h3>今日指挥台</h3><span class="desc">按运行时日期自动推算 · 勾选状态存本机</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h4>今日应办 <small id="taskCount"></small></h4>
+        <div id="todayTasks"></div>
+      </div>
+      <div class="card">
+        <h4>财年验收锚点 <small>sheet1 · 5 分档</small></h4>
+        <div id="metrics"></div>
+        <div style="font-size:10.5px;color:var(--text-3);margin-top:12px;line-height:1.7">进度为示意录入位，默认未填；拖动滑块按实际完成度记录，仅保存在本机浏览器。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 季度 -->
+  <section id="m2">
+    <div class="sec-hd"><span class="no">02 / 四时 · 五行流转</span><h3>季度节奏</h3><span class="desc">每季末「土旺」：复盘、成果留存、下季调整</span></div>
+    <div class="seasons" id="seasons"></div>
+    <div class="card" style="margin-top:14px">
+      <h4>每季度必做（四季度通用） <small>sheet2「/季度」+ sheet1「季度复盘」</small></h4>
+      <table>
+        <thead><tr><th style="width:130px">周期</th><th>事项</th><th style="width:130px">留痕</th></tr></thead>
+        <tbody>
+          <tr><td class="t">季初</td><td class="a">更新集团学科教研年历与季度规划，目标拆解到月、到人</td><td>年历 + 规划</td></tr>
+          <tr><td class="t">每季 ≥1 次</td><td class="a">学科培训（教改研究）· 教法培训（可复制教学设计与流程）</td><td>培训记录</td></tr>
+          <tr><td class="t">每季 1 轮</td><td class="a">季度系列培训，流程规范，成果留存及二次学习，做好季度复盘</td><td>成果 + 复盘</td></tr>
+          <tr><td class="t">每季 · 定点</td><td class="a">按新师占比、进步率、季度考数据定点支持校区，跟进监督指导教研会全流程；解决 ≥1 个校区教研 / 专业培训问题</td><td>支持记录</td></tr>
+          <tr><td class="t">每季覆盖</td><td class="a">所有校区讲义检查；至少跟进 1 位老师 1 个学生 6–8 次课（课题打磨）</td><td>台账 / 记录</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03 月度 -->
+  <section id="m3">
+    <div class="sec-hd"><span class="no">03 / 火 · 推进执行</span><h3>月度节点</h3><span class="desc">精确时点均为原表原文</span></div>
+    <div class="card">
+      <h4>月内时间轴 <small>每月循环</small></h4>
+      <table>
+        <thead><tr><th style="width:170px">时间</th><th>事项</th><th style="width:140px">交付</th></tr></thead>
+        <tbody>
+          <tr><td class="t hot">第 1 周 · 周二 22:00 前</td><td class="a">月度教研计划审核反馈：依据年历、季度规划及「教学事件」，点评当月目标的针对性、可落地性，邮件反馈；需修改的明确重交时间</td><td>邮件 + 时限</td></tr>
+          <tr><td class="t">第 1 周内</td><td class="a">教研员月度任务包布置（讲义制作、资源整理、主题汇编、试卷出具）</td><td>任务包下发</td></tr>
+          <tr><td class="t hot">次周 · 周二 22:00</td><td class="a">二次反馈（修改上限一周）</td><td>闭环归档</td></tr>
+          <tr><td class="t">全月 · ≥2 次</td><td class="a">听课并填写听课反馈，及时对接 TR / M / S / DOS 解决问题</td><td>听课反馈表</td></tr>
+          <tr><td class="t">全月 · 1 次</td><td class="a">参与校区两本一测检查，重点查教研员、学员问题较多老师的讲义并指导带教</td><td>季度覆盖全部校区</td></tr>
+          <tr><td class="t">全月</td><td class="a">任务包审核下发与质量指导；按安排参与教研会辅导；新师授课评估与培训</td><td>指导 / 点评记录</td></tr>
+          <tr><td class="t">考后 1–2 周</td><td class="a">期中 / 期末 / 中高考 / 模拟考试卷收集反馈，审核后统一上传；按考试周期分配收集编辑任务</td><td>试卷库增量</td></tr>
+          <tr><td class="t">月末</td><td class="a">教研反馈汇总、进步率过程跟进、备考清单推进、资源库与试卷库增量盘点</td><td>月度小结</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 04 周度 -->
+  <section id="m4">
+    <div class="sec-hd"><span class="no">04 / 金 · 收敛成器</span><h3>周度五日</h3><span class="desc">暗红高亮为原表硬时点</span></div>
+    <div class="days">
+      <div class="day key"><div class="dd">MON · 周一</div><div class="cc"><b>17:00 前</b> 上周教研反馈邮件<br>本周教研会 / 例会准备，排定带教、听课、检查</div></div>
+      <div class="day key"><div class="dd">TUE · 周二</div><div class="cc"><b>22:00 前</b>（每月第 1 周）月度计划审核反馈；<b>次周周二 22:00</b> 二次反馈</div></div>
+      <div class="day"><div class="dd">WED · 周三</div><div class="cc">听课 + 反馈表，对接 TR / M / S / DOS；集中处理上传讲义审核与「驳回」</div></div>
+      <div class="day"><div class="dd">THU · 周四</div><div class="cc">教研员带教例会汇报；专业问题交流会；课题打磨跟进 1 次课</div></div>
+      <div class="day"><div class="dd">FRI · 周五</div><div class="cc">三类案例归档（带教 / 解决问题 / 学员问题）；资源库与试卷库周盘点</div></div>
+    </div>
+  </section>
+
+  <!-- 05 每日 -->
+  <section id="m5">
+    <div class="sec-hd"><span class="no">05 / 水 · 润下积累</span><h3>每日日课</h3><span class="desc">与今日指挥台勾选联动 · 原表最细只到周，本层为推排</span></div>
+    <div class="card">
+      <h4>每日必做 <small>不分星期 · 天天执行</small></h4>
+      <div class="daily" id="dailyTasks"></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h4>周一至周五 · 当日重点</h4>
+        <table>
+          <thead><tr><th style="width:70px">星期</th><th>重点</th><th style="width:110px">硬时点</th></tr></thead>
+          <tbody>
+            <tr><td class="t">周一</td><td class="a">教研反馈邮件、排本周计划</td><td class="hot">17:00 前</td></tr>
+            <tr><td class="t">周二</td><td class="a">计划审核 / 二次反馈</td><td class="hot">22:00 前</td></tr>
+            <tr><td class="t">周三</td><td class="a">听课、讲义审核集中处理</td><td>—</td></tr>
+            <tr><td class="t">周四</td><td class="a">带教例会、课题打磨</td><td>周内例会</td></tr>
+            <tr><td class="t">周五</td><td class="a">案例归档、周盘点</td><td>—</td></tr>
+            <tr><td class="t">周日</td><td class="a">周报（与校区节奏衔接）</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h4>日内节奏 <small>推排 · 可选</small></h4>
+        <table>
+          <thead><tr><th style="width:110px">时段</th><th>安排</th></tr></thead>
+          <tbody>
+            <tr><td class="t">上午</td><td class="a">讲义 / 资源审核、任务包答疑、确认当日优先级</td></tr>
+            <tr><td class="t">下午</td><td class="a">听课、参与校区教研会、带教交流、定点支持</td></tr>
+            <tr><td class="t">收尾 15′</td><td class="a">当日记录归档，列次日待办与待跟进事项</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px" class="note">
+          <span class="serif">相生闭环</span>　木（季度立项）→ 火（月度推进）→ 土（今日统摄 / 季末复盘）→ 金（周度成器）→ 水（每日积累）→ 复生木，对应「规划 → 执行 → 复盘 → 再规划」的教学管理循环。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="m6">
+    <div class="sec-hd"><span class="no">附 / 编制说明</span><h3>口径与待确认</h3></div>
+    <div class="note">
+      <b>配色依据：</b>火（绛赤 <span style="font-family:var(--mono);font-size:11px">#9B2B38</span>）与金（鎏金 <span style="font-family:var(--mono);font-size:11px">#D4AF37</span>）为双主色，中间以土（赭 <span style="font-family:var(--mono);font-size:11px">#B08A46</span>）过渡，取「火生土、土生金」相生；玄底为水，青为木。五行色仅用于四时轴、季度卡与图例，界面主体保持暗红 + 金 + 玄三色，避免繁缛。<br>
+      <b>数据来源：</b>《教研部岗位职责.xls》sheet1「教研经理岗位职责」（6 维度 / 3·4·5 分档）与 sheet2「教研主管岗位职责」（24 项工作内容 / 时间节点）。原文件未做任何修改。
+      <ul class="chk">
+        <li><b>「每天」层为推排</b>：原表最细到周，日课与日内时段是按周月频次下沉的建议，非原表明文。</li>
+        <li><b>「周一中午17:00前」原文冲突</b>：需确认 12:00 还是 17:00。</li>
+        <li><b>27财年起止</b>：本台按 2026.3–2027.2 推排，须以集团学科教研年历校准。</li>
+        <li><b>大考 / 专业考绝对日期</b>：原表只给相对时点（考前 2 个月、考后 1–2 周等），需由校区「教学事件」日历确定。</li>
+        <li><b>验收档位</b>：统一取 sheet1 的 5 分档；若按 3 分档起步，Q1 / Q2 目标需相应下调。</li>
+        <li><b>sheet1「专业考」缺 4 分档</b>（原表只有 3 / 5 两档），未擅自补。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    教研管理工作台 · 27财年 · 五行四时　|　纯静态单页，勾选与进度存 localStorage（jy_workbench_v1），不上传任何数据<br>
+    配套文件：<a href="plan.html" style="color:var(--gold)">27财年教研部工作节奏规划</a>（完整四级规划，可打印下发）
+  </footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY='jy_workbench_v1';
+  var state={checks:{},metrics:{}};
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object'){state.checks=s.checks||{};state.metrics=s.metrics||{}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('on')},1900)}
+
+  var now=new Date();
+  var Y=now.getFullYear(),M=now.getMonth()+1,D=now.getDate(),W=now.getDay();
+  var fy=(M>=3)?(Y-1999):(Y-2000);
+  var Q=M>=3&&M<=5?1:M>=6&&M<=8?2:M>=9&&M<=11?3:4;
+  var season=['','春 · 木','夏 · 火','秋 · 金','冬 · 水'][Q];
+  var seasonColor=['','var(--qing)','var(--red-lit)','var(--gold)','var(--xuan)'][Q];
+  var wk=['周日','周一','周二','周三','周四','周五','周六'][W];
+  var weekNo=Math.floor((D-1)/7)+1;
+  var quarterEnd=(M===5||M===8||M===11||M===2);
+  var monthEnd=D>=25;
+  var dateKey=Y+'-'+('0'+M).slice(-2)+'-'+('0'+D).slice(-2);
+
+  var bar=document.getElementById('todaybar');
+  bar.innerHTML='<span class="d">'+Y+' 年 '+M+' 月 '+D+' 日 · '+wk+'</span>'
+    +'<span class="pill">'+fy+'财年 · Q'+Q+'</span>'
+    +'<span class="pill" style="color:'+seasonColor+';border-color:'+seasonColor+'">当令 '+season+'</span>'
+    +'<span class="pill">'+M+'月第 '+weekNo+' 周</span>'
+    +(quarterEnd?'<span class="pill hot">季末 · 土旺复盘</span>':'')
+    +'<span class="spacer"></span>'
+    +'<span class="qi">数据源：教研部岗位职责.xls · sheet1 / sheet2</span>';
+
+  var daily=[
+    {id:'d1',k:'审核',t:'审核教研员当日上传讲义：命名规范、统一标准，不规范给予「驳回」'},
+    {id:'d2',k:'资源',t:'学科资源库与试卷库增量维护（讲义、汇编、试卷分类汇总）'},
+    {id:'d3',k:'任务包',t:'教研员任务包当日答疑与质量指导'},
+    {id:'d4',k:'支持',t:'响应校区教研需求：流程、标准、质量、新师带教问题'},
+    {id:'d5',k:'带教',t:'带教与课题打磨当日留痕（年级、性格、程度、教学计划）'},
+    {id:'d6',k:'进步率',t:'教研员进步率与学科备考清单过程跟进'}
+  ];
+  var focus={
+    1:[{id:'w1',w:'17:00 前',t:'完成上周教研反馈邮件',hot:true},{id:'w2',w:'周一',t:'本周教研会 / 例会准备，排定带教、听课、检查安排'}],
+    2:[{id:'w3',w:'22:00 前',t:weekNo===1?'月度教研计划审核反馈（依据年历、季度规划、教学事件）':weekNo===2?'对重新提交计划做二次反馈（修改上限一周）':'教研计划跟进与资料准备',hot:weekNo<=2}],
+    3:[{id:'w4',w:'周三',t:'听课并填写反馈表，及时对接 TR / M / S / DOS'},{id:'w5',w:'周三',t:'集中处理本周上传讲义审核与「驳回」'}],
+    4:[{id:'w6',w:'周内例会',t:'教研员带教情况汇报；按需组织专业问题交流会'},{id:'w7',w:'周四',t:'课题打磨跟进 1 次课（季度 6–8 次课折算）'}],
+    5:[{id:'w8',w:'周五',t:'三类案例归档：带教案例 / 解决问题案例 / 学员问题案例'},{id:'w9',w:'周五',t:'资源库与试卷库周盘点，整理周报素材'}],
+    6:[{id:'w10',w:'周六',t:'机动：讲义 / 资源补审、下周计划预排（推排）'}],
+    0:[{id:'w11',w:'周日',t:'周报汇总（与校区固定周报节奏衔接，非原表内容）'}]
+  };
+  var today=daily.map(function(x){return {id:x.id,t:x.t,w:'每日',scope:'daily'}}).concat(focus[W].slice());
+  if(quarterEnd)today.push({id:'q1',w:'季末',t:'季度复盘：系列培训成果留存与二次学习、全校区讲义检查覆盖、定点支持问题闭环',hot:true});
+  if(monthEnd)today.push({id:'q2',w:'月末',t:'月度收口：教研反馈汇总、进步率跟进、资源库与试卷库增量盘点'});
+  if(M===9||M===10)today.push({id:'q3',w:'专业考',t:'专业考窗口：考前 2 个月出卷 / 考前 2 周定稿封存 / 考后 1 周批阅反馈'});
+
+  function taskHTML(list,cls){
+    return list.map(function(x){
+      var key=dateKey+'_'+x.id+'@'+(x.scope||cls);
+      var on=!!state.checks[key];
+      return '<label class="task'+(on?' done':'')+'"><input type="checkbox" data-k="'+key+'"><span class="tx">'+x.t+'</span><span class="when'+(x.hot?' hot':'')+'">'+x.w+'</span></label>';
+    }).join('');
+  }
+  document.getElementById('todayTasks').innerHTML=taskHTML(today,'today');
+  document.getElementById('taskCount').textContent='共 '+today.length+' 项';
+  document.getElementById('dailyTasks').innerHTML=daily.map(function(x){
+    var key=dateKey+'_'+x.id+'@daily';
+    var on=!!state.checks[key];
+    return '<label class="ditem'+(on?' ok':'')+'"><input type="checkbox" data-k="'+key+'"><span class="dt">'+x.t+'</span><span class="dk">'+x.k+'</span></label>';
+  }).join('');
+
+  document.addEventListener('change',function(e){
+    var el=e.target;
+    if(el.tagName==='INPUT'&&el.type==='checkbox'&&el.dataset.k){
+      var k=el.dataset.k;state.checks[k]=el.checked;save();
+      Array.prototype.forEach.call(document.querySelectorAll('input[type="checkbox"][data-k]'),function(cb){
+        if(cb.dataset.k!==k)return;
+        cb.checked=el.checked;
+        var lab=cb.closest('label');if(!lab)return;
+        if(lab.classList.contains('task'))lab.classList.toggle('done',el.checked);
+        if(lab.classList.contains('ditem'))lab.classList.toggle('ok',el.checked);
+      });
+      toast(el.checked?'已记录完成':'已取消勾选');
+    }
+    if(el.tagName==='INPUT'&&el.type==='range'&&el.dataset.m){
+      var v=parseInt(el.value,10);state.metrics[el.dataset.m]=v;save();
+      var wrap=el.closest('.metric');wrap.querySelector('.bar i').style.width=v+'%';wrap.querySelector('.vl').textContent=v+'%';
+    }
+  });
+
+  var metrics=[
+    {id:'a',n:'人员管理',s:'梯队搭建 / 教研主管带教计划达成'},
+    {id:'b',n:'教学质量',s:'整体进步率≥75%，教研员≥85%'},
+    {id:'c',n:'资源管理',s:'讲义库 100% / 大考试卷收集 100% + 真题全科'},
+    {id:'d',n:'项目管理',s:'技能考、押题大赛、校区支援、两本一测成体系'},
+    {id:'e',n:'常规管理',s:'教研体系成熟 + 1–2 项示范亮点 / 季度系列培训 / 专业考 0 错误'},
+    {id:'f',n:'教法研究',s:'教学设计培训落地 / 示范课完整并用于新师带教'}
+  ];
+  document.getElementById('metrics').innerHTML=metrics.map(function(m){
+    var v=state.metrics[m.id]||0;
+    return '<div class="metric"><div class="top"><span class="nm">'+m.n+'</span><span class="vl">'+v+'%</span></div>'
+      +'<div class="bar"><i style="width:'+v+'%"></i></div>'
+      +'<input type="range" min="0" max="100" step="5" value="'+v+'" data-m="'+m.id+'">'
+      +'<div class="std">'+m.s+'</div></div>';
+  }).join('');
+
+  var seasons=[
+    {c:'var(--qing)',nm:'春 · 木',q:'Q1',tm:'3月 – 5月',goal:'生发立项：梯队搭建与带教计划成型，讲义库 60%→80% 起步，季度培训与复盘机制跑通',li:[['3月','发布教研年历与季度规划；目标拆解到岗；定带教名单与进步率目标'],['3–4月','定四类讲义标准与命名规范；审核上传讲义；启动资源库与试卷库'],['4–5月','期中试卷考后 1–2 周收集上传；按考试周期分配任务，出具阶段测试卷'],['5月','Q1 系列培训 + 复盘；覆盖所有校区一轮讲义检查；定点支持 ≥1 校区']]},
+    {c:'var(--red-lit)',nm:'夏 · 火',q:'Q2',tm:'6月 – 8月',goal:'推进执行：当年真题全科 + 试卷分析 + 下阶段授课计划，讲义库 100%，H1 进步率达标',li:[['6月','中高考真题收集与试卷分析；押题大赛、校区支援、协助技能考统筹'],['6–7月','期末大考试卷考后 1–2 周收集反馈，审核后统一上传'],['7–8月','暑期备课：毕业班讲义库补齐 100%；录制课模 Demo 课'],['8月','H1 进步率复盘；Q2 复盘；上半年资源达成率盘点']]},
+    {c:'var(--gold)',nm:'秋 · 金',q:'Q3',tm:'9月 – 11月',goal:'收敛精炼：专业考 0 错误且符合专业提升要求，新师从严选拔，教学设计培训落地见效',li:[['9月','教研年历滚动；新师评估与培训；专业考考前 2 个月启动出卷'],['10月','开考前 2 周定稿封存（不得修改）；考后 1 周完成批阅、统计、反馈邮件'],['11月','期中试卷收集上传；Q3 系列培训 + 复盘；教学设计效果验收']]},
+    {c:'var(--xuan)',nm:'冬 · 水',q:'Q4',tm:'12月 – 2月',goal:'蓄藏归藏：sheet1 全部 5 分档验收，教研体系成熟 + 1–2 项示范亮点，输出次年规划',li:[['12月','两本一测标准完善形成可复制经验；示范课完整并用于新师带教；提炼亮点'],['1月','期末试卷收集上传；教研体系成熟度盘点；团队建设成果验收'],['2月','27财年总复盘：梯队 / 进步率 / 讲义库 / 题库 / 培训留存；出 28 财年草案']]}
+  ];
+  document.getElementById('seasons').innerHTML=seasons.map(function(s){
+    return '<div class="season" style="--c:'+s.c+'"><div class="sh"><span class="nm">'+s.nm+'</span><span class="tm">'+s.q+' · '+s.tm+'</span></div>'
+      +'<div class="goal">'+s.goal+'</div><ul>'
+      +s.li.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')
+      +'</ul><div class="tu">土旺 · 季末复盘：成果留存、二次学习、下季调整</div></div>';
+  }).join('');
+
+  var links=Array.prototype.slice.call(document.querySelectorAll('.side nav a'));
+  var secs=Array.prototype.slice.call(document.querySelectorAll('main section'));
+  links.forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){setActive(a.getAttribute('href').slice(1))},60)})});
+  function setActive(id){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-15% 0px -70% 0px'});
+    secs.forEach(function(s){io.observe(s)});
+  }
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key>='1'&&e.key<='6'){e.preventDefault();var t=document.getElementById('m'+e.key);if(t)t.scrollIntoView({behavior:'smooth'});setActive('m'+e.key)}
+    if(e.key==='Escape'){document.getElementById('m1').scrollIntoView({behavior:'smooth'});setActive('m1')}
+  });
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')!=='day';
+    document.documentElement.setAttribute('data-theme',dark?'day':'night');
+    toast(dark?'已切至素昼':'已切至玄夜');
+  });
+})();
+</script>
+</body>
+</html>
