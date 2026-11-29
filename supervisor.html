@@ -310,6 +310,44 @@ body:not(.refs-open) .refsec{display:none}
 .sup-empty{padding:13px;text-align:center;font-size:11.5px;color:var(--text-3);border:1px dashed var(--line);border-radius:6px}
 .dup-note{margin:0 0 10px!important;padding:7px 12px;font-size:10.5px;line-height:1.55;border-left-width:2px}
 @media(max-width:768px){.focus li .fw{display:none}.flowbar .fs{display:none}}
+
+/* ---- 日 / 周自动反馈 ---- */
+.alertbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);font-size:12px;line-height:1.6}
+.alertbar.ok{border-color:var(--qing);color:var(--text-2)}
+.alertbar.warn{background:var(--red-soft);border-color:var(--red);color:var(--text)}
+.alertbar .ai{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--text-3)}
+.alertbar .at{flex:1}
+.alertbar b{color:var(--red-lit)}
+.alertbar.ok b{color:var(--qing)}
+.daystrip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.daystrip .dc{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:9px 7px;text-align:center}
+.daystrip .dc .dd{font-family:var(--mono);font-size:9.5px;color:var(--text-3)}
+.daystrip .dc .ds{font-family:var(--serif);font-size:12.5px;margin:4px 0;color:var(--text-2)}
+.daystrip .dc .dp{font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.daystrip .dc.ok{border-color:var(--qing)}
+.daystrip .dc.ok .ds{color:var(--qing)}
+.daystrip .dc.missing{border-color:var(--red);background:var(--red-soft)}
+.daystrip .dc.missing .ds{color:var(--red-lit)}
+.daystrip .dc.today{border-color:var(--gold)}
+.daystrip .dc.today .ds{color:var(--gold-lit)}
+.daystrip .dc.notrack{opacity:.45}
+.weekrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.repcard{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--panel-2)}
+.repcard.missing{border-color:var(--red);background:var(--red-soft)}
+.repcard .rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
+.repcard .rh b{font-family:var(--serif);font-size:13px;color:var(--text)}
+.repcard .rh span{font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.repcard .rl{font-size:11px;color:var(--text-2);line-height:1.8}
+.undone{border-left:2px solid var(--red);padding:7px 11px;margin-bottom:7px;background:var(--panel-2);font-size:11.5px;color:var(--text-2);line-height:1.65}
+.undone b{color:var(--red-lit);font-family:var(--mono);font-size:10px;margin-right:8px}
+.repbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 13px;margin-bottom:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);font-size:11.5px;color:var(--text-2)}
+.repbar .rk{font-family:var(--mono);font-size:10px;color:var(--text-3);letter-spacing:.08em}
+.repbar b{color:var(--qing)}
+.repbar b.warn{color:var(--red-lit)}
+.repfold{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px}
+.repfold>summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:12.5px;color:var(--gold-lit)}
+.repfold>summary::-webkit-details-marker{display:none}
+@media(max-width:768px){.daystrip{grid-template-columns:repeat(4,1fr)}.weekrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="supervisor-page" data-view="supervisor">
@@ -340,6 +378,7 @@ body:not(.refs-open) .refsec{display:none}
     <div class="navgrp mgr-only">管理动作</div>
     <a href="#m9" class="mgr-only"><i>09</i>下发任务</a>
     <a href="#m10" class="mgr-only"><i>10</i>反馈复核</a>
+    <a href="#m12" class="mgr-only"><i>12</i>日 / 周反馈</a>
     <div class="navgrp mgr-only">参考资料</div>
     <a href="#m3" class="mgr-only"><i>03</i>周度五日</a>
     <a href="#m4" class="mgr-only"><i>04</i>月度节点</a>
@@ -372,6 +411,7 @@ body:not(.refs-open) .refsec{display:none}
 
   <section id="m1" class="mgr-only">
     <div class="sec-hd"><span class="no">01 / 今日</span><h3>今日指挥台</h3><span class="desc">状态 / 备注 / 顺延 / 新增 · 数据存本机</span></div>
+    <div class="alertbar mgr-only" id="alertBar"></div>
     <div class="focus mgr-only">
       <div class="fh"><b>今天先做这三件</b><span id="focusMgrHint"></span></div>
       <ul id="focusMgrList"></ul>
@@ -581,6 +621,11 @@ body:not(.refs-open) .refsec{display:none}
       <button class="btn sm sup-page-only" id="flowImport" type="button">导入下发包</button>
       <button class="btn sm ghost sup-page-only" id="flowExport" type="button">导出反馈</button>
     </div>
+    <div class="repbar" id="supRepBar"></div>
+    <details class="repfold" id="supRepFold">
+      <summary>展开近 7 日 / 本周反馈明细 <span class="caret">▸</span></summary>
+      <div id="supRepDetail" style="margin-top:9px"></div>
+    </details>
     <div class="stack">
       <div class="card">
         <h4>经理下发 · 待办 <span class="acts"><label class="btn sm ghost sup-page-only" style="text-align:center;cursor:pointer">↑ 导入下发包<input type="file" id="dispImport" accept=".json,application/json" hidden></label><button class="btn sm ghost sup-page-only" id="fbExport" type="button">↓ 导出反馈 JSON</button></span></h4>
@@ -601,6 +646,23 @@ body:not(.refs-open) .refsec{display:none}
     </details>
   </section>
 
+  <section id="m12" class="mgr-only">
+    <div class="sec-hd"><span class="no">12 / 反馈</span><h3>日 / 周反馈看板</h3><span class="desc">未反馈视为未完成 · 自然周（周一至周日）</span></div>
+    <div class="card">
+      <h4>近 7 日反馈 <small id="repSource"></small></h4>
+      <div class="daystrip" id="dayStrip"></div>
+      <div style="font-size:10.5px;color:var(--text-3);margin-top:9px;line-height:1.7" id="repRule"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h4>周反馈 <small>上周 / 本周</small></h4>
+      <div class="weekrow" id="weekCards"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h4>未完成事项 <small>缺反馈日 + 当日未完成清单</small></h4>
+      <div id="undoneList"></div>
+    </div>
+  </section>
+
   <footer>
     教研主管工作台 · 27财年 · 子台　|　纯静态单页，数据存 localStorage（jy_supervisor_v1），不上传任何数据<br>
     由 <a href="index.html" style="color:var(--gold)">教研经理工作台</a> 下发任务；填好的反馈导出 JSON 交经理导入。
@@ -612,7 +674,7 @@ body:not(.refs-open) .refsec{display:none}
 <script>
 (function(){
   var KEY='jy_supervisor_v1', VER=3, PAGE='supervisor', LOG_ROLE='supervisor';
-  var DEF={v:VER,checks:{},metrics:{},overrides:{},custom:[],dayLog:{},settings:{fyStart:3,events:[]},metricMode:'manual',dispatched:[],feedbacks:{},viewRole:'supervisor'};
+  var DEF={v:VER,checks:{},metrics:{},overrides:{},custom:[],dayLog:{},settings:{fyStart:3,events:[],trackStart:''},metricMode:'manual',dispatched:[],feedbacks:{},viewRole:'supervisor',activity:{},supReports:null};
   var state=load();
   function load(){
     var s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
@@ -622,6 +684,7 @@ body:not(.refs-open) .refsec{display:none}
     o.settings.events=o.settings.events||[];
     o.overrides=o.overrides||{};o.custom=o.custom||[];o.dayLog=o.dayLog||{};o.checks=o.checks||{};o.metrics=o.metrics||{};
     o.dispatched=o.dispatched||[];o.feedbacks=o.feedbacks||{};
+    o.activity=o.activity||{};o.supReports=o.supReports||null;o.settings.trackStart=o.settings.trackStart||'';
     o.viewRole=PAGE==='manager'?'manager':'supervisor';
     if(!s.v){o.v=VER;Object.keys(o.checks).forEach(function(k){
       if(!o.checks[k])return;var m=k.match(/^(\d{4}-\d{2}-\d{2})_(.+)@.+$/);
@@ -821,9 +884,12 @@ body:not(.refs-open) .refsec{display:none}
   function tk(t){return t.date+'|'+t.id}
   function ovOf(t){return state.overrides[tk(t)]||{status:'todo',note:'',postponed:t.postponed||0}}
   function statusOf(t){var o=ovOf(t);return o.status||(state.checks[TODAY+'_'+t.id+'@today']||state.checks[TODAY+'_'+t.id+'@daily']?'done':'todo')}
-  function setOv(t,patch){var k=tk(t),o=ovOf(t);Object.keys(patch).forEach(function(p){o[p]=patch[p]});state.overrides[k]=o;save()}
+  function setOv(t,patch){var k=tk(t),o=ovOf(t);Object.keys(patch).forEach(function(p){o[p]=patch[p]});state.overrides[k]=o;
+    if(!state.activity[t.date])state.activity[t.date]={n:0,at:''};
+    state.activity[t.date].n++;state.activity[t.date].at=new Date().toLocaleString('zh-CN');save()}
 
   function ensureLog(){
+    if(!state.settings.trackStart){state.settings.trackStart=TODAY;save()}
     if(state.viewRole!==LOG_ROLE)return;
     if(!state.dayLog[TODAY]){
       state.dayLog[TODAY]=baseTasks().map(function(t){return {id:t.id,text:t.text,when:t.when,dim:t.dim,scope:t.scope||''}});
@@ -1076,7 +1142,154 @@ body:not(.refs-open) .refsec{display:none}
     if(hs)hs.textContent='未完成 '+sn+' 项 · 硬时点优先';
   }
 
-  function renderAll(){renderBar();renderToday();renderMetrics();renderWeek();renderDaily();renderEvents();renderStatic();renderGrade();renderBasisOpts();renderDispatch();renderFeedback();renderSup();renderFocus();fillSelects();renderView()}
+  function mondayOf(d){
+    var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()),w=x.getDay();
+    x.setDate(x.getDate()+(w===0?-6:1-w));return dkey(x);
+  }
+  function weekDates(mon){
+    var y=+mon.slice(0,4),m=+mon.slice(5,7)-1,dd=+mon.slice(8,10),a=[],i;
+    for(i=0;i<7;i++)a.push(dkey(new Date(y,m,dd+i)));return a;
+  }
+  function weekEnd(mon){return weekDates(mon)[6]}
+  function weekLabel(mon){var ds=weekDates(mon);return mon.slice(5).replace('-','/')+' – '+ds[6].slice(5).replace('-','/')}
+  function repStart(rep){return (rep&&rep.trackStart)||state.settings.trackStart||TODAY}
+  function activityOf(dk,rep){
+    if(rep&&rep.days&&rep.days[dk]&&typeof rep.days[dk].activity==='number')return rep.days[dk].activity;
+    var a=state.activity&&state.activity[dk]?state.activity[dk].n:0;
+    if(!a){var pre=dk+'|';a=Object.keys(state.overrides).filter(function(k){return k.indexOf(pre)===0}).length}
+    return a;
+  }
+  function dayReport(dk,rep){
+    if(rep&&rep.days&&rep.days[dk])return rep.days[dk];
+    var log=state.dayLog[dk]||[],total=log.length,done=0,blocked=0,undone=[];
+    log.forEach(function(t){
+      var st=statusOf({id:t.id,date:dk});
+      if(st==='done')done++;
+      else{if(st==='blocked')blocked++;undone.push({text:t.text,status:st,when:t.when||''})}
+    });
+    var act=activityOf(dk,rep);
+    return {date:dk,total:total,done:done,blocked:blocked,pct:total?Math.round(done/total*100):0,
+      activity:act,undone:undone,hasLog:!!state.dayLog[dk],feedback:act>0?'reported':'missing'};
+  }
+  function dayStatus(dk,rep){
+    if(dk>TODAY)return 'future';
+    if(dk===TODAY)return 'today';
+    if(dk<repStart(rep))return 'notrack';
+    return activityOf(dk,rep)>0?'ok':'missing';
+  }
+  function weekReport(mon,rep){
+    if(rep&&rep.weeks&&rep.weeks[mon])return rep.weeks[mon];
+    var ds=weekDates(mon),tot=0,dn=0,bk=0,act=0,rd=0,md=[],undone=[];
+    ds.forEach(function(dk){
+      var r=dayReport(dk,rep);
+      tot+=r.total;dn+=r.done;bk+=r.blocked;act+=r.activity;
+      if(r.activity>0)rd++;else md.push(dk);
+      r.undone.forEach(function(u){undone.push({date:dk,text:u.text,status:u.status})});
+    });
+    return {week:mon,label:weekLabel(mon),days:ds,total:tot,done:dn,blocked:bk,
+      pct:tot?Math.round(dn/tot*100):0,activity:act,reportedDays:rd,missingDays:md,
+      undone:undone,feedback:act>0?'reported':'missing'};
+  }
+  function weekStatus(mon,rep){
+    var end=weekEnd(mon);
+    if(end>=TODAY)return 'current';
+    if(mon<repStart(rep))return 'notrack';
+    return weekReport(mon,rep).activity>0?'ok':'missing';
+  }
+  function activeRep(){
+    return (PAGE==='manager'&&state.supReports&&Object.keys(state.supReports.days||{}).length)?state.supReports:null;
+  }
+  function lastNDays(n){var a=[],i;for(i=n-1;i>=0;i--)a.push(dkey(new Date(now.getTime()-i*86400000)));return a}
+  function alertData(){
+    var rep=activeRep(),past=lastNDays(8).filter(function(d){return d<TODAY});
+    var miss=past.filter(function(d){return dayStatus(d,rep)==='missing'});
+    var thisMon=mondayOf(now),lastMon=mondayOf(new Date(now.getTime()-7*86400000));
+    return {rep:rep,miss:miss,past:past,thisMon:thisMon,lastMon:lastMon,
+      thisWeek:weekStatus(thisMon,rep),lastWeek:weekStatus(lastMon,rep)};
+  }
+  function buildPacket(){
+    var days={},weeks={},i,dk;
+    for(i=0;i<90;i++){
+      dk=dkey(new Date(now.getTime()-i*86400000));
+      if(state.dayLog[dk]||activityOf(dk,null)>0)days[dk]=dayReport(dk,null);
+    }
+    for(i=0;i<12;i++){
+      var mon=mondayOf(new Date(now.getTime()-i*7*86400000));
+      weeks[mon]=weekReport(mon,null);
+    }
+    return {type:'jy_feedback',from:'教研主管',date:TODAY,
+      feedbacks:state.feedbacks,trackStart:state.settings.trackStart||TODAY,
+      days:days,weeks:weeks,exportedAt:new Date().toLocaleString('zh-CN')};
+  }
+  function renderAlerts(){
+    var a=alertData(),host=document.getElementById('alertBar');
+    if(host&&PAGE==='manager'){
+      var n=a.miss.length,warn=(n>0||a.lastWeek==='missing');
+      host.className='alertbar mgr-only '+(warn?'warn':'ok');
+      host.innerHTML='<span class="ai">日 / 周反馈</span><span class="at">'
+        +(n>0?'<b>近 7 日 '+n+' 天未反馈（视为未完成）</b>　':'近 7 日日反馈齐全　')
+        +(a.lastWeek==='missing'?'<b>上周周反馈未反馈</b>　':a.lastWeek==='ok'?'上周周反馈已生成　':'上周未纳管　')
+        +'本周：'+(a.thisWeek==='current'?'待提交（不告警）':a.thisWeek==='ok'?'已反馈':'未反馈')
+        +(a.rep?'　·　来自主管反馈包':'　·　本机预演数据')
+        +'</span><button class="btn sm ghost" id="alertGo" type="button">查看看板</button>';
+    }
+    renderBoard(a);
+  }
+  function renderBoard(a){
+    var a2=a||alertData(),rep=a2.rep;
+    var src=document.getElementById('repSource');
+    if(src)src.textContent=rep?'来自主管反馈包 · '+(rep.importedAt||rep.exportedAt||'')+' 导入':'本机预演数据（导入主管反馈包后自动切换）';
+    var rule=document.getElementById('repRule');
+    if(rule)rule.textContent='判定口径：当天 / 本周为「待提交」不告警；已结束的日 / 周仍无任何状态更新即判「未反馈 → 视为未完成」。考核起始日 '+(repStart(rep))+' 之前的日期不纳管。';
+    var strip=document.getElementById('dayStrip');
+    if(strip)strip.innerHTML=lastNDays(7).map(function(dk){
+      var st=dayStatus(dk,rep),r=dayReport(dk,rep);
+      var label=st==='ok'?'已反馈':st==='missing'?'未反馈':st==='today'?'待提交':st==='notrack'?'未纳管':'—';
+      return '<div class="dc '+st+'"><div class="dd">'+dk.slice(5).replace('-','/')+' '+wk[new Date(dk+'T00:00:00').getDay()]+'</div>'
+        +'<div class="ds">'+label+'</div><div class="dp">'+(r.hasLog||rep?'完成 '+r.pct+'%':'无清单')+'</div></div>';
+    }).join('');
+    var wc=document.getElementById('weekCards');
+    if(wc)wc.innerHTML=[a2.lastMon,a2.thisMon].map(function(mon,i){
+      var st=i===0?a2.lastWeek:a2.thisWeek,wr=weekReport(mon,rep);
+      var s=st==='ok'?'已反馈':st==='missing'?'未反馈 · 视为未完成':st==='current'?'待提交（不告警）':'未纳管';
+      return '<div class="repcard '+(st==='missing'?'missing':'')+'"><div class="rh"><b>'+(i===0?'上周':'本周')+' · '+wr.label+'</b><span>'+s+'</span></div>'
+        +'<div class="rl">状态更新 '+wr.activity+' 次　·　有反馈 '+wr.reportedDays+' / 7 天　·　完成 '+wr.done+' / '+wr.total+'（'+wr.pct+'%）　·　未完成事项 '+wr.undone.length+' 条</div></div>';
+    }).join('');
+    var ul=document.getElementById('undoneList'),rows=[];
+    if(ul){
+      a2.miss.forEach(function(dk){
+        var r=dayReport(dk,rep);
+        rows.push('<div class="undone"><b>'+dk+'</b>当日无任何状态更新 → 按规则视为未完成'+(r.hasLog?'（当日应办 '+r.total+' 项）':'（无清单快照，可能未打开工作台）')+'</div>');
+        r.undone.slice(0,5).forEach(function(u){rows.push('<div class="undone"><b>　</b>'+esc(u.text)+' · '+fbLabel(u.status)+'</div>')});
+      });
+      if(a2.lastWeek==='missing'){
+        var wr2=weekReport(a2.lastMon,rep);
+        rows.push('<div class="undone"><b>上周</b>整周无状态更新 → 视为未完成（缺反馈日 '+wr2.missingDays.length+' 天）</div>');
+      }
+      if(!rows.length)rows.push('<div class="empty">近 7 日日反馈与上周周反馈齐全，没有需要警示的事项。</div>');
+      ul.innerHTML=rows.join('');
+    }
+    renderSupRep(a2);
+  }
+  function renderSupRep(a){
+    var a2=a||alertData(),rep=a2.rep,bar=document.getElementById('supRepBar');
+    if(bar){
+      var td=dayReport(TODAY,rep),tw=weekReport(a2.thisMon,rep);
+      bar.innerHTML='<span class="rk">日 / 周反馈</span>'
+        +'<span>今日：'+(td.activity>0?'<b>已自动反馈（'+td.activity+' 次状态更新，完成 '+td.pct+'%）</b>':'<b class="warn">尚无状态更新</b>')+'</span>'
+        +'<span>近 7 日缺反馈 <b class="'+(a2.miss.length?'warn':'')+'">'+a2.miss.length+'</b> 天</span>'
+        +'<span>本周：'+(a2.thisWeek==='current'?'待提交':'已反馈')+'（'+tw.reportedDays+'/7 天有更新）</span>'
+        +'<span style="flex:1"></span><span style="font-size:10px;color:var(--text-3)">按状态更新自动判定，无需手动提交</span>';
+    }
+    var det=document.getElementById('supRepDetail');
+    if(det)det.innerHTML=lastNDays(7).map(function(dk){
+      var st=dayStatus(dk,rep),r=dayReport(dk,rep);
+      var l=st==='ok'?'已反馈':st==='missing'?'<span style="color:var(--red-lit)">未反馈 · 视为未完成</span>':st==='today'?'待提交':'未纳管';
+      return '<div style="font-size:11px;line-height:1.9;color:var(--text-2)">'+dk+'　'+l+'　完成 '+r.done+'/'+r.total+(r.undone.length?'　未完成 '+r.undone.length+' 项':'')+'</div>';
+    }).join('');
+  }
+
+  function renderAll(){renderBar();renderToday();renderMetrics();renderWeek();renderDaily();renderEvents();renderStatic();renderGrade();renderBasisOpts();renderDispatch();renderFeedback();renderSup();renderFocus();renderAlerts();fillSelects();renderView()}
 
   function fillSelects(){
     var fd=document.getElementById('fDim'),nd=document.getElementById('newDim'),cur=fd.value;
@@ -1096,7 +1309,7 @@ body:not(.refs-open) .refsec{display:none}
     if(el.dataset&&el.dataset.act==='status'){
       var row=el.closest('.trow'),t={id:row.dataset.id,date:row.dataset.date,dim:row.dataset.dim};
       setOv(t,{status:el.value});var c=state.custom.filter(function(x){return x.id===t.id})[0];if(c){c.status=el.value;save()}
-      renderToday();renderDaily();renderMetrics();renderWeek();renderSup();renderFocus();toast('状态已更新');return;
+      renderToday();renderDaily();renderMetrics();renderWeek();renderSup();renderFocus();renderAlerts();toast('状态已更新');return;
     }
     if(el.dataset&&el.dataset.m&&el.type==='range'){
       state.metrics[el.dataset.m]=parseInt(el.value,10);save();
@@ -1123,7 +1336,9 @@ body:not(.refs-open) .refsec{display:none}
       var fr3=new FileReader();fr3.onload=function(){
         try{var o=JSON.parse(fr3.result);if(o.type!=='jy_feedback')throw new Error('不是主管反馈包');
           Object.keys(o.feedbacks||{}).forEach(function(k){state.feedbacks[k]=Object.assign({},state.feedbacks[k]||{},o.feedbacks[k])});
-          save();renderDispatch();renderFeedback();renderSup();toast('已合并 '+Object.keys(o.feedbacks||{}).length+' 条反馈');
+          if(o.days&&Object.keys(o.days).length)state.supReports={days:o.days,weeks:o.weeks||{},trackStart:o.trackStart||TODAY,importedAt:o.exportedAt||o.date,from:o.from||'教研主管'};
+          save();renderDispatch();renderFeedback();renderSup();renderAlerts();
+          toast('已合并 '+Object.keys(o.feedbacks||{}).length+' 条下发反馈'+(state.supReports?' · 含日/周自动反馈':''));
         }catch(err){toast('导入失败：'+err.message)}
       };fr3.readAsText(el.files[0]);el.value='';return;
     }
@@ -1179,6 +1394,7 @@ body:not(.refs-open) .refsec{display:none}
     }
     if(b.dataset.fold){var ds=Array.prototype.slice.call(document.querySelectorAll('details'));var open=ds.filter(function(x){return x.open}).length<ds.length/2;ds.forEach(function(x){x.open=open});return}
     if(b.id==='flowBackMgr'){var vm=document.getElementById('viewMgr');if(vm)vm.click();return}
+    if(b.id==='alertGo'){var m12=document.getElementById('m12');if(m12)m12.scrollIntoView({behavior:'smooth'});return}
     if(b.id==='flowGoDisp'){var m9=document.getElementById('m9');if(m9)m9.scrollIntoView({behavior:'smooth'});return}
     if(b.id==='flowGoView'){var vs=document.getElementById('viewSup');if(vs)vs.click();return}
     if(b.id==='flowImport'){var di=document.getElementById('dispImport');if(di)di.click();return}
@@ -1209,9 +1425,9 @@ body:not(.refs-open) .refsec{display:none}
       download(JSON.stringify({type:'jy_dispatch',from:'教研经理',date:TODAY,tasks:state.dispatched},null,2),'下发任务包_'+TODAY+'.json','application/json');
       toast('下发包已导出，交给主管在子台导入');return;
     }
-    if(b.id==='fbExport'){
-      download(JSON.stringify({type:'jy_feedback',from:'教研主管',date:TODAY,feedbacks:state.feedbacks},null,2),'主管反馈_'+TODAY+'.json','application/json');
-      toast('反馈已导出，交给经理导入');return;
+    if(b.id==='fbExport'||b.id==='flowExport'){
+      download(JSON.stringify(buildPacket(),null,2),'主管反馈_'+TODAY+'.json','application/json');
+      toast('反馈已导出（含近 90 日 / 12 周自动反馈），交给经理导入');return;
     }
     if(act==='dispdel'){
       if(!confirm('删除这条下发任务？'))return;
