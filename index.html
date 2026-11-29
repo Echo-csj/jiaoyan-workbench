@@ -29,163 +29,198 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1440px;margin:0 auto}
-
-/* 侧栏 */
-.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:30px 20px;display:flex;flex-direction:column;gap:26px;background:var(--panel)}
-.brand .seal{display:inline-block;width:34px;height:34px;border:1px solid var(--gold);border-radius:5px;color:var(--gold);font-family:var(--serif);font-size:19px;line-height:32px;text-align:center;margin-bottom:14px}
-.brand h1{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.06em;line-height:1.4}
-.brand .en{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--text-3);text-transform:uppercase;margin-top:6px}
-.wuxing{display:flex;flex-direction:column;gap:7px}
-.wuxing .wx{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-2)}
-.wuxing .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.wuxing .wx b{font-family:var(--serif);font-size:13px;color:var(--text);font-weight:600;width:18px}
-.wuxing .wx span{color:var(--text-3);font-size:11px;margin-left:auto;font-family:var(--mono)}
-.side nav{display:flex;flex-direction:column;gap:2px}
-.side nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:6px;color:var(--text-2);text-decoration:none;font-size:13px;transition:all .22s cubic-bezier(.2,.8,.2,1);border:1px solid transparent}
-.side nav a:hover{background:var(--panel-2);color:var(--text);transform:translateX(2px)}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:26px 20px;display:flex;flex-direction:column;gap:20px;background:var(--panel);overflow-y:auto}
+.brand .seal{display:inline-block;width:32px;height:32px;border:1px solid var(--gold);border-radius:5px;color:var(--gold);font-family:var(--serif);font-size:18px;line-height:30px;text-align:center;margin-bottom:12px}
+.brand h1{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.06em;line-height:1.4}
+.brand .en{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--text-3);text-transform:uppercase;margin-top:5px}
+.wuxing{display:flex;flex-direction:column;gap:6px}
+.wuxing .wx{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--text-2)}
+.wuxing .wx b{font-family:var(--serif);color:var(--gold);font-weight:600;width:12px}
+.wuxing .wx span{color:var(--text-3);font-size:10.5px;margin-left:auto;font-family:var(--mono)}
+.side nav{display:flex;flex-direction:column;gap:1px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;color:var(--text-2);text-decoration:none;font-size:12.5px;transition:all .22s;border:1px solid transparent}
+.side nav a:hover{background:var(--panel-2);color:var(--text)}
 .side nav a.on{background:var(--red-soft);border-color:var(--line-strong);color:var(--text)}
-.side nav a i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--gold);width:16px}
-.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
-.side .foot p{font-size:10.5px;color:var(--text-3);line-height:1.6}
-.theme-btn{border:1px solid var(--line-strong);background:transparent;color:var(--gold);border-radius:6px;padding:8px 12px;font-size:11.5px;font-family:var(--mono);cursor:pointer;transition:all .22s}
-.theme-btn:hover{background:var(--gold-soft)}
+.side nav a i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--gold);width:15px}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.side .foot p{font-size:10px;color:var(--text-3);line-height:1.6}
+.btn{border:1px solid var(--line-strong);background:transparent;color:var(--gold);border-radius:6px;padding:7px 11px;font-size:11px;font-family:var(--mono);cursor:pointer;transition:all .22s;white-space:nowrap}
+.btn:hover{background:var(--gold-soft);transform:translateY(-1px)}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid:hover{background:var(--red-lit)}
+.btn.sm{padding:4px 8px;font-size:10px}
+.btn.ghost{color:var(--text-2);border-color:var(--line)}
 
-/* 主区 */
 main{padding:0 40px 90px;min-width:0}
-.hero{padding:44px 0 26px;border-bottom:1px solid var(--line)}
-.hero .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
-.hero h2{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.04em;line-height:1.35}
-.hero p{color:var(--text-2);font-size:13px;margin-top:10px;max-width:760px}
-
-/* 四级下钻链 */
-.chain{display:flex;align-items:stretch;gap:0;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
-.chain .node{flex:1;min-width:104px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);padding:12px 13px;position:relative}
+.hero{padding:40px 0 24px;border-bottom:1px solid var(--line)}
+.hero .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.hero h2{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:.04em;line-height:1.35}
+.hero p{color:var(--text-2);font-size:12.5px;margin-top:8px;max-width:800px}
+.chain{display:flex;align-items:stretch;margin:20px 0 0;overflow-x:auto;padding-bottom:4px}
+.chain .node{flex:1;min-width:100px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);padding:10px 12px}
 .chain .node:first-child{border-radius:var(--radius) 0 0 var(--radius)}
 .chain .node:last-child{border-radius:0 var(--radius) var(--radius) 0}
 .chain .node+.node{border-left:0}
-.chain .node .n{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--c)}
-.chain .node .s{font-size:11px;color:var(--text-2);margin-top:3px;font-family:var(--mono)}
-.chain .node .t{font-size:11px;color:var(--text-3);margin-top:5px;line-height:1.5}
-.chain .gen{display:flex;align-items:center;padding:0 9px;font-family:var(--mono);font-size:10px;color:var(--gold);background:var(--panel);border-top:3px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
-
-/* 今日条 */
-.todaybar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:14px 18px;background:var(--panel-2);border:1px solid var(--line-strong);border-left:3px solid var(--red-lit);border-radius:var(--radius)}
-.todaybar .d{font-family:var(--serif);font-size:17px;color:var(--text)}
-.todaybar .pill{font-family:var(--mono);font-size:11px;padding:4px 9px;border:1px solid var(--line-strong);border-radius:4px;color:var(--gold)}
+.chain .node .n{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--c)}
+.chain .node .s{font-size:10.5px;color:var(--text-2);margin-top:2px;font-family:var(--mono)}
+.chain .node .t{font-size:10.5px;color:var(--text-3);margin-top:4px;line-height:1.5}
+.chain .gen{display:flex;align-items:center;padding:0 8px;font-family:var(--mono);font-size:10px;color:var(--gold);background:var(--panel);border-top:3px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+.todaybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;padding:12px 16px;background:var(--panel-2);border:1px solid var(--line-strong);border-left:3px solid var(--red-lit);border-radius:var(--radius)}
+.todaybar .d{font-family:var(--serif);font-size:16px;color:var(--text)}
+.todaybar .pill{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border:1px solid var(--line-strong);border-radius:4px;color:var(--gold)}
 .todaybar .pill.hot{background:var(--red-soft);color:var(--red-lit);border-color:var(--red)}
 .todaybar .spacer{flex:1}
-.todaybar .qi{font-size:11.5px;color:var(--text-2)}
+.todaybar .qi{font-size:11px;color:var(--text-2)}
 
-/* 模块 */
-section{padding-top:44px;scroll-margin-top:20px}
-.sec-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.sec-hd .no{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em}
-.sec-hd h3{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.04em}
-.sec-hd .desc{font-size:12px;color:var(--text-3);margin-left:auto;text-align:right}
-.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
-.card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.card h4{font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:9px}
-.card h4::before{content:'';width:3px;height:13px;background:var(--red-lit);border-radius:2px}
+section{padding-top:40px;scroll-margin-top:16px}
+.sec-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px;flex-wrap:wrap}
+.sec-hd .no{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.1em}
+.sec-hd h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.04em}
+.sec-hd .desc{font-size:11.5px;color:var(--text-3);margin-left:auto;text-align:right}
+.grid2{display:grid;grid-template-columns:1.18fr .82fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h4{font-size:12.5px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h4::before{content:'';width:3px;height:12px;background:var(--red-lit);border-radius:2px}
 .card h4 small{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text-3);font-weight:400}
+.card h4 .acts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 
-/* 任务清单 */
-.task{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
-.task:last-child{border-bottom:0}
-.task input{appearance:none;flex:none;width:15px;height:15px;border:1px solid var(--line-strong);border-radius:3px;margin-top:4px;cursor:pointer;transition:all .2s;position:relative}
-.task input:checked{background:var(--red);border-color:var(--red)}
-.task input:checked::after{content:'✓';position:absolute;left:2px;top:-4px;font-size:12px;color:#fff}
-.task .tx{flex:1;font-size:12.5px;color:var(--text-2);line-height:1.6}
-.task.done .tx{text-decoration:line-through;color:var(--text-3)}
-.task .when{font-family:var(--mono);font-size:10px;color:var(--gold);white-space:nowrap;margin-top:3px}
-.task .when.hot{color:var(--red-lit)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;padding-bottom:11px;border-bottom:1px dashed var(--line)}
+.toolbar label{font-size:10.5px;color:var(--text-3);font-family:var(--mono)}
+select,input[type=text],input[type=date],input[type=number],textarea{background:var(--panel-2);color:var(--text);border:1px solid var(--line-strong);border-radius:5px;padding:5px 8px;font-size:11.5px;font-family:var(--sans);outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--gold)}
+textarea{width:100%;resize:vertical;line-height:1.6;font-family:var(--mono);font-size:11px}
 
-/* 进度条 */
-.metric{margin-bottom:15px}
-.metric .top{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.trow{border-bottom:1px dashed var(--line);padding:9px 0}
+.trow:last-child{border-bottom:0}
+.trow .l1{display:flex;align-items:flex-start;gap:9px}
+.trow .tx{flex:1;font-size:12px;color:var(--text-2);line-height:1.6;min-width:0}
+.trow .tx.done{text-decoration:line-through;color:var(--text-3)}
+.dimtag{font-family:var(--mono);font-size:9.5px;color:var(--gold);border:1px solid var(--line-strong);border-radius:3px;padding:1px 5px;white-space:nowrap}
+.whentag{font-family:var(--mono);font-size:9.5px;color:var(--text-3);white-space:nowrap;margin-top:2px}
+.whentag.hot{color:var(--red-lit)}
+.whentag.carry{color:var(--ochre)}
+.tsel{font-size:10.5px;padding:3px 5px;flex:none}
+.st-todo{color:var(--text-3)} .st-doing{color:var(--gold)} .st-blocked{color:var(--red-lit)} .st-done{color:var(--qing)}
+.sttext{display:none}
+.trow .l2{display:flex;gap:6px;align-items:center;margin:6px 0 0 0;flex-wrap:wrap}
+.iconbtn{border:0;background:transparent;color:var(--text-3);font-size:10.5px;cursor:pointer;font-family:var(--mono);padding:2px 4px}
+.iconbtn:hover{color:var(--gold)}
+.notebox{margin-top:7px}
+.notebox[hidden]{display:none}
+.addrow{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.addrow input[type=text]{flex:1;min-width:150px}
+.empty{padding:18px 0;color:var(--text-3);font-size:12px;text-align:center}
+
+.metric{margin-bottom:13px}
+.metric .top{display:flex;align-items:baseline;justify-content:space-between;font-size:11.5px;margin-bottom:6px}
 .metric .top .nm{color:var(--text-2)}
 .metric .top .vl{font-family:var(--mono);font-size:11px;color:var(--gold)}
 .bar{height:5px;background:var(--panel-2);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.metric input[type=range]{width:100%;margin-top:8px;accent-color:var(--red);height:14px;cursor:pointer;background:transparent}
-.metric .std{font-size:10.5px;color:var(--text-3);margin-top:2px}
+.metric input[type=range]{width:100%;margin-top:7px;accent-color:var(--red);height:13px;cursor:pointer;background:transparent}
+.metric input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+.metric .std{font-size:10px;color:var(--text-3);margin-top:2px}
+.modebar{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.modebar span{font-size:10.5px;color:var(--text-3)}
 
-/* 季度卡 */
-.seasons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.season{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--radius);padding:18px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
-.season:hover{transform:translateY(-3px);border-color:var(--line-strong)}
-.season .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
-.season .sh .nm{font-family:var(--serif);font-size:17px;color:var(--c)}
-.season .sh .tm{font-family:var(--mono);font-size:11px;color:var(--text-3)}
-.season .goal{font-size:11.5px;color:var(--text-2);background:var(--panel-2);border-radius:5px;padding:8px 10px;margin-bottom:10px;line-height:1.6}
-.season ul{list-style:none;display:flex;flex-direction:column;gap:7px}
-.season li{font-size:12px;color:var(--text-2);padding-left:15px;position:relative;line-height:1.6}
-.season li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--c);border-radius:50%}
-.season li b{font-family:var(--mono);font-size:10.5px;color:var(--gold);margin-right:7px}
-.season .tu{margin-top:11px;border-top:1px dashed var(--line);padding-top:9px;font-size:11px;color:var(--ochre)}
+.weekbars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.wb{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:9px;text-align:center}
+.wb .wd{font-family:var(--mono);font-size:10px;color:var(--text-3)}
+.wb .wv{font-family:var(--mono);font-size:16px;color:var(--gold);margin:4px 0}
+.wb .wt{font-size:9.5px;color:var(--text-3)}
+.wb .wbar{height:4px;background:var(--panel);border-radius:2px;margin-top:6px;overflow:hidden}
+.wb .wbar i{display:block;height:100%;background:var(--red-lit);transition:width .5s ease}
+.wb.today{border-color:var(--gold)}
 
-/* 表格 */
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);font-weight:400;padding:11px 10px;border-bottom:1px solid var(--line)}
-td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--text-2);vertical-align:top}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-top:10px}
+summary{cursor:pointer;padding:11px 16px;font-size:12px;color:var(--text-2);list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸';color:var(--gold);font-size:11px}
+details[open] summary::before{content:'▾'}
+summary:hover{color:var(--text)}
+details .inner{padding:2px 16px 14px}
+.foldbar{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:400;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);color:var(--text-2);vertical-align:top}
 tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--panel-2)}
-td.t{font-family:var(--mono);color:var(--gold);white-space:nowrap;font-size:11px}
-td.a{color:var(--text)}
-td.hot{color:var(--red-lit)}
+td.t{font-family:var(--mono);color:var(--gold);white-space:nowrap;font-size:10.5px}
+td.a{color:var(--text)} td.hot{color:var(--red-lit)}
 
-/* 周度五日 */
-.days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.day{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
-.day:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.seasons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.season{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--radius);padding:15px}
+.season .sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.season .sh .nm{font-family:var(--serif);font-size:16px;color:var(--c)}
+.season .sh .tm{font-family:var(--mono);font-size:10.5px;color:var(--text-3)}
+.season .goal{font-size:11px;color:var(--text-2);background:var(--panel-2);border-radius:5px;padding:7px 9px;margin-bottom:8px;line-height:1.6}
+.season ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.season li{font-size:11.5px;color:var(--text-2);padding-left:13px;position:relative;line-height:1.55}
+.season li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;background:var(--c);border-radius:50%}
+.season li b{font-family:var(--mono);font-size:10px;color:var(--gold);margin-right:6px}
+.season .tu{margin-top:9px;border-top:1px dashed var(--line);padding-top:7px;font-size:10.5px;color:var(--ochre)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px}
 .day.key{background:var(--red-soft);border-color:var(--red)}
-.day .dd{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.08em;margin-bottom:9px}
+.day .dd{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.06em;margin-bottom:7px}
 .day.key .dd{color:var(--red-lit)}
-.day .cc{font-size:12px;color:var(--text-2);line-height:1.65}
-.day .cc b{color:var(--text);font-weight:600}
+.day .cc{font-size:11.5px;color:var(--text-2);line-height:1.6}
+.day .cc b{color:var(--text)}
+.daily{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ditem{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px}
+.ditem .dt{flex:1;font-size:11.5px;color:var(--text-2);line-height:1.55}
+.ditem .dk{font-family:var(--mono);font-size:9.5px;color:var(--text-3);white-space:nowrap}
+.ditem .dst{font-family:var(--mono);font-size:9.5px;color:var(--gold)}
 
-/* 每日 */
-.daily{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.ditem{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;cursor:pointer}
-.ditem input{appearance:none;flex:none;width:14px;height:14px;border:1px solid var(--line-strong);border-radius:3px;margin-top:3px;cursor:pointer;position:relative}
-.ditem input:checked{background:var(--gold);border-color:var(--gold)}
-.ditem input:checked::after{content:'✓';position:absolute;left:2px;top:-4px;font-size:11px;color:var(--bg)}
-.ditem .dt{flex:1;font-size:12px;color:var(--text-2);line-height:1.55}
-.ditem.ok .dt{color:var(--text-3);text-decoration:line-through}
-.ditem .dk{font-family:var(--mono);font-size:9.5px;color:var(--text-3);white-space:nowrap;margin-top:2px}
+.setgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field label{font-size:11px;color:var(--text-2)}
+.field .hint{font-size:10px;color:var(--text-3)}
+.evlist{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.evitem{display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;font-size:11.5px;flex-wrap:wrap}
+.evitem .en{flex:1;color:var(--text)}
+.evitem .ed{font-family:var(--mono);font-size:10.5px;color:var(--gold)}
+.evitem .et{font-family:var(--mono);font-size:9.5px;color:var(--text-3)}
 
-/* 说明 */
-.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius);padding:16px 18px;font-size:12.5px;color:var(--text-2);line-height:1.8}
-.note b{color:var(--text);font-weight:600}
-.note .serif{font-family:var(--serif);color:var(--gold-lit);font-size:14px}
-footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:11px;color:var(--text-3);font-family:var(--mono);line-height:1.9}
-.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;list-style:none;margin-top:12px;font-family:var(--sans);font-size:12px}
-.chk li{padding-left:16px;position:relative;line-height:1.7}
-.chk li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--ochre);transform:rotate(45deg)}
-
-.toast{position:fixed;right:24px;bottom:24px;z-index:60;background:var(--panel-2);border:1px solid var(--line-strong);border-left:3px solid var(--gold);color:var(--text);padding:11px 16px;border-radius:6px;font-size:12px;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius);padding:14px 16px;font-size:12px;color:var(--text-2);line-height:1.8}
+.note b{color:var(--text)}
+.note .serif{font-family:var(--serif);color:var(--gold-lit);font-size:13px}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:7px 22px;list-style:none;margin-top:10px;font-size:11.5px}
+.chk li{padding-left:14px;position:relative;line-height:1.65}
+.chk li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--ochre);transform:rotate(45deg)}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:10.5px;color:var(--text-3);font-family:var(--mono);line-height:1.9}
+.toast{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--panel-2);border:1px solid var(--line-strong);border-left:3px solid var(--gold);color:var(--text);padding:10px 15px;border-radius:6px;font-size:12px;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .3s}
 .toast.on{opacity:1;transform:none}
 
-@media(max-width:1024px){.grid2{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1024px){.grid2,.setgrid{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:768px){
   .app{grid-template-columns:1fr}
-  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);flex-direction:column;gap:16px;padding:20px}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px;gap:14px}
   .side nav{flex-direction:row;flex-wrap:wrap}
+  .side nav a{padding:6px 9px}
   .side .foot{margin-top:0}
-  main{padding:0 18px 60px}
-  .hero h2{font-size:23px}
-  .seasons,.daily{grid-template-columns:1fr}
-  .days{grid-template-columns:1fr}
-  .chain .node{min-width:96px}
+  main{padding:0 16px 60px}
+  .hero h2{font-size:22px}
+  .seasons,.daily,.days{grid-template-columns:1fr}
+  .weekbars{grid-template-columns:repeat(4,1fr)}
   .chk{grid-template-columns:1fr}
   .sec-hd .desc{display:none}
+  .trow .l1{flex-wrap:wrap}
+  table{display:block;overflow-x:auto}
+  td.t{white-space:normal}
 }
 @media print{
-  .side,.theme-btn,.toast,input[type=range]{display:none!important}
+  .side,.btn,.toolbar,.addrow,.iconbtn,.modebar,.foldbar,.toast,select,input,textarea{display:none!important}
   .app{grid-template-columns:1fr}
   main{padding:0}
   section{page-break-inside:avoid}
-  body{background:#fff;color:#000}
+  body{background:#fff;color:#000;font-size:11px}
+  details{display:block}
+  details>*:not(summary){display:block!important}
+  .trow .tx{color:#000}
+  .sttext{display:inline;font-family:var(--mono);font-size:10px;color:#333}
+  .bar i,.wb .wbar i{background:#666}
 }
 </style>
 </head>
@@ -198,26 +233,27 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
     <h1>教研管理<br>工作台</h1>
     <div class="en">27 FY · Teaching Ops</div>
   </div>
-
   <div class="wuxing">
-    <div class="wx"><b>→</b>看今日应办并勾选<span>每天</span></div>
-    <div class="wx"><b>→</b>核对本周 / 本月节点<span>每周</span></div>
-    <div class="wx"><b>→</b>对照季度目标复盘<span>每季</span></div>
-    <div class="wx"><b>→</b>按实绩拖动验收锚点<span>随时</span></div>
+    <div class="wx"><b>→</b>看今日应办并更新状态<span>每天</span></div>
+    <div class="wx"><b>→</b>看近 7 日 / 出周报<span>每周</span></div>
+    <div class="wx"><b>→</b>核对月 / 季度节点<span>按需</span></div>
+    <div class="wx"><b>→</b>校准时间口径设置<span>首次</span></div>
   </div>
-
-  <nav>
+  <nav id="nav">
     <a href="#m1" class="on"><i>01</i>今日指挥台</a>
-    <a href="#m2"><i>02</i>季度 · 里程碑</a>
-    <a href="#m3"><i>03</i>月度 · 节点</a>
-    <a href="#m4"><i>04</i>周度 · 五日</a>
-    <a href="#m5"><i>05</i>每日 · 日课</a>
-    <a href="#m6"><i>06</i>口径 · 待确认</a>
+    <a href="#m2"><i>02</i>近 7 日 · 周报</a>
+    <a href="#m3"><i>03</i>周度五日</a>
+    <a href="#m4"><i>04</i>月度节点</a>
+    <a href="#m5"><i>05</i>季度目标</a>
+    <a href="#m6"><i>06</i>每日日课</a>
+    <a href="#m7"><i>07</i>时间口径设置</a>
+    <a href="#m8"><i>08</i>口径 · 待确认</a>
   </nav>
-
   <div class="foot">
-    <button class="theme-btn" id="themeBtn" type="button">◐ 深色 / 浅色</button>
-    <p>纯静态单页 · 数据存本机<br>⌘1–6 跳转 · Esc 回今日</p>
+    <button class="btn" id="themeBtn" type="button">◐ 深色 / 浅色</button>
+    <button class="btn ghost" id="exportBtn" type="button">↓ 导出备份 JSON</button>
+    <label class="btn ghost" style="text-align:center;cursor:pointer">↑ 导入备份<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    <p>纯静态单页 · 数据存本机<br>⌘1–8 跳转 · Esc 回今日</p>
   </div>
 </aside>
 
@@ -225,8 +261,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   <div class="hero">
     <div class="kicker">Teaching &amp; Research Command Desk</div>
     <h2>季度定目标，今日定动作</h2>
-    <p>按运行时日期自动定位财年、季度、月份与星期，生成今日应办；上层目标逐层拆到月、周、日，下层动作逐层回看目标。勾选与验收进度只存本机浏览器。</p>
-
+    <p>按本机日期与时间口径设置，自动定位财年、季度、月份与星期并生成今日应办；上层目标逐层拆到月、周、日，下层动作按状态、维度留痕，回流成近 7 日完成率与验收锚点。</p>
     <div class="chain">
       <div class="node" style="--c:var(--red-lit)"><div class="n">季度</div><div class="s">Q1 – Q4</div><div class="t">定目标<br>定里程碑</div></div>
       <div class="gen">拆解 →</div>
@@ -234,129 +269,127 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
       <div class="gen">拆解 →</div>
       <div class="node" style="--c:var(--gold)"><div class="n">周度</div><div class="s">周一至周五</div><div class="t">定星期重点<br>定例会节奏</div></div>
       <div class="gen">落地 →</div>
-      <div class="node" style="--c:var(--gold)"><div class="n">每天</div><div class="s">当日必做</div><div class="t">定必做清单<br>定当日留痕</div></div>
+      <div class="node" style="--c:var(--gold)"><div class="n">每天</div><div class="s">当日必做</div><div class="t">执行 · 留痕<br>回流统计</div></div>
     </div>
-
     <div class="todaybar" id="todaybar"></div>
   </div>
 
-  <!-- 01 今日 -->
   <section id="m1">
-    <div class="sec-hd"><span class="no">01 / 今日</span><h3>今日指挥台</h3><span class="desc">按运行时日期自动推算 · 勾选状态存本机</span></div>
+    <div class="sec-hd"><span class="no">01 / 今日</span><h3>今日指挥台</h3><span class="desc">状态 / 备注 / 顺延 / 新增 · 数据存本机</span></div>
     <div class="grid2">
       <div class="card">
-        <h4>今日应办 <small id="taskCount"></small></h4>
+        <h4>今日应办 <span class="acts"><button class="btn sm" id="addToggle" type="button">＋ 新增任务</button></span></h4>
+        <div class="toolbar">
+          <label>状态</label><select id="fStatus"><option value="">全部</option><option value="todo">未开始</option><option value="doing">进行中</option><option value="blocked">受阻</option><option value="done">已完成</option></select>
+          <label>维度</label><select id="fDim"><option value="">全部</option></select>
+          <label>搜索</label><input type="text" id="fText" placeholder="事项关键词" style="width:120px">
+          <button class="btn sm ghost" id="fReset" type="button">重置</button>
+        </div>
         <div id="todayTasks"></div>
-      </div>
-      <div class="card">
-        <h4>财年验收锚点 <small>sheet1 · 5 分档</small></h4>
-        <div id="metrics"></div>
-        <div style="font-size:10.5px;color:var(--text-3);margin-top:12px;line-height:1.7">进度为示意录入位，默认未填；拖动滑块按实际完成度记录，仅保存在本机浏览器。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 季度 -->
-  <section id="m2">
-    <div class="sec-hd"><span class="no">02 / 季度</span><h3>季度节奏</h3><span class="desc">季末复盘、成果留存、下季调整</span></div>
-    <div class="seasons" id="seasons"></div>
-    <div class="card" style="margin-top:14px">
-      <h4>每季度必做（四季度通用） <small>sheet2「/季度」+ sheet1「季度复盘」</small></h4>
-      <table>
-        <thead><tr><th style="width:130px">周期</th><th>事项</th><th style="width:130px">留痕</th></tr></thead>
-        <tbody>
-          <tr><td class="t">季初</td><td class="a">更新集团学科教研年历与季度规划，目标拆解到月、到人</td><td>年历 + 规划</td></tr>
-          <tr><td class="t">每季 ≥1 次</td><td class="a">学科培训（教改研究）· 教法培训（可复制教学设计与流程）</td><td>培训记录</td></tr>
-          <tr><td class="t">每季 1 轮</td><td class="a">季度系列培训，流程规范，成果留存及二次学习，做好季度复盘</td><td>成果 + 复盘</td></tr>
-          <tr><td class="t">每季 · 定点</td><td class="a">按新师占比、进步率、季度考数据定点支持校区，跟进监督指导教研会全流程；解决 ≥1 个校区教研 / 专业培训问题</td><td>支持记录</td></tr>
-          <tr><td class="t">每季覆盖</td><td class="a">所有校区讲义检查；至少跟进 1 位老师 1 个学生 6–8 次课（课题打磨）</td><td>台账 / 记录</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 03 月度 -->
-  <section id="m3">
-    <div class="sec-hd"><span class="no">03 / 月度</span><h3>月度节点</h3><span class="desc">精确时点均为原表原文</span></div>
-    <div class="card">
-      <h4>月内时间轴 <small>每月循环</small></h4>
-      <table>
-        <thead><tr><th style="width:170px">时间</th><th>事项</th><th style="width:140px">交付</th></tr></thead>
-        <tbody>
-          <tr><td class="t hot">第 1 周 · 周二 22:00 前</td><td class="a">月度教研计划审核反馈：依据年历、季度规划及「教学事件」，点评当月目标的针对性、可落地性，邮件反馈；需修改的明确重交时间</td><td>邮件 + 时限</td></tr>
-          <tr><td class="t">第 1 周内</td><td class="a">教研员月度任务包布置（讲义制作、资源整理、主题汇编、试卷出具）</td><td>任务包下发</td></tr>
-          <tr><td class="t hot">次周 · 周二 22:00</td><td class="a">二次反馈（修改上限一周）</td><td>闭环归档</td></tr>
-          <tr><td class="t">全月 · ≥2 次</td><td class="a">听课并填写听课反馈，及时对接 TR / M / S / DOS 解决问题</td><td>听课反馈表</td></tr>
-          <tr><td class="t">全月 · 1 次</td><td class="a">参与校区两本一测检查，重点查教研员、学员问题较多老师的讲义并指导带教</td><td>季度覆盖全部校区</td></tr>
-          <tr><td class="t">全月</td><td class="a">任务包审核下发与质量指导；按安排参与教研会辅导；新师授课评估与培训</td><td>指导 / 点评记录</td></tr>
-          <tr><td class="t">考后 1–2 周</td><td class="a">期中 / 期末 / 中高考 / 模拟考试卷收集反馈，审核后统一上传；按考试周期分配收集编辑任务</td><td>试卷库增量</td></tr>
-          <tr><td class="t">月末</td><td class="a">教研反馈汇总、进步率过程跟进、备考清单推进、资源库与试卷库增量盘点</td><td>月度小结</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 04 周度 -->
-  <section id="m4">
-    <div class="sec-hd"><span class="no">04 / 周度</span><h3>周度五日</h3><span class="desc">暗红高亮为原表硬时点</span></div>
-    <div class="days">
-      <div class="day key"><div class="dd">MON · 周一</div><div class="cc"><b>17:00 前</b> 上周教研反馈邮件<br>本周教研会 / 例会准备，排定带教、听课、检查</div></div>
-      <div class="day key"><div class="dd">TUE · 周二</div><div class="cc"><b>22:00 前</b>（每月第 1 周）月度计划审核反馈；<b>次周周二 22:00</b> 二次反馈</div></div>
-      <div class="day"><div class="dd">WED · 周三</div><div class="cc">听课 + 反馈表，对接 TR / M / S / DOS；集中处理上传讲义审核与「驳回」</div></div>
-      <div class="day"><div class="dd">THU · 周四</div><div class="cc">教研员带教例会汇报；专业问题交流会；课题打磨跟进 1 次课</div></div>
-      <div class="day"><div class="dd">FRI · 周五</div><div class="cc">三类案例归档（带教 / 解决问题 / 学员问题）；资源库与试卷库周盘点</div></div>
-    </div>
-  </section>
-
-  <!-- 05 每日 -->
-  <section id="m5">
-    <div class="sec-hd"><span class="no">05 / 每日</span><h3>每日日课</h3><span class="desc">与今日指挥台勾选联动 · 原表最细只到周，本层为推排</span></div>
-    <div class="card">
-      <h4>每日必做 <small>不分星期 · 天天执行</small></h4>
-      <div class="daily" id="dailyTasks"></div>
-    </div>
-    <div class="grid2" style="margin-top:14px">
-      <div class="card">
-        <h4>周一至周五 · 当日重点</h4>
-        <table>
-          <thead><tr><th style="width:70px">星期</th><th>重点</th><th style="width:110px">硬时点</th></tr></thead>
-          <tbody>
-            <tr><td class="t">周一</td><td class="a">教研反馈邮件、排本周计划</td><td class="hot">17:00 前</td></tr>
-            <tr><td class="t">周二</td><td class="a">计划审核 / 二次反馈</td><td class="hot">22:00 前</td></tr>
-            <tr><td class="t">周三</td><td class="a">听课、讲义审核集中处理</td><td>—</td></tr>
-            <tr><td class="t">周四</td><td class="a">带教例会、课题打磨</td><td>周内例会</td></tr>
-            <tr><td class="t">周五</td><td class="a">案例归档、周盘点</td><td>—</td></tr>
-            <tr><td class="t">周日</td><td class="a">周报（与校区节奏衔接）</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card">
-        <h4>日内节奏 <small>推排 · 可选</small></h4>
-        <table>
-          <thead><tr><th style="width:110px">时段</th><th>安排</th></tr></thead>
-          <tbody>
-            <tr><td class="t">上午</td><td class="a">讲义 / 资源审核、任务包答疑、确认当日优先级</td></tr>
-            <tr><td class="t">下午</td><td class="a">听课、参与校区教研会、带教交流、定点支持</td></tr>
-            <tr><td class="t">收尾 15′</td><td class="a">当日记录归档，列次日待办与待跟进事项</td></tr>
-          </tbody>
-        </table>
-        <div style="margin-top:14px" class="note">
-          <span class="serif">操作闭环</span>　季度定目标 → 月度定节点 → 周度定星期 → 每天定必做 → 勾选留痕 → 周复盘 → 回到季度校准。上层不落空，下层不越界。
+        <div class="addrow" id="addRow" hidden>
+          <input type="text" id="newText" placeholder="任务内容（必填）">
+          <select id="newDim"></select>
+          <button class="btn sm solid" id="addSave" type="button">添加</button>
+          <button class="btn sm ghost" id="addCancel" type="button">取消</button>
         </div>
       </div>
+      <div class="card">
+        <h4>验收锚点 <small>sheet1 · 5 分档</small></h4>
+        <div class="modebar">
+          <span>进度来源</span>
+          <button class="btn sm" id="modeManual" type="button">手动录入</button>
+          <button class="btn sm ghost" id="modeAuto" type="button">由勾选统计</button>
+        </div>
+        <div id="metrics"></div>
+        <div style="font-size:10px;color:var(--text-3);margin-top:10px;line-height:1.7" id="metricHint"></div>
+      </div>
     </div>
+  </section>
+
+  <section id="m2">
+    <div class="sec-hd"><span class="no">02 / 近 7 日</span><h3>过程回看与周报</h3><span class="desc">完成率按当日清单快照统计</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h4>近 7 日完成情况 <small id="weekSummary"></small></h4>
+        <div class="weekbars" id="weekbars"></div>
+        <div style="font-size:10.5px;color:var(--text-3);line-height:1.7">每日清单首次生成时会落一份快照；完成率 = 当日已完成 / 当日任务总数。新装第一天只有今天有数据，之后逐日累积。</div>
+      </div>
+      <div class="card">
+        <h4>周报文本 <span class="acts"><button class="btn sm" id="genReport" type="button">生成</button><button class="btn sm ghost" id="copyReport" type="button">复制</button><button class="btn sm ghost" id="dlReport" type="button">下载 .txt</button></span></h4>
+        <textarea id="reportBox" rows="11" placeholder="点「生成」按近 7 日记录产出周报文本，可复制或下载。"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section id="m3">
+    <div class="sec-hd"><span class="no">03 / 周度</span><h3>周度五日</h3><span class="desc">暗红高亮为原表硬时点</span></div>
+    <div class="days" id="days"></div>
+    <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
+    <details><summary>周一至周五 · 当日重点表</summary><div class="inner"><table id="dayFocusTable"></table></div></details>
+  </section>
+
+  <section id="m4">
+    <div class="sec-hd"><span class="no">04 / 月度</span><h3>月度节点</h3><span class="desc">精确时点均为原表原文</span></div>
+    <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
+    <details><summary>月内时间轴 · 展开查看</summary><div class="inner"><table id="monthTable"></table></div></details>
+    <div class="note" style="margin-top:12px">
+      <span class="serif">月度 → 季度递进</span>　每季 1 次：学科培训 · 教法培训 · 季度系列培训与复盘 · 定点支持教研会全流程 · 解决 ≥1 个校区教研问题；每季覆盖：所有校区讲义检查 · 1 位老师 1 个学生 6–8 次课 · 年历与季度规划更新。
+    </div>
+  </section>
+
+  <section id="m5">
+    <div class="sec-hd"><span class="no">05 / 季度</span><h3>季度目标与里程碑</h3><span class="desc">季末复盘、成果留存、下季调整</span></div>
+    <div class="seasons" id="seasons"></div>
+    <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
+    <details><summary>每季度必做 · 展开查看</summary><div class="inner"><table id="quarterTable"></table></div></details>
   </section>
 
   <section id="m6">
-    <div class="sec-hd"><span class="no">附 / 编制说明</span><h3>口径与待确认</h3></div>
+    <div class="sec-hd"><span class="no">06 / 每日</span><h3>每日日课</h3><span class="desc">与今日指挥台状态联动 · 原表最细只到周，本层为推排</span></div>
+    <div class="card"><h4>每日必做 <small>不分星期 · 天天执行</small></h4><div class="daily" id="dailyTasks"></div></div>
+    <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
+    <details><summary>日内节奏建议 · 展开查看</summary><div class="inner"><table id="daytimeTable"></table></div></details>
+    <div class="note" style="margin-top:12px">
+      <span class="serif">操作闭环</span>　季度定目标 → 月度定节点 → 周度定星期 → 每天定必做 → 执行留痕 → 周复盘 → 回到季度校准。上层不落空，下层不越界。
+    </div>
+  </section>
+
+  <section id="m7">
+    <div class="sec-hd"><span class="no">07 / 设置</span><h3>时间口径校准</h3><span class="desc">改完立即重算今日应办 · 存本机</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h4>财年与季度</h4>
+        <div class="field"><label>财年起始月（默认 3 月，即 2026.3–2027.2 为 27 财年）</label><select id="setFyStart"></select><span class="hint">季度按起始月起每 3 个月一季：Q1 / Q2 / Q3 / Q4。月内周次按自然周推算。</span></div>
+        <div class="field"><label>验收锚点进度来源</label><select id="setMode"><option value="manual">手动录入</option><option value="auto">由勾选统计（近 30 天该维度任务完成率）</option></select></div>
+        <button class="btn solid" id="setSave" type="button">保存并重算</button>
+      </div>
+      <div class="card">
+        <h4>考试 / 教学事件日期</h4>
+        <div class="field"><span class="hint">添加后，今日清单会按「考前 2 个月出卷 / 考前 2 周定稿封存 / 考后 1 周批阅反馈 / 考后 1–2 周试卷收集上传」自动生成提醒。默认留空，不臆造日期。</span></div>
+        <div class="addrow" style="margin-top:0">
+          <input type="text" id="evName" placeholder="名称，如：期中 / 专业考" style="flex:1;min-width:110px">
+          <input type="date" id="evDate">
+          <select id="evType"><option value="exam">大考</option><option value="proctor">专业考</option><option value="other">其他</option></select>
+          <button class="btn sm solid" id="evAdd" type="button">添加</button>
+        </div>
+        <div class="evlist" id="evList"></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>数据管理：</b>侧栏「导出备份 JSON」可把全部设置、任务、状态、快照存成文件；「导入备份」用于换设备或汇总他人记录。<b>注意：</b>本机 localStorage 是每设备独立的，导出/导入只是文件级汇总，不是实时多人共享。
+    </div>
+  </section>
+
+  <section id="m8">
+    <div class="sec-hd"><span class="no">08 / 口径</span><h3>数据来源与待确认</h3></div>
     <div class="note">
-      <b>使用说明：</b>打开先看今日指挥台；勾选状态与验收进度按日期存本机浏览器。时间口径、推排部分与原文冲突见下方待确认项。<br>
+      <b>使用说明：</b>打开先看今日指挥台，逐条更新状态与备注；未完成的自定义任务会自动顺延并标注天数。验收锚点可切到「由勾选统计」。时间口径、考试日期在 07 设置里按实际校准。<br>
       <b>数据来源：</b>《教研部岗位职责.xls》sheet1「教研经理岗位职责」（6 维度 / 3·4·5 分档）与 sheet2「教研主管岗位职责」（24 项工作内容 / 时间节点）。原文件未做任何修改。
       <ul class="chk">
         <li><b>「每天」层为推排</b>：原表最细到周，日课与日内时段是按周月频次下沉的建议，非原表明文。</li>
         <li><b>「周一中午17:00前」原文冲突</b>：需确认 12:00 还是 17:00。</li>
-        <li><b>27财年起止</b>：本台按 2026.3–2027.2 推排，须以集团学科教研年历校准。</li>
-        <li><b>大考 / 专业考绝对日期</b>：原表只给相对时点（考前 2 个月、考后 1–2 周等），需由校区「教学事件」日历确定。</li>
+        <li><b>27财年起止</b>：默认按 2026.3–2027.2 推排，须以集团学科教研年历校准（07 可改）。</li>
+        <li><b>大考 / 专业考绝对日期</b>：原表只给相对时点，需在 07 自行录入校区「教学事件」日期。</li>
         <li><b>验收档位</b>：统一取 sheet1 的 5 分档；若按 3 分档起步，Q1 / Q2 目标需相应下调。</li>
         <li><b>sheet1「专业考」缺 4 分档</b>（原表只有 3 / 5 两档），未擅自补。</li>
       </ul>
@@ -364,97 +397,40 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   </section>
 
   <footer>
-    教研管理工作台 · 27财年 · 四级节奏　|　纯静态单页，勾选与进度存 localStorage（jy_workbench_v1），不上传任何数据<br>
+    教研管理工作台 · 27财年 · 四级节奏　|　纯静态单页，数据存 localStorage（jy_workbench_v1），不上传任何数据<br>
     配套文件：<a href="plan.html" style="color:var(--gold)">27财年教研部工作节奏规划</a>（完整四级规划，可打印下发）
   </footer>
 </main>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
-  var KEY='jy_workbench_v1';
-  var state={checks:{},metrics:{}};
-  try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object'){state.checks=s.checks||{};state.metrics=s.metrics||{}}}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove('on')},1900)}
-
-  var now=new Date();
-  var Y=now.getFullYear(),M=now.getMonth()+1,D=now.getDate(),W=now.getDay();
-  var fy=(M>=3)?(Y-1999):(Y-2000);
-  var Q=M>=3&&M<=5?1:M>=6&&M<=8?2:M>=9&&M<=11?3:4;
-  var wk=['周日','周一','周二','周三','周四','周五','周六'][W];
-  var weekNo=Math.floor((D-1)/7)+1;
-  var quarterEnd=(M===5||M===8||M===11||M===2);
-  var monthEnd=D>=25;
-  var dateKey=Y+'-'+('0'+M).slice(-2)+'-'+('0'+D).slice(-2);
-
-  var bar=document.getElementById('todaybar');
-  bar.innerHTML='<span class="d">'+Y+' 年 '+M+' 月 '+D+' 日 · '+wk+'</span>'
-    +'<span class="pill">'+fy+'财年 · Q'+Q+'</span>'
-    +'<span class="pill">'+M+'月第 '+weekNo+' 周</span>'
-    +(quarterEnd?'<span class="pill hot">季末 · 复盘收口</span>':'')
-    +'<span class="spacer"></span>'
-    +'<span class="qi">数据源：教研部岗位职责.xls · sheet1 / sheet2</span>';
-
-  var daily=[
-    {id:'d1',k:'审核',t:'审核教研员当日上传讲义：命名规范、统一标准，不规范给予「驳回」'},
-    {id:'d2',k:'资源',t:'学科资源库与试卷库增量维护（讲义、汇编、试卷分类汇总）'},
-    {id:'d3',k:'任务包',t:'教研员任务包当日答疑与质量指导'},
-    {id:'d4',k:'支持',t:'响应校区教研需求：流程、标准、质量、新师带教问题'},
-    {id:'d5',k:'带教',t:'带教与课题打磨当日留痕（年级、性格、程度、教学计划）'},
-    {id:'d6',k:'进步率',t:'教研员进步率与学科备考清单过程跟进'}
-  ];
-  var focus={
-    1:[{id:'w1',w:'17:00 前',t:'完成上周教研反馈邮件',hot:true},{id:'w2',w:'周一',t:'本周教研会 / 例会准备，排定带教、听课、检查安排'}],
-    2:[{id:'w3',w:'22:00 前',t:weekNo===1?'月度教研计划审核反馈（依据年历、季度规划、教学事件）':weekNo===2?'对重新提交计划做二次反馈（修改上限一周）':'教研计划跟进与资料准备',hot:weekNo<=2}],
-    3:[{id:'w4',w:'周三',t:'听课并填写反馈表，及时对接 TR / M / S / DOS'},{id:'w5',w:'周三',t:'集中处理本周上传讲义审核与「驳回」'}],
-    4:[{id:'w6',w:'周内例会',t:'教研员带教情况汇报；按需组织专业问题交流会'},{id:'w7',w:'周四',t:'课题打磨跟进 1 次课（季度 6–8 次课折算）'}],
-    5:[{id:'w8',w:'周五',t:'三类案例归档：带教案例 / 解决问题案例 / 学员问题案例'},{id:'w9',w:'周五',t:'资源库与试卷库周盘点，整理周报素材'}],
-    6:[{id:'w10',w:'周六',t:'机动：讲义 / 资源补审、下周计划预排（推排）'}],
-    0:[{id:'w11',w:'周日',t:'周报汇总（与校区固定周报节奏衔接，非原表内容）'}]
-  };
-  var today=daily.map(function(x){return {id:x.id,t:x.t,w:'每日',scope:'daily'}}).concat(focus[W].slice());
-  if(quarterEnd)today.push({id:'q1',w:'季末',t:'季度复盘：系列培训成果留存与二次学习、全校区讲义检查覆盖、定点支持问题闭环',hot:true});
-  if(monthEnd)today.push({id:'q2',w:'月末',t:'月度收口：教研反馈汇总、进步率跟进、资源库与试卷库增量盘点'});
-  if(M===9||M===10)today.push({id:'q3',w:'专业考',t:'专业考窗口：考前 2 个月出卷 / 考前 2 周定稿封存 / 考后 1 周批阅反馈'});
-
-  function taskHTML(list,cls){
-    return list.map(function(x){
-      var key=dateKey+'_'+x.id+'@'+(x.scope||cls);
-      var on=!!state.checks[key];
-      return '<label class="task'+(on?' done':'')+'"><input type="checkbox" data-k="'+key+'"><span class="tx">'+x.t+'</span><span class="when'+(x.hot?' hot':'')+'">'+x.w+'</span></label>';
-    }).join('');
+  var KEY='jy_workbench_v1', VER=2;
+  var DEF={v:VER,checks:{},metrics:{},overrides:{},custom:[],dayLog:{},settings:{fyStart:3,events:[]},metricMode:'manual'};
+  var state=load();
+  function load(){
+    var s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+    var o=JSON.parse(JSON.stringify(DEF));
+    Object.keys(s).forEach(function(k){if(k!=='settings')o[k]=s[k]});
+    if(s.settings)o.settings=Object.assign({},DEF.settings,s.settings);
+    o.settings.events=o.settings.events||[];
+    o.overrides=o.overrides||{};o.custom=o.custom||[];o.dayLog=o.dayLog||{};o.checks=o.checks||{};o.metrics=o.metrics||{};
+    if(!s.v){o.v=VER;Object.keys(o.checks).forEach(function(k){
+      if(!o.checks[k])return;var m=k.match(/^(\d{4}-\d{2}-\d{2})_(.+)@.+$/);
+      if(m&&!o.overrides[m[1]+'|'+m[2]])o.overrides[m[1]+'|'+m[2]]={status:'done',note:'',postponed:0};
+    });localStorage.setItem(KEY,JSON.stringify(o));}
+    return o;
   }
-  document.getElementById('todayTasks').innerHTML=taskHTML(today,'today');
-  document.getElementById('taskCount').textContent='共 '+today.length+' 项';
-  document.getElementById('dailyTasks').innerHTML=daily.map(function(x){
-    var key=dateKey+'_'+x.id+'@daily';
-    var on=!!state.checks[key];
-    return '<label class="ditem'+(on?' ok':'')+'"><input type="checkbox" data-k="'+key+'"><span class="dt">'+x.t+'</span><span class="dk">'+x.k+'</span></label>';
-  }).join('');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('本机存储写入失败')}}
+  function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1900)}
+  function pad(n){return ('0'+n).slice(-2)}
+  function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var now=new Date(),Y=now.getFullYear(),M=now.getMonth()+1,D=now.getDate(),W=now.getDay(),TODAY=dkey(now);
+  var wk=['周日','周一','周二','周三','周四','周五','周六'];
 
-  document.addEventListener('change',function(e){
-    var el=e.target;
-    if(el.tagName==='INPUT'&&el.type==='checkbox'&&el.dataset.k){
-      var k=el.dataset.k;state.checks[k]=el.checked;save();
-      Array.prototype.forEach.call(document.querySelectorAll('input[type="checkbox"][data-k]'),function(cb){
-        if(cb.dataset.k!==k)return;
-        cb.checked=el.checked;
-        var lab=cb.closest('label');if(!lab)return;
-        if(lab.classList.contains('task'))lab.classList.toggle('done',el.checked);
-        if(lab.classList.contains('ditem'))lab.classList.toggle('ok',el.checked);
-      });
-      toast(el.checked?'已记录完成':'已取消勾选');
-    }
-    if(el.tagName==='INPUT'&&el.type==='range'&&el.dataset.m){
-      var v=parseInt(el.value,10);state.metrics[el.dataset.m]=v;save();
-      var wrap=el.closest('.metric');wrap.querySelector('.bar i').style.width=v+'%';wrap.querySelector('.vl').textContent=v+'%';
-    }
-  });
-
-  var metrics=[
+  var METRICS=[
     {id:'a',n:'人员管理',s:'梯队搭建 / 教研主管带教计划达成'},
     {id:'b',n:'教学质量',s:'整体进步率≥75%，教研员≥85%'},
     {id:'c',n:'资源管理',s:'讲义库 100% / 大考试卷收集 100% + 真题全科'},
@@ -462,44 +438,351 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
     {id:'e',n:'常规管理',s:'教研体系成熟 + 1–2 项示范亮点 / 季度系列培训 / 专业考 0 错误'},
     {id:'f',n:'教法研究',s:'教学设计培训落地 / 示范课完整并用于新师带教'}
   ];
-  document.getElementById('metrics').innerHTML=metrics.map(function(m){
-    var v=state.metrics[m.id]||0;
-    return '<div class="metric"><div class="top"><span class="nm">'+m.n+'</span><span class="vl">'+v+'%</span></div>'
-      +'<div class="bar"><i style="width:'+v+'%"></i></div>'
-      +'<input type="range" min="0" max="100" step="5" value="'+v+'" data-m="'+m.id+'">'
-      +'<div class="std">'+m.s+'</div></div>';
-  }).join('');
-
-  var seasons=[
-    {c:'var(--qing)',nm:'Q1',q:'Q1',tm:'3月 – 5月',goal:'本季目标：梯队搭建与带教计划成型，讲义库 60%→80% 起步，季度培训与复盘机制跑通',li:[['3月','发布教研年历与季度规划；目标拆解到岗；定带教名单与进步率目标'],['3–4月','定四类讲义标准与命名规范；审核上传讲义；启动资源库与试卷库'],['4–5月','期中试卷考后 1–2 周收集上传；按考试周期分配任务，出具阶段测试卷'],['5月','Q1 系列培训 + 复盘；覆盖所有校区一轮讲义检查；定点支持 ≥1 校区']]},
-    {c:'var(--red-lit)',nm:'Q2',q:'Q2',tm:'6月 – 8月',goal:'本季目标：当年真题全科 + 试卷分析 + 下阶段授课计划，讲义库 100%，H1 进步率达标',li:[['6月','中高考真题收集与试卷分析；押题大赛、校区支援、协助技能考统筹'],['6–7月','期末大考试卷考后 1–2 周收集反馈，审核后统一上传'],['7–8月','暑期备课：毕业班讲义库补齐 100%；录制课模 Demo 课'],['8月','H1 进步率复盘；Q2 复盘；上半年资源达成率盘点']]},
-    {c:'var(--gold)',nm:'Q3',q:'Q3',tm:'9月 – 11月',goal:'本季目标：专业考 0 错误且符合专业提升要求，新师从严选拔，教学设计培训落地见效',li:[['9月','教研年历滚动；新师评估与培训；专业考考前 2 个月启动出卷'],['10月','开考前 2 周定稿封存（不得修改）；考后 1 周完成批阅、统计、反馈邮件'],['11月','期中试卷收集上传；Q3 系列培训 + 复盘；教学设计效果验收']]},
-    {c:'var(--xuan)',nm:'Q4',q:'Q4',tm:'12月 – 2月',goal:'本季目标：sheet1 全部 5 分档验收，教研体系成熟 + 1–2 项示范亮点，输出次年规划',li:[['12月','两本一测标准完善形成可复制经验；示范课完整并用于新师带教；提炼亮点'],['1月','期末试卷收集上传；教研体系成熟度盘点；团队建设成果验收'],['2月','27财年总复盘：梯队 / 进步率 / 讲义库 / 题库 / 培训留存；出 28 财年草案']]}
+  var DAILY=[
+    {id:'d1',k:'审核',t:'审核教研员当日上传讲义：命名规范、统一标准，不规范给予「驳回」',dim:'c'},
+    {id:'d2',k:'资源',t:'学科资源库与试卷库增量维护（讲义、汇编、试卷分类汇总）',dim:'c'},
+    {id:'d3',k:'任务包',t:'教研员任务包当日答疑与质量指导',dim:'e'},
+    {id:'d4',k:'支持',t:'响应校区教研需求：流程、标准、质量、新师带教问题',dim:'e'},
+    {id:'d5',k:'带教',t:'带教与课题打磨当日留痕（年级、性格、程度、教学计划）',dim:'a'},
+    {id:'d6',k:'进步率',t:'教研员进步率与学科备考清单过程跟进',dim:'b'}
   ];
-  document.getElementById('seasons').innerHTML=seasons.map(function(s){
-    return '<div class="season" style="--c:'+s.c+'"><div class="sh"><span class="nm">'+s.nm+'</span><span class="tm">'+s.tm+'</span></div>'
-      +'<div class="goal">'+s.goal+'</div><ul>'
-      +s.li.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')
-      +'</ul><div class="tu">季末复盘：成果留存、二次学习、下季调整</div></div>';
-  }).join('');
+  var FOCUS={
+    1:[{id:'w1',w:'17:00 前',t:'完成上周教研反馈邮件',hot:true,dim:'e'},{id:'w2',w:'周一',t:'本周教研会 / 例会准备，排定带教、听课、检查安排',dim:'e'}],
+    2:[{id:'w3',w:'22:00 前',t:'月度教研计划审核反馈（依据年历、季度规划、教学事件）',hot:true,dim:'e'}],
+    3:[{id:'w4',w:'周三',t:'听课并填写反馈表，及时对接 TR / M / S / DOS',dim:'b'},{id:'w5',w:'周三',t:'集中处理本周上传讲义审核与「驳回」',dim:'c'}],
+    4:[{id:'w6',w:'周内例会',t:'教研员带教情况汇报；按需组织专业问题交流会',dim:'a'},{id:'w7',w:'周四',t:'课题打磨跟进 1 次课（季度 6–8 次课折算）',dim:'f'}],
+    5:[{id:'w8',w:'周五',t:'三类案例归档：带教案例 / 解决问题案例 / 学员问题案例',dim:'a'},{id:'w9',w:'周五',t:'资源库与试卷库周盘点，整理周报素材',dim:'c'}],
+    6:[{id:'w10',w:'周六',t:'机动：讲义 / 资源补审、下周计划预排（推排）',dim:'c'}],
+    0:[{id:'w11',w:'周日',t:'周报汇总（与校区固定周报节奏衔接，非原表内容）',dim:'e'}]
+  };
+  var MONTH=[
+    ['第 1 周 · 周二 22:00 前','月度教研计划审核反馈：依据年历、季度规划及「教学事件」，点评当月目标针对性、可落地性，邮件反馈；需修改的明确重交时间','邮件 + 时限'],
+    ['第 1 周内','教研员月度任务包布置（讲义制作、资源整理、主题汇编、试卷出具）','任务包下发'],
+    ['次周 · 周二 22:00','二次反馈（修改上限一周）','闭环归档'],
+    ['全月 · ≥2 次','听课并填写听课反馈，及时对接 TR / M / S / DOS 解决问题','听课反馈表'],
+    ['全月 · 1 次','参与校区两本一测检查，重点查教研员、学员问题较多老师的讲义并指导带教','季度覆盖全部校区'],
+    ['全月','任务包审核下发与质量指导；按安排参与教研会辅导；新师授课评估与培训','指导 / 点评记录'],
+    ['考后 1–2 周','期中 / 期末 / 中高考 / 模拟考试卷收集反馈，审核后统一上传；按考试周期分配收集编辑任务','试卷库增量'],
+    ['月末','教研反馈汇总、进步率过程跟进、备考清单推进、资源库与试卷库增量盘点','月度小结']
+  ];
+  var DAYFOCUS=[['周一','教研反馈邮件、排本周计划','17:00 前'],['周二','计划审核 / 二次反馈','22:00 前'],['周三','听课、讲义审核集中处理','—'],['周四','带教例会、课题打磨','周内例会'],['周五','案例归档、周盘点','—'],['周日','周报（与校区节奏衔接）','—']];
+  var DAYTIME=[['上午','讲义 / 资源审核、任务包答疑、确认当日优先级'],['下午','听课、参与校区教研会、带教交流、定点支持'],['收尾 15′','当日记录归档，列次日待办与待跟进事项']];
+  var WEEKDAYS=[
+    {d:'MON · 周一',c:'<b>17:00 前</b> 上周教研反馈邮件<br>本周教研会 / 例会准备，排定带教、听课、检查',key:1},
+    {d:'TUE · 周二',c:'<b>22:00 前</b>（每月第 1 周）月度计划审核反馈；<b>次周周二 22:00</b> 二次反馈',key:1},
+    {d:'WED · 周三',c:'听课 + 反馈表，对接 TR / M / S / DOS；集中处理上传讲义审核与「驳回」',key:0},
+    {d:'THU · 周四',c:'教研员带教例会汇报；专业问题交流会；课题打磨跟进 1 次课',key:0},
+    {d:'FRI · 周五',c:'三类案例归档；资源库与试卷库周盘点；整理周报素材',key:0}
+  ];
+  var QUARTER=[
+    ['季初','更新集团学科教研年历与季度规划，目标拆解到月、到人','年历 + 规划'],
+    ['每季 ≥1 次','学科培训（教改研究）· 教法培训（可复制教学设计与流程）','培训记录'],
+    ['每季 1 轮','季度系列培训，流程规范，成果留存及二次学习，做好季度复盘','成果 + 复盘'],
+    ['每季 · 定点','按新师占比、进步率、季度考数据定点支持校区，跟进监督指导教研会全流程；解决 ≥1 个校区教研 / 专业培训问题','支持记录'],
+    ['每季覆盖','所有校区讲义检查；至少跟进 1 位老师 1 个学生 6–8 次课（课题打磨）','台账 / 记录']
+  ];
+  var SEASONS=[
+    {c:'var(--qing)',nm:'Q1',tm:'3月 – 5月',goal:'本季目标：梯队搭建与带教计划成型，讲义库 60%→80% 起步，季度培训与复盘机制跑通',li:[['3月','发布教研年历与季度规划；目标拆解到岗；定带教名单与进步率目标'],['3–4月','定四类讲义标准与命名规范；审核上传讲义；启动资源库与试卷库'],['4–5月','期中试卷考后 1–2 周收集上传；按考试周期分配任务，出具阶段测试卷'],['5月','Q1 系列培训 + 复盘；覆盖所有校区一轮讲义检查；定点支持 ≥1 校区']]},
+    {c:'var(--red-lit)',nm:'Q2',tm:'6月 – 8月',goal:'本季目标：当年真题全科 + 试卷分析 + 下阶段授课计划，讲义库 100%，H1 进步率达标',li:[['6月','中高考真题收集与试卷分析；押题大赛、校区支援、协助技能考统筹'],['6–7月','期末大考试卷考后 1–2 周收集反馈，审核后统一上传'],['7–8月','暑期备课：毕业班讲义库补齐 100%；录制课模 Demo 课'],['8月','H1 进步率复盘；Q2 复盘；上半年资源达成率盘点']]},
+    {c:'var(--gold)',nm:'Q3',tm:'9月 – 11月',goal:'本季目标：专业考 0 错误且符合专业提升要求，新师从严选拔，教学设计培训落地见效',li:[['9月','教研年历滚动；新师评估与培训；专业考考前 2 个月启动出卷'],['10月','开考前 2 周定稿封存（不得修改）；考后 1 周完成批阅、统计、反馈邮件'],['11月','期中试卷收集上传；Q3 系列培训 + 复盘；教学设计效果验收']]},
+    {c:'var(--xuan)',nm:'Q4',tm:'12月 – 2月',goal:'本季目标：sheet1 全部 5 分档验收，教研体系成熟 + 1–2 项示范亮点，输出次年规划',li:[['12月','两本一测标准完善形成可复制经验；示范课完整并用于新师带教；提炼亮点'],['1月','期末试卷收集上传；教研体系成熟度盘点；团队建设成果验收'],['2月','27财年总复盘：梯队 / 进步率 / 讲义库 / 题库 / 培训留存；出 28 财年草案']]}
+  ];
+
+  function fyStart(){return Math.min(12,Math.max(1,parseInt(state.settings.fyStart,10)||3))}
+  function qIndex(){return (M-fyStart()+12)%12}
+  function Q(){return Math.floor(qIndex()/3)+1}
+  function qMonths(q){var s=fyStart()+(q-1)*3,a=((s-1)%12)+1,b=((s+1)%12)+1;return a+'月 – '+b+'月'}
+  function fy(){return M>=fyStart()?(Y-1999):(Y-2000)}
+  function weekNo(){return Math.floor((D-1)/7)+1}
+  function quarterEnd(){return qIndex()%3===2}
+  function monthEnd(){return D>=25}
+  function dimName(id){var m=METRICS.filter(function(x){return x.id===id})[0];return m?m.n:''}
+
+  function eventTasks(){
+    var out=[],base=new Date(TODAY+'T00:00:00').getTime();
+    state.settings.events.forEach(function(ev){
+      if(!ev.date)return;
+      var diff=Math.round((new Date(ev.date+'T00:00:00').getTime()-base)/86400000),txt='';
+      if(diff>=45&&diff<=75)txt='【'+ev.name+'】考前 2 个月：启动试卷出具';
+      else if(diff>=10&&diff<=17)txt='【'+ev.name+'】考前 2 周：试卷定稿并封存（不得修改）';
+      else if(diff<=-3&&diff>=-10)txt='【'+ev.name+'】考后 1 周：完成批阅、数据统计提交、反馈邮件';
+      else if(diff<=-8&&diff>=-16)txt='【'+ev.name+'】考后 1–2 周：大考试卷收集反馈，审核后统一上传';
+      if(txt)out.push({id:'ev_'+ev.id,date:TODAY,text:txt,when:'事件窗口',dim:ev.type==='proctor'?'e':'c',hot:true});
+    });
+    return out;
+  }
+  function baseTasks(){
+    var list=[];
+    DAILY.forEach(function(x){list.push({id:x.id,date:TODAY,text:x.t,when:'每日',dim:x.dim,scope:'daily'})});
+    (FOCUS[W]||[]).forEach(function(x){
+      var tx=x.t;
+      if(x.id==='w3')tx=weekNo()===1?'月度教研计划审核反馈（依据年历、季度规划、教学事件，邮件反馈并明确重交时间）':weekNo()===2?'对重新提交的计划做二次反馈（修改上限一周）':'教研计划跟进与资料准备';
+      list.push({id:x.id,date:TODAY,text:tx,when:x.w,dim:x.dim,hot:x.hot});
+    });
+    if(quarterEnd())list.push({id:'q1',date:TODAY,text:'季度复盘：系列培训成果留存与二次学习、全校区讲义检查覆盖、定点支持问题闭环',when:'季末',dim:'e',hot:true});
+    if(monthEnd())list.push({id:'q2',date:TODAY,text:'月度收口：教研反馈汇总、进步率跟进、资源库与试卷库增量盘点',when:'月末',dim:'b'});
+    eventTasks().forEach(function(x){list.push(x)});
+    state.custom.forEach(function(c){if(c.date===TODAY)list.push({id:c.id,date:c.date,text:c.text,when:'自定义',dim:c.dim,custom:true})});
+    return list;
+  }
+  function carryTasks(){
+    var baseIds={},out=[];baseTasks().forEach(function(t){baseIds[t.id]=1});
+    var seen={};
+    Object.keys(state.dayLog).sort().reverse().forEach(function(dk){
+      if(dk>=TODAY)return;
+      var days=Math.round((new Date(TODAY+'T00:00:00')-new Date(dk+'T00:00:00'))/86400000);
+      if(days>3)return;
+      (state.dayLog[dk]||[]).forEach(function(t){
+        if(t.scope==='daily'||baseIds[t.id]||seen[t.id])return;
+        var ov=state.overrides[dk+'|'+t.id]||{};
+        if(ov.status==='done')return;
+        seen[t.id]=1;
+        out.push({id:t.id,date:dk,text:t.text,when:'顺延 '+days+' 天',dim:t.dim,postponed:days,carry:true});
+      });
+    });
+    state.custom.forEach(function(c){
+      if(c.date>=TODAY||c.status==='done'||seen[c.id])return;
+      var days=Math.round((new Date(TODAY+'T00:00:00')-new Date(c.date+'T00:00:00'))/86400000);
+      if(days>14||days<0)return;
+      seen[c.id]=1;
+      out.push({id:c.id,date:c.date,text:c.text,when:'顺延 '+days+' 天',dim:c.dim,postponed:days,carry:true,custom:true});
+    });
+    return out;
+  }
+  function allTasks(){return baseTasks().concat(carryTasks())}
+  function tk(t){return t.date+'|'+t.id}
+  function ovOf(t){return state.overrides[tk(t)]||{status:'todo',note:'',postponed:t.postponed||0}}
+  function statusOf(t){var o=ovOf(t);return o.status||(state.checks[TODAY+'_'+t.id+'@today']||state.checks[TODAY+'_'+t.id+'@daily']?'done':'todo')}
+  function setOv(t,patch){var k=tk(t),o=ovOf(t);Object.keys(patch).forEach(function(p){o[p]=patch[p]});state.overrides[k]=o;save()}
+
+  function ensureLog(){
+    if(!state.dayLog[TODAY]){
+      state.dayLog[TODAY]=baseTasks().map(function(t){return {id:t.id,text:t.text,when:t.when,dim:t.dim,scope:t.scope||''}});
+      var ks=Object.keys(state.dayLog).sort();while(ks.length>90){delete state.dayLog[ks.shift()]}
+      save();
+    }
+  }
+
+  function renderBar(){
+    var q=Q();
+    document.getElementById('todaybar').innerHTML='<span class="d">'+Y+' 年 '+M+' 月 '+D+' 日 · '+wk[W]+'</span>'
+      +'<span class="pill">'+fy()+'财年 · Q'+q+'</span>'
+      +'<span class="pill">'+qMonths(q)+'</span>'
+      +'<span class="pill">'+M+'月第 '+weekNo()+' 周</span>'
+      +(quarterEnd()?'<span class="pill hot">季末 · 复盘收口</span>':'')
+      +'<span class="spacer"></span><span class="qi">数据源：教研部岗位职责.xls · sheet1 / sheet2</span>';
+  }
+  var ST=[['todo','未开始'],['doing','进行中'],['blocked','受阻'],['done','已完成']];
+  function renderToday(){
+    var fs=document.getElementById('fStatus').value,fd=document.getElementById('fDim').value,ft=(document.getElementById('fText').value||'').trim();
+    var list=allTasks().filter(function(t){
+      var st=statusOf(t);
+      if(fs&&st!==fs)return false;if(fd&&t.dim!==fd)return false;
+      if(ft&&t.text.toLowerCase().indexOf(ft.toLowerCase())<0)return false;return true;
+    });
+    var host=document.getElementById('todayTasks');
+    if(!list.length){host.innerHTML='<div class="empty">当前筛选下没有事项</div>';return}
+    host.innerHTML=list.map(function(t){
+      var st=statusOf(t),o=ovOf(t);
+      return '<div class="trow" data-id="'+esc(t.id)+'" data-date="'+esc(t.date)+'" data-dim="'+esc(t.dim)+'" data-custom="'+(t.custom?1:0)+'">'
+        +'<div class="l1"><span class="tx'+(st==='done'?' done':'')+'">'+esc(t.text)+'</span>'
+        +'<span class="dimtag" title="'+esc(dimName(t.dim))+'">'+esc(dimName(t.dim))+'</span></div>'
+        +'<div class="l2"><span class="whentag'+(t.hot?' hot':'')+(t.carry?' carry':'')+'">'+esc(t.when)+'</span>'
+        +'<select class="tsel st-'+st+'" data-act="status"><option value="todo"'+(st==='todo'?' selected':'')+'>未开始</option><option value="doing"'+(st==='doing'?' selected':'')+'>进行中</option><option value="blocked"'+(st==='blocked'?' selected':'')+'>受阻</option><option value="done"'+(st==='done'?' selected':'')+'>已完成</option></select><span class="sttext">'+(ST.filter(function(q){return q[0]===st})[0]||ST[0])[1]+'</span>'
+        +'<button class="iconbtn" data-act="note" type="button">'+(o.note?'✎ 备注 ✓':'＋ 备注')+'</button>'
+        +(t.custom?'<button class="iconbtn" data-act="del" type="button">删除</button>':'')
+        +'</div><div class="notebox" hidden><textarea rows="2" data-act="noteval" placeholder="补充说明 / 受阻原因 / 交接信息">'+esc(o.note||'')+'</textarea><button class="btn sm ghost" data-act="notesave" type="button" style="margin-top:5px">保存备注</button></div></div>';
+    }).join('');
+  }
+  function autoPct(dim){
+    var lim=new Date(now.getTime()-30*86400000),tot=0,dn=0;
+    Object.keys(state.dayLog).forEach(function(dk){
+      if(new Date(dk+'T00:00:00')<lim)return;
+      (state.dayLog[dk]||[]).forEach(function(t){if(t.dim!==dim)return;tot++;if(statusOf({id:t.id,date:dk})==='done')dn++});
+    });
+    return tot?Math.round(dn/tot*100):0;
+  }
+  function renderMetrics(){
+    var auto=state.metricMode==='auto';
+    document.getElementById('modeManual').className='btn sm'+(auto?' ghost':'');
+    document.getElementById('modeAuto').className='btn sm'+(auto?'':' ghost');
+    document.getElementById('metricHint').textContent=auto
+      ?'自动模式：按近 30 天清单快照中该维度「已完成 / 总数」计算，反映过程活跃度，不等于财年目标达成度；手动录入值已保留，切回即可继续用。'
+      :'手动模式：拖动滑块按实际完成度记录，默认 0（未编造数据）。切到「由勾选统计」可看过程完成率。';
+    document.getElementById('metrics').innerHTML=METRICS.map(function(m){
+      var v=auto?autoPct(m.id):(state.metrics[m.id]||0);
+      return '<div class="metric"><div class="top"><span class="nm">'+m.n+'</span><span class="vl">'+v+'%</span></div>'
+        +'<div class="bar"><i style="width:'+v+'%"></i></div>'
+        +'<input type="range" min="0" max="100" step="5" value="'+v+'" data-m="'+m.id+'"'+(auto?' disabled':'')+'>'
+        +'<div class="std">'+m.s+'</div></div>';
+    }).join('');
+  }
+  function renderWeek(){
+    var host=document.getElementById('weekbars'),td=0,tt=0;
+    host.innerHTML=[6,5,4,3,2,1,0].map(function(i){
+      var d=new Date(now.getTime()-i*86400000),dk=dkey(d),log=state.dayLog[dk]||[];
+      var done=log.filter(function(t){return statusOf({id:t.id,date:dk})==='done'}).length;
+      var pct=log.length?Math.round(done/log.length*100):0;
+      td+=done;tt+=log.length;
+      return '<div class="wb'+(i===0?' today':'')+'"><div class="wd">'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+'</div><div class="wv">'+pct+'%</div>'
+        +'<div class="wt">'+done+' / '+log.length+'</div><div class="wbar"><i style="width:'+pct+'%"></i></div></div>';
+    }).join('');
+    document.getElementById('weekSummary').textContent='近 7 日累计 '+td+' / '+tt+' 项';
+  }
+  function reportText(){
+    var lines=['教研部周报 · '+TODAY+'（近 7 日）',''];
+    [6,5,4,3,2,1,0].forEach(function(i){
+      var d=new Date(now.getTime()-i*86400000),dk=dkey(d),log=state.dayLog[dk]||[];
+      if(!log.length){lines.push('【'+dk+' '+wk[d.getDay()]+'】无记录');return}
+      var done=[],undone=[];
+      log.forEach(function(t){
+        var o=state.overrides[dk+'|'+t.id]||{},st=o.status||'todo';
+        (st==='done'?done:undone).push(t.text+(o.note?'（备注：'+o.note+'）':''));
+      });
+      lines.push('【'+dk+' '+wk[d.getDay()]+'】完成 '+done.length+' / '+log.length);
+      done.forEach(function(x){lines.push('  ✓ '+x)});
+      undone.forEach(function(x){lines.push('  ○ '+x)});
+    });
+    lines.push('','说明：由本机教研管理工作台生成，含推排事项，请按实际复核。');
+    return lines.join('\n');
+  }
+  function renderDaily(){
+    document.getElementById('dailyTasks').innerHTML=DAILY.map(function(x){
+      var t={id:x.id,date:TODAY,text:x.t,dim:x.dim},st=statusOf(t);
+      var lbl=(ST.filter(function(s){return s[0]===st})[0]||ST[0])[1];
+      return '<div class="ditem"><span class="dt">'+esc(x.t)+'</span><span class="dst">'+lbl+'</span><span class="dk">'+esc(x.k)+'</span></div>';
+    }).join('');
+  }
+  function renderStatic(){
+    document.getElementById('days').innerHTML=WEEKDAYS.map(function(d){return '<div class="day'+(d.key?' key':'')+'"><div class="dd">'+d.d+'</div><div class="cc">'+d.c+'</div></div>'}).join('');
+    var tb=function(rows,head){return '<thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td class="'+(i===0?'t':i===1?'a':'')+'">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'};
+    document.getElementById('monthTable').innerHTML=tb(MONTH,['时间','事项','交付']);
+    document.getElementById('dayFocusTable').innerHTML=tb(DAYFOCUS,['星期','重点','硬时点']);
+    document.getElementById('daytimeTable').innerHTML=tb(DAYTIME,['时段','安排']);
+    document.getElementById('quarterTable').innerHTML=tb(QUARTER,['周期','事项','留痕']);
+    document.getElementById('seasons').innerHTML=SEASONS.map(function(s,i){
+      return '<div class="season" style="--c:'+s.c+'"><div class="sh"><span class="nm">'+s.nm+'</span><span class="tm">'+(i+1)+' · '+s.tm+'</span></div>'
+        +'<div class="goal">'+s.goal+'</div><ul>'+s.li.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul>'
+        +'<div class="tu">季末复盘：成果留存、二次学习、下季调整</div></div>';
+    }).join('');
+  }
+  function renderEvents(){
+    var h=document.getElementById('evList');
+    if(!state.settings.events.length){h.innerHTML='<div class="empty">尚未录入考试 / 教学事件日期</div>';return}
+    h.innerHTML=state.settings.events.map(function(e){
+      return '<div class="evitem"><span class="en">'+esc(e.name)+'</span><span class="ed">'+esc(e.date)+'</span><span class="et">'+({exam:'大考',proctor:'专业考',other:'其他'}[e.type]||'其他')+'</span><button class="btn sm ghost" data-ev="'+esc(e.id)+'" type="button">删除</button></div>';
+    }).join('');
+  }
+  function renderAll(){renderBar();renderToday();renderMetrics();renderWeek();renderDaily();renderEvents();renderStatic();fillSelects()}
+
+  function fillSelects(){
+    var fd=document.getElementById('fDim'),nd=document.getElementById('newDim'),cur=fd.value;
+    var opts='<option value="">全部维度</option>'+METRICS.map(function(m){return '<option value="'+m.id+'">'+m.n+'</option>'}).join('');
+    if(fd.options.length!==METRICS.length+1)fd.innerHTML=opts;fd.value=cur;
+    nd.innerHTML=METRICS.map(function(m){return '<option value="'+m.id+'">'+m.n+'</option>'}).join('');
+    var fm=document.getElementById('setFyStart');
+    if(!fm.options.length){for(var i=1;i<=12;i++)fm.innerHTML+='<option value="'+i+'">'+i+' 月</option>'}
+    fm.value=String(fyStart());
+    document.getElementById('setMode').value=state.metricMode;
+  }
+
+  document.addEventListener('change',function(e){
+    var el=e.target;
+    if(el.id==='fStatus'||el.id==='fDim'){renderToday();return}
+    if(el.id==='setMode'){state.metricMode=el.value;save();renderMetrics();toast('进度来源已切换');return}
+    if(el.dataset&&el.dataset.act==='status'){
+      var row=el.closest('.trow'),t={id:row.dataset.id,date:row.dataset.date,dim:row.dataset.dim};
+      setOv(t,{status:el.value});var c=state.custom.filter(function(x){return x.id===t.id})[0];if(c){c.status=el.value;save()}
+      renderToday();renderDaily();renderMetrics();renderWeek();toast('状态已更新');return;
+    }
+    if(el.dataset&&el.dataset.m&&el.type==='range'){
+      state.metrics[el.dataset.m]=parseInt(el.value,10);save();
+      var w=el.closest('.metric');w.querySelector('.bar i').style.width=el.value+'%';w.querySelector('.vl').textContent=el.value+'%';return;
+    }
+    if(el.id==='importFile'&&el.files&&el.files[0]){
+      var fr=new FileReader();fr.onload=function(){
+        try{var o=JSON.parse(fr.result);if(!o||typeof o!=='object')throw new Error('格式不对');
+          if(!confirm('导入将用备份覆盖当前本机数据，确定继续？'))return;
+          state=o;state.v=VER;state.settings=Object.assign({},DEF.settings,o.settings||{});state.settings.events=state.settings.events||[];
+          state.overrides=state.overrides||{};state.custom=state.custom||[];state.dayLog=state.dayLog||{};state.metrics=state.metrics||{};
+          save();renderAll();toast('备份已导入');
+        }catch(err){toast('导入失败：'+err.message)}
+      };fr.readAsText(el.files[0]);el.value='';return;
+    }
+  });
+  document.addEventListener('input',function(e){if(e.target.id==='fText')renderToday()});
+  document.addEventListener('click',function(e){
+    var el=e.target,b=el.closest('button');if(!b)return;
+    var act=b.dataset.act||'',row=b.closest('.trow');
+    if(act==='note'&&row){var nb=row.querySelector('.notebox');nb.hidden=!nb.hidden;return}
+    if(act==='notesave'&&row){
+      var t={id:row.dataset.id,date:row.dataset.date,dim:row.dataset.dim},val=row.querySelector('[data-act="noteval"]').value;
+      setOv(t,{note:val});
+      var c=state.custom.filter(function(x){return x.id===t.id})[0];if(c){c.note=val;save()}
+      renderToday();toast('备注已保存');return;
+    }
+    if(act==='del'&&row){
+      if(!confirm('删除这条自定义任务？'))return;
+      var id=row.dataset.id;state.custom=state.custom.filter(function(x){return x.id!==id});
+      delete state.overrides[TODAY+'|'+id];save();renderToday();toast('已删除');return;
+    }
+    if(b.id==='addToggle'){var ar=document.getElementById('addRow');ar.hidden=!ar.hidden;if(!ar.hidden)document.getElementById('newText').focus();return}
+    if(b.id==='addCancel'){document.getElementById('addRow').hidden=true;document.getElementById('newText').value='';return}
+    if(b.id==='addSave'){
+      var tx=document.getElementById('newText').value.trim();if(!tx){toast('请先填写任务内容');return}
+      var id='c_'+Date.now(),dm=document.getElementById('newDim').value;
+      state.custom.push({id:id,date:TODAY,text:tx,dim:dm,status:'todo',note:''});
+      state.dayLog[TODAY]=state.dayLog[TODAY]||[];state.dayLog[TODAY].push({id:id,text:tx,when:'自定义',dim:dm,scope:''});
+      save();document.getElementById('newText').value='';document.getElementById('addRow').hidden=true;
+      renderToday();renderWeek();toast('任务已添加');return;
+    }
+    if(b.id==='modeManual'){state.metricMode='manual';save();renderMetrics();return}
+    if(b.id==='modeAuto'){state.metricMode='auto';save();renderMetrics();toast('已切换为按勾选统计');return}
+    if(b.id==='fReset'){document.getElementById('fStatus').value='';document.getElementById('fDim').value='';document.getElementById('fText').value='';renderToday();return}
+    if(b.id==='genReport'){document.getElementById('reportBox').value=reportText();toast('周报已生成');return}
+    if(b.id==='copyReport'){
+      var ta=document.getElementById('reportBox');if(!ta.value)ta.value=reportText();
+      ta.select();try{document.execCommand('copy');toast('已复制到剪贴板')}catch(err){toast('复制失败，请手动全选复制')}return;
+    }
+    if(b.id==='dlReport'){download((document.getElementById('reportBox').value||reportText()),'教研周报_'+TODAY+'.txt','text/plain');return}
+    if(b.id==='exportBtn'){download(JSON.stringify(state,null,2),'教研工作台备份_'+TODAY+'.json','application/json');toast('备份已导出');return}
+    if(b.id==='evAdd'){
+      var n=document.getElementById('evName').value.trim(),d=document.getElementById('evDate').value;
+      if(!n||!d){toast('请填写名称与日期');return}
+      state.settings.events.push({id:'e_'+Date.now(),name:n,date:d,type:document.getElementById('evType').value});
+      save();document.getElementById('evName').value='';document.getElementById('evDate').value='';
+      renderEvents();renderToday();toast('事件已添加，今日清单已重算');return;
+    }
+    if(b.dataset.ev){state.settings.events=state.settings.events.filter(function(x){return x.id!==b.dataset.ev});save();renderEvents();renderToday();toast('事件已删除');return}
+    if(b.id==='setSave'){
+      state.settings.fyStart=parseInt(document.getElementById('setFyStart').value,10);
+      state.metricMode=document.getElementById('setMode').value;
+      save();renderAll();toast('设置已保存并重算');return;
+    }
+    if(b.dataset.fold){var ds=Array.prototype.slice.call(document.querySelectorAll('details'));var open=ds.filter(function(x){return x.open}).length<ds.length/2;ds.forEach(function(x){x.open=open});return}
+    if(b.id==='themeBtn'){
+      var dark=document.documentElement.getAttribute('data-theme')!=='day';
+      document.documentElement.setAttribute('data-theme',dark?'day':'night');toast(dark?'已切至浅色':'已切至深色');return;
+    }
+  });
+  function download(text,name,type){
+    var blob=new Blob([text],{type:type+';charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},1000);
+  }
 
   var links=Array.prototype.slice.call(document.querySelectorAll('.side nav a'));
-  var secs=Array.prototype.slice.call(document.querySelectorAll('main section'));
-  links.forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){setActive(a.getAttribute('href').slice(1))},60)})});
   function setActive(id){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}
+  links.forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){setActive(a.getAttribute('href').slice(1))},60)})});
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-15% 0px -70% 0px'});
-    secs.forEach(function(s){io.observe(s)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-12% 0px -72% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('main section'),function(s){io.observe(s)});
   }
   document.addEventListener('keydown',function(e){
-    if((e.metaKey||e.ctrlKey)&&e.key>='1'&&e.key<='6'){e.preventDefault();var t=document.getElementById('m'+e.key);if(t)t.scrollIntoView({behavior:'smooth'});setActive('m'+e.key)}
+    if((e.metaKey||e.ctrlKey)&&e.key>='1'&&e.key<='8'){e.preventDefault();var t=document.getElementById('m'+e.key);if(t){t.scrollIntoView({behavior:'smooth'});setActive('m'+e.key)}}
     if(e.key==='Escape'){document.getElementById('m1').scrollIntoView({behavior:'smooth'});setActive('m1')}
   });
-  document.getElementById('themeBtn').addEventListener('click',function(){
-    var dark=document.documentElement.getAttribute('data-theme')!=='day';
-    document.documentElement.setAttribute('data-theme',dark?'day':'night');
-    toast(dark?'已切至浅色':'已切至深色');
-  });
+
+  ensureLog();fillSelects();renderAll();
 })();
 </script>
 </body>
