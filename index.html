@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>教研管理工作台 · 27财年 · 五行四时</title>
+<title>教研管理工作台 · 27财年 · 四级节奏</title>
 <style>
 :root{
   --bg:#14100F; --panel:#1C1614; --panel-2:#241C19;
@@ -57,7 +57,7 @@ main{padding:0 40px 90px;min-width:0}
 .hero h2{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.04em;line-height:1.35}
 .hero p{color:var(--text-2);font-size:13px;margin-top:10px;max-width:760px}
 
-/* 相生轴 */
+/* 四级下钻链 */
 .chain{display:flex;align-items:stretch;gap:0;margin:24px 0 0;overflow-x:auto;padding-bottom:4px}
 .chain .node{flex:1;min-width:104px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);padding:12px 13px;position:relative}
 .chain .node:first-child{border-radius:var(--radius) 0 0 var(--radius)}
@@ -110,7 +110,7 @@ section{padding-top:44px;scroll-margin-top:20px}
 .metric input[type=range]{width:100%;margin-top:8px;accent-color:var(--red);height:14px;cursor:pointer;background:transparent}
 .metric .std{font-size:10.5px;color:var(--text-3);margin-top:2px}
 
-/* 四时季度卡 */
+/* 季度卡 */
 .seasons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .season{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--radius);padding:18px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
 .season:hover{transform:translateY(-3px);border-color:var(--line-strong)}
@@ -196,20 +196,19 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   <div class="brand">
     <div class="seal">研</div>
     <h1>教研管理<br>工作台</h1>
-    <div class="en">27 FY · Wuxing Cadence</div>
+    <div class="en">27 FY · Teaching Ops</div>
   </div>
 
   <div class="wuxing">
-    <div class="wx"><span class="dot" style="background:var(--qing)"></span><b>木</b>春 · 青<span>Q1</span></div>
-    <div class="wx"><span class="dot" style="background:var(--red-lit)"></span><b>火</b>夏 · 赤<span>Q2</span></div>
-    <div class="wx"><span class="dot" style="background:var(--ochre)"></span><b>土</b>中央 · 赭<span>季末</span></div>
-    <div class="wx"><span class="dot" style="background:var(--gold)"></span><b>金</b>秋 · 金<span>Q3</span></div>
-    <div class="wx"><span class="dot" style="background:var(--xuan)"></span><b>水</b>冬 · 玄<span>Q4</span></div>
+    <div class="wx"><b>→</b>看今日应办并勾选<span>每天</span></div>
+    <div class="wx"><b>→</b>核对本周 / 本月节点<span>每周</span></div>
+    <div class="wx"><b>→</b>对照季度目标复盘<span>每季</span></div>
+    <div class="wx"><b>→</b>按实绩拖动验收锚点<span>随时</span></div>
   </div>
 
   <nav>
     <a href="#m1" class="on"><i>01</i>今日指挥台</a>
-    <a href="#m2"><i>02</i>季度 · 四时</a>
+    <a href="#m2"><i>02</i>季度 · 里程碑</a>
     <a href="#m3"><i>03</i>月度 · 节点</a>
     <a href="#m4"><i>04</i>周度 · 五日</a>
     <a href="#m5"><i>05</i>每日 · 日课</a>
@@ -217,7 +216,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   </nav>
 
   <div class="foot">
-    <button class="theme-btn" id="themeBtn" type="button">◐ 玄夜 / 素昼</button>
+    <button class="theme-btn" id="themeBtn" type="button">◐ 深色 / 浅色</button>
     <p>纯静态单页 · 数据存本机<br>⌘1–6 跳转 · Esc 回今日</p>
   </div>
 </aside>
@@ -225,20 +224,17 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
 <main>
   <div class="hero">
     <div class="kicker">Teaching &amp; Research Command Desk</div>
-    <h2>四时有序，五行相生</h2>
-    <p>以「夏火 · 绛赤」与「秋金 · 鎏金」为双主色：火生土、土生金，故取中央赭土过渡，成相生之势而非火金相克；玄底取水主冬藏，青色取木主春生。27财年起于 3 月，Q1 春木 → Q2 夏火 → Q3 秋金 → Q4 冬水，恰与四时五行同序；土旺四季之交，对应每季末的复盘与收口。</p>
+    <h2>季度定目标，今日定动作</h2>
+    <p>按运行时日期自动定位财年、季度、月份与星期，生成今日应办；上层目标逐层拆到月、周、日，下层动作逐层回看目标。勾选与验收进度只存本机浏览器。</p>
 
     <div class="chain">
-      <div class="node" style="--c:var(--qing)"><div class="n">木</div><div class="s">春 · Q1</div><div class="t">生发立项<br>定标准建底座</div></div>
-      <div class="gen">生 →</div>
-      <div class="node" style="--c:var(--red-lit)"><div class="n">火</div><div class="s">夏 · Q2</div><div class="t">推进执行<br>大考补资源</div></div>
-      <div class="gen">生 →</div>
-      <div class="node" style="--c:var(--ochre)"><div class="n">土</div><div class="s">中央 · 季末</div><div class="t">承载转化<br>复盘与收口</div></div>
-      <div class="gen">生 →</div>
-      <div class="node" style="--c:var(--gold)"><div class="n">金</div><div class="s">秋 · Q3</div><div class="t">收敛精炼<br>专业考验收</div></div>
-      <div class="gen">生 →</div>
-      <div class="node" style="--c:var(--xuan)"><div class="n">水</div><div class="s">冬 · Q4</div><div class="t">蓄藏归藏<br>总复盘蓄势</div></div>
-      <div class="gen">生木 ↺</div>
+      <div class="node" style="--c:var(--red-lit)"><div class="n">季度</div><div class="s">Q1 – Q4</div><div class="t">定目标<br>定里程碑</div></div>
+      <div class="gen">拆解 →</div>
+      <div class="node" style="--c:var(--gold)"><div class="n">月度</div><div class="s">月内节点</div><div class="t">定硬时点<br>定交付物</div></div>
+      <div class="gen">拆解 →</div>
+      <div class="node" style="--c:var(--gold)"><div class="n">周度</div><div class="s">周一至周五</div><div class="t">定星期重点<br>定例会节奏</div></div>
+      <div class="gen">落地 →</div>
+      <div class="node" style="--c:var(--gold)"><div class="n">每天</div><div class="s">当日必做</div><div class="t">定必做清单<br>定当日留痕</div></div>
     </div>
 
     <div class="todaybar" id="todaybar"></div>
@@ -246,7 +242,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
 
   <!-- 01 今日 -->
   <section id="m1">
-    <div class="sec-hd"><span class="no">01 / 土 · 中央统摄</span><h3>今日指挥台</h3><span class="desc">按运行时日期自动推算 · 勾选状态存本机</span></div>
+    <div class="sec-hd"><span class="no">01 / 今日</span><h3>今日指挥台</h3><span class="desc">按运行时日期自动推算 · 勾选状态存本机</span></div>
     <div class="grid2">
       <div class="card">
         <h4>今日应办 <small id="taskCount"></small></h4>
@@ -262,7 +258,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
 
   <!-- 02 季度 -->
   <section id="m2">
-    <div class="sec-hd"><span class="no">02 / 四时 · 五行流转</span><h3>季度节奏</h3><span class="desc">每季末「土旺」：复盘、成果留存、下季调整</span></div>
+    <div class="sec-hd"><span class="no">02 / 季度</span><h3>季度节奏</h3><span class="desc">季末复盘、成果留存、下季调整</span></div>
     <div class="seasons" id="seasons"></div>
     <div class="card" style="margin-top:14px">
       <h4>每季度必做（四季度通用） <small>sheet2「/季度」+ sheet1「季度复盘」</small></h4>
@@ -281,7 +277,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
 
   <!-- 03 月度 -->
   <section id="m3">
-    <div class="sec-hd"><span class="no">03 / 火 · 推进执行</span><h3>月度节点</h3><span class="desc">精确时点均为原表原文</span></div>
+    <div class="sec-hd"><span class="no">03 / 月度</span><h3>月度节点</h3><span class="desc">精确时点均为原表原文</span></div>
     <div class="card">
       <h4>月内时间轴 <small>每月循环</small></h4>
       <table>
@@ -302,7 +298,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
 
   <!-- 04 周度 -->
   <section id="m4">
-    <div class="sec-hd"><span class="no">04 / 金 · 收敛成器</span><h3>周度五日</h3><span class="desc">暗红高亮为原表硬时点</span></div>
+    <div class="sec-hd"><span class="no">04 / 周度</span><h3>周度五日</h3><span class="desc">暗红高亮为原表硬时点</span></div>
     <div class="days">
       <div class="day key"><div class="dd">MON · 周一</div><div class="cc"><b>17:00 前</b> 上周教研反馈邮件<br>本周教研会 / 例会准备，排定带教、听课、检查</div></div>
       <div class="day key"><div class="dd">TUE · 周二</div><div class="cc"><b>22:00 前</b>（每月第 1 周）月度计划审核反馈；<b>次周周二 22:00</b> 二次反馈</div></div>
@@ -314,7 +310,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
 
   <!-- 05 每日 -->
   <section id="m5">
-    <div class="sec-hd"><span class="no">05 / 水 · 润下积累</span><h3>每日日课</h3><span class="desc">与今日指挥台勾选联动 · 原表最细只到周，本层为推排</span></div>
+    <div class="sec-hd"><span class="no">05 / 每日</span><h3>每日日课</h3><span class="desc">与今日指挥台勾选联动 · 原表最细只到周，本层为推排</span></div>
     <div class="card">
       <h4>每日必做 <small>不分星期 · 天天执行</small></h4>
       <div class="daily" id="dailyTasks"></div>
@@ -345,7 +341,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
           </tbody>
         </table>
         <div style="margin-top:14px" class="note">
-          <span class="serif">相生闭环</span>　木（季度立项）→ 火（月度推进）→ 土（今日统摄 / 季末复盘）→ 金（周度成器）→ 水（每日积累）→ 复生木，对应「规划 → 执行 → 复盘 → 再规划」的教学管理循环。
+          <span class="serif">操作闭环</span>　季度定目标 → 月度定节点 → 周度定星期 → 每天定必做 → 勾选留痕 → 周复盘 → 回到季度校准。上层不落空，下层不越界。
         </div>
       </div>
     </div>
@@ -354,7 +350,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   <section id="m6">
     <div class="sec-hd"><span class="no">附 / 编制说明</span><h3>口径与待确认</h3></div>
     <div class="note">
-      <b>配色依据：</b>火（绛赤 <span style="font-family:var(--mono);font-size:11px">#9B2B38</span>）与金（鎏金 <span style="font-family:var(--mono);font-size:11px">#D4AF37</span>）为双主色，中间以土（赭 <span style="font-family:var(--mono);font-size:11px">#B08A46</span>）过渡，取「火生土、土生金」相生；玄底为水，青为木。五行色仅用于四时轴、季度卡与图例，界面主体保持暗红 + 金 + 玄三色，避免繁缛。<br>
+      <b>使用说明：</b>打开先看今日指挥台；勾选状态与验收进度按日期存本机浏览器。时间口径、推排部分与原文冲突见下方待确认项。<br>
       <b>数据来源：</b>《教研部岗位职责.xls》sheet1「教研经理岗位职责」（6 维度 / 3·4·5 分档）与 sheet2「教研主管岗位职责」（24 项工作内容 / 时间节点）。原文件未做任何修改。
       <ul class="chk">
         <li><b>「每天」层为推排</b>：原表最细到周，日课与日内时段是按周月频次下沉的建议，非原表明文。</li>
@@ -368,7 +364,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   </section>
 
   <footer>
-    教研管理工作台 · 27财年 · 五行四时　|　纯静态单页，勾选与进度存 localStorage（jy_workbench_v1），不上传任何数据<br>
+    教研管理工作台 · 27财年 · 四级节奏　|　纯静态单页，勾选与进度存 localStorage（jy_workbench_v1），不上传任何数据<br>
     配套文件：<a href="plan.html" style="color:var(--gold)">27财年教研部工作节奏规划</a>（完整四级规划，可打印下发）
   </footer>
 </main>
@@ -388,8 +384,6 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   var Y=now.getFullYear(),M=now.getMonth()+1,D=now.getDate(),W=now.getDay();
   var fy=(M>=3)?(Y-1999):(Y-2000);
   var Q=M>=3&&M<=5?1:M>=6&&M<=8?2:M>=9&&M<=11?3:4;
-  var season=['','春 · 木','夏 · 火','秋 · 金','冬 · 水'][Q];
-  var seasonColor=['','var(--qing)','var(--red-lit)','var(--gold)','var(--xuan)'][Q];
   var wk=['周日','周一','周二','周三','周四','周五','周六'][W];
   var weekNo=Math.floor((D-1)/7)+1;
   var quarterEnd=(M===5||M===8||M===11||M===2);
@@ -399,9 +393,8 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   var bar=document.getElementById('todaybar');
   bar.innerHTML='<span class="d">'+Y+' 年 '+M+' 月 '+D+' 日 · '+wk+'</span>'
     +'<span class="pill">'+fy+'财年 · Q'+Q+'</span>'
-    +'<span class="pill" style="color:'+seasonColor+';border-color:'+seasonColor+'">当令 '+season+'</span>'
     +'<span class="pill">'+M+'月第 '+weekNo+' 周</span>'
-    +(quarterEnd?'<span class="pill hot">季末 · 土旺复盘</span>':'')
+    +(quarterEnd?'<span class="pill hot">季末 · 复盘收口</span>':'')
     +'<span class="spacer"></span>'
     +'<span class="qi">数据源：教研部岗位职责.xls · sheet1 / sheet2</span>';
 
@@ -478,16 +471,16 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   }).join('');
 
   var seasons=[
-    {c:'var(--qing)',nm:'春 · 木',q:'Q1',tm:'3月 – 5月',goal:'生发立项：梯队搭建与带教计划成型，讲义库 60%→80% 起步，季度培训与复盘机制跑通',li:[['3月','发布教研年历与季度规划；目标拆解到岗；定带教名单与进步率目标'],['3–4月','定四类讲义标准与命名规范；审核上传讲义；启动资源库与试卷库'],['4–5月','期中试卷考后 1–2 周收集上传；按考试周期分配任务，出具阶段测试卷'],['5月','Q1 系列培训 + 复盘；覆盖所有校区一轮讲义检查；定点支持 ≥1 校区']]},
-    {c:'var(--red-lit)',nm:'夏 · 火',q:'Q2',tm:'6月 – 8月',goal:'推进执行：当年真题全科 + 试卷分析 + 下阶段授课计划，讲义库 100%，H1 进步率达标',li:[['6月','中高考真题收集与试卷分析；押题大赛、校区支援、协助技能考统筹'],['6–7月','期末大考试卷考后 1–2 周收集反馈，审核后统一上传'],['7–8月','暑期备课：毕业班讲义库补齐 100%；录制课模 Demo 课'],['8月','H1 进步率复盘；Q2 复盘；上半年资源达成率盘点']]},
-    {c:'var(--gold)',nm:'秋 · 金',q:'Q3',tm:'9月 – 11月',goal:'收敛精炼：专业考 0 错误且符合专业提升要求，新师从严选拔，教学设计培训落地见效',li:[['9月','教研年历滚动；新师评估与培训；专业考考前 2 个月启动出卷'],['10月','开考前 2 周定稿封存（不得修改）；考后 1 周完成批阅、统计、反馈邮件'],['11月','期中试卷收集上传；Q3 系列培训 + 复盘；教学设计效果验收']]},
-    {c:'var(--xuan)',nm:'冬 · 水',q:'Q4',tm:'12月 – 2月',goal:'蓄藏归藏：sheet1 全部 5 分档验收，教研体系成熟 + 1–2 项示范亮点，输出次年规划',li:[['12月','两本一测标准完善形成可复制经验；示范课完整并用于新师带教；提炼亮点'],['1月','期末试卷收集上传；教研体系成熟度盘点；团队建设成果验收'],['2月','27财年总复盘：梯队 / 进步率 / 讲义库 / 题库 / 培训留存；出 28 财年草案']]}
+    {c:'var(--qing)',nm:'Q1',q:'Q1',tm:'3月 – 5月',goal:'本季目标：梯队搭建与带教计划成型，讲义库 60%→80% 起步，季度培训与复盘机制跑通',li:[['3月','发布教研年历与季度规划；目标拆解到岗；定带教名单与进步率目标'],['3–4月','定四类讲义标准与命名规范；审核上传讲义；启动资源库与试卷库'],['4–5月','期中试卷考后 1–2 周收集上传；按考试周期分配任务，出具阶段测试卷'],['5月','Q1 系列培训 + 复盘；覆盖所有校区一轮讲义检查；定点支持 ≥1 校区']]},
+    {c:'var(--red-lit)',nm:'Q2',q:'Q2',tm:'6月 – 8月',goal:'本季目标：当年真题全科 + 试卷分析 + 下阶段授课计划，讲义库 100%，H1 进步率达标',li:[['6月','中高考真题收集与试卷分析；押题大赛、校区支援、协助技能考统筹'],['6–7月','期末大考试卷考后 1–2 周收集反馈，审核后统一上传'],['7–8月','暑期备课：毕业班讲义库补齐 100%；录制课模 Demo 课'],['8月','H1 进步率复盘；Q2 复盘；上半年资源达成率盘点']]},
+    {c:'var(--gold)',nm:'Q3',q:'Q3',tm:'9月 – 11月',goal:'本季目标：专业考 0 错误且符合专业提升要求，新师从严选拔，教学设计培训落地见效',li:[['9月','教研年历滚动；新师评估与培训；专业考考前 2 个月启动出卷'],['10月','开考前 2 周定稿封存（不得修改）；考后 1 周完成批阅、统计、反馈邮件'],['11月','期中试卷收集上传；Q3 系列培训 + 复盘；教学设计效果验收']]},
+    {c:'var(--xuan)',nm:'Q4',q:'Q4',tm:'12月 – 2月',goal:'本季目标：sheet1 全部 5 分档验收，教研体系成熟 + 1–2 项示范亮点，输出次年规划',li:[['12月','两本一测标准完善形成可复制经验；示范课完整并用于新师带教；提炼亮点'],['1月','期末试卷收集上传；教研体系成熟度盘点；团队建设成果验收'],['2月','27财年总复盘：梯队 / 进步率 / 讲义库 / 题库 / 培训留存；出 28 财年草案']]}
   ];
   document.getElementById('seasons').innerHTML=seasons.map(function(s){
-    return '<div class="season" style="--c:'+s.c+'"><div class="sh"><span class="nm">'+s.nm+'</span><span class="tm">'+s.q+' · '+s.tm+'</span></div>'
+    return '<div class="season" style="--c:'+s.c+'"><div class="sh"><span class="nm">'+s.nm+'</span><span class="tm">'+s.tm+'</span></div>'
       +'<div class="goal">'+s.goal+'</div><ul>'
       +s.li.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')
-      +'</ul><div class="tu">土旺 · 季末复盘：成果留存、二次学习、下季调整</div></div>';
+      +'</ul><div class="tu">季末复盘：成果留存、二次学习、下季调整</div></div>';
   }).join('');
 
   var links=Array.prototype.slice.call(document.querySelectorAll('.side nav a'));
@@ -505,7 +498,7 @@ footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-si
   document.getElementById('themeBtn').addEventListener('click',function(){
     var dark=document.documentElement.getAttribute('data-theme')!=='day';
     document.documentElement.setAttribute('data-theme',dark?'day':'night');
-    toast(dark?'已切至素昼':'已切至玄夜');
+    toast(dark?'已切至浅色':'已切至深色');
   });
 })();
 </script>
