@@ -56,6 +56,11 @@ main{padding:0 40px 90px;min-width:0}
 .hero .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
 .hero h2{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:.04em;line-height:1.35}
 .hero p{color:var(--text-2);font-size:12.5px;margin-top:8px;max-width:800px}
+.hero .subline{font-family:var(--serif);font-size:13px;color:var(--gold-lit);letter-spacing:.1em;margin-top:5px}
+.motto{margin:14px 0 0;padding:9px 14px;border-left:2px solid var(--gold);background:var(--panel);font-family:var(--serif);font-size:13px;color:var(--text-2);line-height:1.8}
+.aside-note{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--serif);font-size:11.5px;color:var(--text-3);line-height:1.75}
+.zaji{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.zaji div{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:6px;padding:12px 14px;font-family:var(--serif);font-size:12px;color:var(--text-2);line-height:1.8}
 .chain{display:flex;align-items:stretch;margin:20px 0 0;overflow-x:auto;padding-bottom:4px}
 .chain .node{flex:1;min-width:100px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);padding:10px 12px}
 .chain .node:first-child{border-radius:var(--radius) 0 0 var(--radius)}
@@ -205,6 +210,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
   .seasons,.daily,.days{grid-template-columns:1fr}
   .weekbars{grid-template-columns:repeat(4,1fr)}
   .chk{grid-template-columns:1fr}
+  .zaji{grid-template-columns:1fr}
   .sec-hd .desc{display:none}
   .trow .l1{flex-wrap:wrap}
   table{display:block;overflow-x:auto}
@@ -219,6 +225,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
   details{display:block}
   details>*:not(summary){display:block!important}
   .trow .tx{color:#000}
+  .motto,.aside-note,.zaji div{color:#222;border-color:#bbb}
   .sttext{display:inline;font-family:var(--mono);font-size:10px;color:#333}
   .bar i,.wb .wbar i{background:#666}
 }
@@ -250,7 +257,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
     <a href="#m8"><i>08</i>口径 · 待确认</a>
   </nav>
   <div class="foot">
-    <button class="btn" id="themeBtn" type="button">◐ 深色 / 浅色</button>
+    <button class="btn" id="themeBtn" type="button">◐ 玄夜 / 素昼</button>
     <button class="btn ghost" id="exportBtn" type="button">↓ 导出备份 JSON</button>
     <label class="btn ghost" style="text-align:center;cursor:pointer">↑ 导入备份<input type="file" id="importFile" accept=".json,application/json" hidden></label>
     <p>纯静态单页 · 数据存本机<br>⌘1–8 跳转 · Esc 回今日</p>
@@ -260,8 +267,10 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
 <main>
   <div class="hero">
     <div class="kicker">Teaching &amp; Research Command Desk</div>
-    <h2>季度定目标，今日定动作</h2>
+    <h2>四时有序，以教促学</h2>
+    <div class="subline">季度定目标，今日定动作</div>
     <p>按本机日期与时间口径设置，自动定位财年、季度、月份与星期并生成今日应办；上层目标逐层拆到月、周、日，下层动作按状态、维度留痕，回流成近 7 日完成率与验收锚点。</p>
+    <div class="motto">教研的价值不在于把流程做齐，而在于把「学生为什么没学会」追问到可改进的那一步。</div>
     <div class="chain">
       <div class="node" style="--c:var(--red-lit)"><div class="n">季度</div><div class="s">Q1 – Q4</div><div class="t">定目标<br>定里程碑</div></div>
       <div class="gen">拆解 →</div>
@@ -292,6 +301,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
           <button class="btn sm solid" id="addSave" type="button">添加</button>
           <button class="btn sm ghost" id="addCancel" type="button">取消</button>
         </div>
+        <div class="aside-note">执行不留痕，复盘就没有依据；今天填下的每一条状态，是季度复盘时唯一可信的证据。</div>
       </div>
       <div class="card">
         <h4>验收锚点 <small>sheet1 · 5 分档</small></h4>
@@ -317,6 +327,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
       <div class="card">
         <h4>周报文本 <span class="acts"><button class="btn sm" id="genReport" type="button">生成</button><button class="btn sm ghost" id="copyReport" type="button">复制</button><button class="btn sm ghost" id="dlReport" type="button">下载 .txt</button></span></h4>
         <textarea id="reportBox" rows="11" placeholder="点「生成」按近 7 日记录产出周报文本，可复制或下载。"></textarea>
+        <div class="aside-note">完成率是结果，不是原因。真正值得复盘的，是那些反复顺延的事项。</div>
       </div>
     </div>
   </section>
@@ -393,6 +404,13 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
         <li><b>验收档位</b>：统一取 sheet1 的 5 分档；若按 3 分档起步，Q1 / Q2 目标需相应下调。</li>
         <li><b>sheet1「专业考」缺 4 分档</b>（原表只有 3 / 5 两档），未擅自补。</li>
       </ul>
+    </div>
+    <h4 style="font-family:var(--serif);font-size:14px;color:var(--gold-lit);margin:18px 0 0;font-weight:600">教研札记</h4>
+    <div class="zaji">
+      <div>标准是底线，复盘才是增量。一套没人回看的标准，只是归档材料。</div>
+      <div>听课不是评价教师，是共同观察学生如何学会；把评价换成观察，教研会才敢说真话。</div>
+      <div>数据告诉我们哪里出了问题，教研决定我们改哪一个动作——只报数不改动作，诊断就白做了。</div>
+      <div>把个人经验变成可复制的流程，教研才算从一个人走到一个组织。</div>
     </div>
   </section>
 
@@ -762,7 +780,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
     if(b.dataset.fold){var ds=Array.prototype.slice.call(document.querySelectorAll('details'));var open=ds.filter(function(x){return x.open}).length<ds.length/2;ds.forEach(function(x){x.open=open});return}
     if(b.id==='themeBtn'){
       var dark=document.documentElement.getAttribute('data-theme')!=='day';
-      document.documentElement.setAttribute('data-theme',dark?'day':'night');toast(dark?'已切至浅色':'已切至深色');return;
+      document.documentElement.setAttribute('data-theme',dark?'day':'night');toast(dark?'已切至素昼':'已切至玄夜');return;
     }
   });
   function download(text,name,type){
