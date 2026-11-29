@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>27财年 · 教研部四级工作节奏（季度 / 月度 / 周度 / 每天）</title>
+<style>
+:root{
+  --bg:#ffffff; --surface:#fafafa; --surface-2:#f4f4f5;
+  --text:#18181b; --text-2:#52525b; --text-3:#a1a1aa;
+  --border:#e4e4e7; --border-strong:#d4d4d8;
+  --accent:#4F46E5; --accent-soft:#eef2ff;
+  --radius:8px;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#09090b; --surface:#111113; --surface-2:#18181b;
+  --text:#fafafa; --text-2:#a1a1aa; --text-3:#71717a;
+  --border:#27272a; --border-strong:#3f3f46;
+  --accent:#818cf8; --accent-soft:#1e1b4b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px 96px}
+
+header{padding:56px 0 32px;border-bottom:1px solid var(--border)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:32px;font-weight:650;letter-spacing:-.02em;line-height:1.25}
+.sub{color:var(--text-2);margin-top:10px;font-size:14px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.theme-btn{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:var(--radius);padding:7px 13px;font-size:12px;font-family:var(--mono);cursor:pointer;transition:all .22s cubic-bezier(.2,.8,.2,1)}
+.theme-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08);color:var(--text);border-color:var(--border-strong)}
+
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0}
+.meta .m{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.meta .m .k{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.06em;margin-bottom:6px}
+.meta .m .v{font-size:12.5px;color:var(--text-2);line-height:1.65}
+.note{margin-top:14px;background:var(--accent-soft);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:13px 16px;font-size:12.5px;color:var(--text-2)}
+.note b{color:var(--text);font-weight:600}
+
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border);display:flex;gap:4px;margin:32px 0 8px;padding:10px 0}
+nav button{border:0;background:transparent;color:var(--text-3);font-family:var(--sans);font-size:13px;font-weight:500;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .22s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+nav button:hover{color:var(--text);background:var(--surface-2)}
+nav button.on{background:var(--accent);color:#fff}
+nav .spacer{flex:1}
+nav .hint{font-family:var(--mono);font-size:11px;color:var(--text-3);align-self:center;padding-right:6px;white-space:nowrap}
+
+section{display:none;padding-top:36px;animation:fade .35s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.crumb{font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:.04em;margin-bottom:12px}
+.crumb b{color:var(--accent);font-weight:500}
+.crumb i{font-style:normal;color:var(--border-strong);margin:0 9px}
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-size:20px;font-weight:620;letter-spacing:-.01em}
+.sec-head p{color:var(--text-2);font-size:13px;margin-top:6px}
+
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.qcard:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.07);border-color:var(--border-strong)}
+.qtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.qno{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.qtime{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.qtitle{font-size:16px;font-weight:620;margin:0 0 2px}
+.qsub{font-size:12px;color:var(--text-3)}
+.goal{background:var(--accent-soft);border-radius:6px;padding:9px 12px;font-size:12px;color:var(--text-2);margin:0 0 8px;line-height:1.6}
+.goal b{color:var(--accent);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;margin-right:8px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);font-weight:500;padding:12px 10px;border-bottom:1px solid var(--border)}
+td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .18s ease}
+tbody tr:hover{background:var(--surface-2)}
+td.t{font-family:var(--mono);color:var(--accent);white-space:nowrap;font-size:11.5px}
+td.act{color:var(--text)}
+td.src{color:var(--text-3);font-size:11.5px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tick{display:inline-block;width:7px;height:7px;border:1px solid var(--accent);border-radius:2px;margin-right:8px;vertical-align:1px}
+
+.panel{background:var(--bg);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.panel-hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel-hd h3{font-size:14px;font-weight:600}
+.panel-hd span{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+.panel table th,.panel table td{padding-left:20px;padding-right:20px}
+.panel + .panel{margin-top:16px}
+
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+.wd{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.wd:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.07)}
+.wd .d{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.06em;margin-bottom:8px}
+.wd .c{font-size:12px;color:var(--text-2);line-height:1.6}
+.wd.hot{border-color:var(--accent);background:var(--accent-soft)}
+.wd.hot .c{color:var(--text)}
+
+footer{margin-top:48px;padding-top:28px;border-top:1px solid var(--border)}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;list-style:none}
+.chk li{font-size:12.5px;color:var(--text-2);padding-left:18px;position:relative;line-height:1.7}
+.chk li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.chk li b{color:var(--text);font-weight:600}
+.foot-note{margin-top:22px;font-size:11.5px;color:var(--text-3);font-family:var(--mono)}
+
+@media(max-width:1024px){.qgrid{grid-template-columns:1fr}.week{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){
+  .wrap{padding:0 18px 64px}
+  h1{font-size:24px}
+  .topbar{flex-direction:column}
+  .meta{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr}
+  .chk{grid-template-columns:1fr}
+  nav{overflow-x:auto}
+  .panel table{display:block;overflow-x:auto}
+  td.t{white-space:normal}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:11px}
+  nav,.theme-btn{display:none!important}
+  section{display:block!important;page-break-before:always;animation:none}
+  section:first-of-type{page-break-before:avoid}
+  .qcard,.wd,.panel{box-shadow:none!important;transform:none!important;border-color:#ccc}
+  .wrap{max-width:none;padding:0}
+  header{padding-top:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Teaching &amp; Research · Q / M / W / D Cadence</div>
+      <h1>27财年 · 教研部四级工作节奏</h1>
+      <p class="sub">季度 → 月度 → 周度 → 每天，逐层下钻：上层定目标与里程碑，下层定动作与时点</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">◐ 深浅色</button>
+  </div>
+
+  <div class="meta">
+    <div class="m"><div class="k">SHEET 1 · 定标准</div><div class="v">教研经理岗位职责：6 大维度 / 13 个子项，3·4·5 分档年度目标与验收标准。本规划统一取 <b>5 分档</b>作为季度与财年验收锚点。</div></div>
+    <div class="m"><div class="k">SHEET 2 · 定动作</div><div class="v">教研主管岗位职责：5 大维度 / 24 项工作内容，含周、月、季度及事件触发的明确时点。时间轴主要来源于此。</div></div>
+    <div class="m"><div class="k">四级下钻逻辑</div><div class="v"><b>季度</b>定目标与里程碑 → <b>月度</b>定月内节点 → <b>周度</b>定周一至周五节奏 → <b>每天</b>定当日必做与留痕。上层不落空、下层不越界。</div></div>
+  </div>
+
+  <div class="note"><b>时间锚点（需校准）：</b>原表仅写「27财年」，未给起止月份。以下按 <b>2026.3 – 2027.2</b> 推排（上半年 Mar–Aug / 下半年 Sep–Feb），Q1=3–5月、Q2=6–8月、Q3=9–11月、Q4=12–2月；大考 / 专业考等绝对日期须以集团学科教研年历与校区「教学事件」日历为准。<b>原表最细只到「周」，「每天」层为按周 / 月频次折算的推排建议，非原表明文。</b></div>
+</header>
+
+<nav>
+  <button class="on" data-t="s1">01 季度节奏</button>
+  <button data-t="s2">02 月度节奏</button>
+  <button data-t="s3">03 周度节奏</button>
+  <button data-t="s4">04 每日节奏</button>
+  <button data-t="s5">05 待确认项</button>
+  <span class="spacer"></span>
+  <span class="hint">⌘1–5 切换</span>
+</nav>
+
+<!-- ========== 1 季度 ========== -->
+<section id="s1" class="on">
+  <div class="crumb"><b>季度</b><i>›</i>月度<i>›</i>周度<i>›</i>每天</div>
+  <div class="sec-head">
+    <h2>季度节奏 · 定目标与里程碑</h2>
+    <p>每季度先对齐「本季必做」清单，再按四阶段推进专属里程碑。季度末统一做复盘与成果留存。</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>每季度必做（四季度通用）</h3><span>来源：sheet2「/季度」「季度至少1次」+ sheet1「季度复盘」</span></div>
+    <table>
+      <thead><tr><th style="width:150px">周期</th><th>具体事项</th><th style="width:150px">交付 / 留痕</th></tr></thead>
+      <tbody>
+        <tr><td class="t">季初</td><td class="act">更新集团学科教研年历与集团学科教研季度规划，把本季目标拆解到月、到人</td><td class="src">年历 + 季度规划</td></tr>
+        <tr><td class="t">每季 ≥1 次</td><td class="act">学科培训（教改研究：针对教材改革、考试情况进行研究学习）</td><td class="src">学科培训记录</td></tr>
+        <tr><td class="t">每季 ≥1 次</td><td class="act">教法培训（教法研究：以知识点为核心，形成可复制的教学设计与教学流程）</td><td class="src">教法培训记录</td></tr>
+        <tr><td class="t">每季 1 轮</td><td class="act">季度系列培训且流程规范，有成果留存及二次学习，做好季度复盘</td><td class="src">培训成果 + 复盘</td></tr>
+        <tr><td class="t">每季 · 定点</td><td class="act">结合各校区新师占比、进步率、季度考数据定点支持校区，完成教研会整个流程的跟进、监督、指导</td><td class="src">定点支持记录</td></tr>
+        <tr><td class="t">每季 ≥1 个</td><td class="act">解决至少 1 个校区的教研 / 专业培训问题，帮助学科组提升教研质量与教师专业能力</td><td class="src">问题闭环</td></tr>
+        <tr><td class="t">每季覆盖</td><td class="act">覆盖所有校区的讲义检查（由月度两本一测检查累积）；至少跟进 1 位老师 1 个学生的 6–8 次课（课题打磨：年级、性格、程度、教学计划）</td><td class="src">检查台账 / 打磨记录</td></tr>
+        <tr><td class="t">季末</td><td class="act">季度复盘：进步率过程与结果达成、资源库与试卷库达成率、带教案例沉淀、下季调整项</td><td class="src">季度复盘报告</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="qgrid" style="margin-top:16px">
+
+    <div class="qcard">
+      <div class="qtop"><span class="qno">Q1</span><span class="qtime">3月 – 5月</span></div>
+      <div class="qtitle">定标准 · 建底座</div>
+      <div class="qsub">财年启动、资源标准、首轮培训与全校区覆盖</div>
+      <div class="goal"><b>本季目标</b>梯队搭建与带教计划成型 · 讲义库 60%→80% 起步 · 季度培训与复盘机制跑通</div>
+      <table>
+        <thead><tr><th>时间</th><th>里程碑事项</th></tr></thead>
+        <tbody>
+          <tr><td class="t">3月</td><td class="act">发布教研年历 + 季度规划；目标拆解到岗；定教研主管带教名单与带教计划；教研员进步率目标制定</td></tr>
+          <tr><td class="t">3–4月</td><td class="act">明确同步 / 专题 / 备考 / 毕业班四类讲义标准与命名规范；审核上传讲义，不规范「驳回」；启动学科资源库与试卷库</td></tr>
+          <tr><td class="t">4–5月</td><td class="act">期中考试周期：考后 1–2 周完成试卷收集反馈、审核后统一上传；按考试周期分配收集编辑任务，出具阶段测试试卷</td></tr>
+          <tr><td class="t">5月</td><td class="act">Q1 系列培训 + 季度复盘；覆盖所有校区一轮讲义检查；定点支持 ≥1 个校区教研问题；教研员任务包机制上线</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qcard">
+      <div class="qtop"><span class="qno">Q2</span><span class="qtime">6月 – 8月</span></div>
+      <div class="qtitle">大考备考 · 资源补齐</div>
+      <div class="qsub">中高考真题、押题大赛、讲义库冲刺 100%</div>
+      <div class="goal"><b>本季目标</b>当年真题全科收集 + 试卷分析 + 下阶段授课计划 · 讲义库 100% · H1 进步率整体≥75% / 教研员≥85%</div>
+      <table>
+        <thead><tr><th>时间</th><th>里程碑事项</th></tr></thead>
+        <tbody>
+          <tr><td class="t">6月</td><td class="act">中高考真题试卷全科收集与试卷分析，形成下阶段授课计划；押题大赛、校区支援、协助技能考统筹</td></tr>
+          <tr><td class="t">6–7月</td><td class="act">期末大考试卷考后 1–2 周完成收集反馈，教研主管审核后统一安排上传</td></tr>
+          <tr><td class="t">7–8月</td><td class="act">暑期备课：毕业班 / 中高考讲义库补齐至 100%；录制课模 Demo 课，实际用于新师带教与教研指导</td></tr>
+          <tr><td class="t">8月</td><td class="act">H1（Mar–Aug）进步率复盘；Q2 季度复盘；上半年讲义库、题库达成率盘点与下季调整</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qcard">
+      <div class="qtop"><span class="qno">Q3</span><span class="qtime">9月 – 11月</span></div>
+      <div class="qtitle">新师 · 专业考 · 体系沉淀</div>
+      <div class="qsub">新学年、专业考全流程、教学设计落地</div>
+      <div class="goal"><b>本季目标</b>专业考 0 错误且符合专业提升要求 · 新师从严选拔 · 教学设计培训落地有实际效果</div>
+      <table>
+        <thead><tr><th>时间</th><th>里程碑事项</th></tr></thead>
+        <tbody>
+          <tr><td class="t">9月</td><td class="act">教研年历滚动；参与新师授课评估与新师培训、教师专业深度培训；<span class="tag">专业考 −2个月</span> 启动试卷出具</td></tr>
+          <tr><td class="t">10月</td><td class="act"><span class="tag">开考 −2周</span> 试卷定稿并封存、不得修改；<span class="tag">考后 1周</span> 完成批阅、数据统计提交、反馈邮件发送</td></tr>
+          <tr><td class="t">11月</td><td class="act">期中试卷收集上传；Q3 系列培训 + 季度复盘；协助技能考统筹；教学设计培训落地效果验收</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qcard">
+      <div class="qtop"><span class="qno">Q4</span><span class="qtime">12月 – 2月</span></div>
+      <div class="qtitle">收口评优 · 次年规划</div>
+      <div class="qsub">标准复盘、亮点提炼、财年总验收</div>
+      <div class="goal"><b>本季目标</b>sheet1 全部 5 分档验收：教研体系成熟 + 1–2 项示范亮点 · 两本一测可复制经验 · 示范课完整并用于新师带教</div>
+      <table>
+        <thead><tr><th>时间</th><th>里程碑事项</th></tr></thead>
+        <tbody>
+          <tr><td class="t">12月</td><td class="act">两本一测标准完善、发现优秀并形成可复制经验；示范课科目级别完整且应用到新师带教；提炼 1–2 项教研示范亮点</td></tr>
+          <tr><td class="t">1月</td><td class="act">期末大考试卷收集上传；教研体系成熟度盘点；教研团队建设成果验收（理念目标、专业 / 技能打造、课模与标杆）</td></tr>
+          <tr><td class="t">2月</td><td class="act">27财年总复盘：梯队搭建、进步率、讲义库 100%、题库 100%、季度培训成果留存与二次学习；输出 28 财年规划草案</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== 2 月度 ========== -->
+<section id="s2">
+  <div class="crumb">季度<i>›</i><b>月度</b><i>›</i>周度<i>›</i>每天</div>
+  <div class="sec-head">
+    <h2>月度节奏 · 定月内节点</h2>
+    <p>把季度目标拆成每月循环动作。精确时点（周二 22:00、考后 1–2 周等）来自 sheet2 原文；「全月」类动作继续下沉到周度与每日。</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>月内时间轴</h3><span>固定节点 · 每月循环</span></div>
+    <table>
+      <thead><tr><th style="width:170px">时间</th><th>具体事项</th><th style="width:170px">交付 / 标准</th></tr></thead>
+      <tbody>
+        <tr><td class="t">第 1 周 · 周二 22:00 前</td><td class="act"><b>月度教研计划审核反馈</b>：依据学科教研年历、季度规划及「教学事件」，对当月教研目标及对应内容的针对性、可落地性做出点评，邮件反馈；需修改的校区明确重新提交时间</td><td class="src">邮件反馈 + 修改时限</td></tr>
+        <tr><td class="t">第 1 周内</td><td class="act"><b>教研员月度任务包布置</b>：结合教研员实际情况，给到讲义制作、资源整理、主题汇编、试卷出具等方面任务</td><td class="src">任务包下发</td></tr>
+        <tr><td class="t">次周 · 周二 22:00</td><td class="act"><b>二次反馈</b>：修改时间上限为一周，对重新提交的计划做二次反馈</td><td class="src">闭环归档</td></tr>
+        <tr><td class="t">全月 · ≥2 次</td><td class="act"><b>听课</b>：每月至少听课两次并填写听课反馈，及时对接 TR / M / S / DOS 进行问题解决</td><td class="src">听课反馈表</td></tr>
+        <tr><td class="t">全月 · 1 次</td><td class="act"><b>两本一测检查</b>：月度参与校区两本一测检查，重点检查教研员、学员问题较多老师的讲义，根据问题指导带教</td><td class="src">季度覆盖所有校区</td></tr>
+        <tr><td class="t">全月</td><td class="act"><b>任务包过程管理</b>：教研员任务包审核、下发、质量指导与跟进</td><td class="src">质量指导记录</td></tr>
+        <tr><td class="t">全月</td><td class="act"><b>教研会指导</b>：按实际情况或教研经理安排参与校区教研会议，实际了解问题并做针对性辅导</td><td class="src">辅导记录</td></tr>
+        <tr><td class="t">全月</td><td class="act"><b>新师与培训</b>：参与新师授课评估给专业点评、从严选拔；参与新师培训与教师专业深度培训；按校区需求完成学科培训主题收集、讲师安排、课程打磨、通知发送、培训后反馈，并出具测试试卷考查</td><td class="src">点评建议 / 测试卷</td></tr>
+        <tr><td class="t">考后 1–2 周</td><td class="act"><b>大考试卷收集</b>：期中、期末、中高考、模拟考试卷收集反馈，教研主管审核后统一安排上传；根据考试周期分配试卷收集编辑任务并做好审核</td><td class="src">试卷库增量</td></tr>
+        <tr><td class="t">月末</td><td class="act"><b>月度收口</b>：教研反馈汇总、教研员进步率过程跟进、学科备考清单推进、资源库与试卷库月度增量盘点</td><td class="src">月度小结</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>月度 → 季度 / 财年的递进</h3><span>避免只做月内循环</span></div>
+    <table>
+      <thead><tr><th style="width:170px">周期</th><th>由月度累积达成</th></tr></thead>
+      <tbody>
+        <tr><td class="t">每季 1 次</td><td class="act">学科培训 · 教法培训 · 季度系列培训与复盘 · 定点支持校区教研会全流程 · 解决 ≥1 个校区教研问题</td></tr>
+        <tr><td class="t">每季覆盖</td><td class="act">所有校区讲义检查（由月度两本一测累积）· 1 位老师 1 个学生 6–8 次课 · 教研年历与季度规划更新</td></tr>
+        <tr><td class="t">财年达成</td><td class="act">讲义库 100% · 大考试卷收集 100% 且当年真题全科 · 整体进步率≥75% 且教研员≥85% · 梯队与带教 · 教研示范亮点 1–2 项</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 3 周度 ========== -->
+<section id="s3">
+  <div class="crumb">季度<i>›</i>月度<i>›</i><b>周度</b><i>›</i>每天</div>
+  <div class="sec-head">
+    <h2>周度节奏 · 定周一至周五</h2>
+    <p>把月度动作拆到每周。高亮为原表明确到「星期 + 时刻」的硬节点，其余为按月度频次折算的常规节奏。</p>
+  </div>
+
+  <div class="week">
+    <div class="wd hot"><div class="d">MON · 周一</div><div class="c"><b>17:00 前</b> 完成上周教研反馈邮件<br>本周教研会 / 例会准备，确认带教与听课安排</div></div>
+    <div class="wd hot"><div class="d">TUE · 周二</div><div class="c"><b>22:00 前</b>（每月第 1 周）月度教研计划审核反馈；<b>次周周二 22:00</b> 二次反馈</div></div>
+    <div class="wd"><div class="d">WED · 周三</div><div class="c">听课 + 填写听课反馈，对接 TR / M / S / DOS；集中处理上传讲义审核</div></div>
+    <div class="wd"><div class="d">THU · 周四</div><div class="c">教研员带教例会汇报；专业问题交流会；课题打磨跟进（季度 6–8 次课）</div></div>
+    <div class="wd"><div class="d">FRI · 周五</div><div class="c">本周问题归档，沉淀带教案例 / 解决问题案例 / 学员问题案例；资源库与试卷库周盘点</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>周节奏明细</h3><span>时点 · 动作 · 产出</span></div>
+    <table>
+      <thead><tr><th style="width:190px">时间</th><th>固定动作</th><th style="width:190px">产出 / 要求</th></tr></thead>
+      <tbody>
+        <tr><td class="t">周一 17:00 前</td><td class="act">每周教研反馈完成邮件反馈</td><td class="src">反馈邮件（原文「周一中午17:00前」）</td></tr>
+        <tr><td class="t">周一</td><td class="act">本周教研会 / 例会准备，排定带教、听课、检查安排</td><td class="src">周计划</td></tr>
+        <tr><td class="t">周二 22:00 前（每月第 1 周）</td><td class="act">依据年历、季度规划、「教学事件」完成月度教研计划审核并邮件反馈；需修改的明确重交时间</td><td class="src">审核意见 + 修改时限</td></tr>
+        <tr><td class="t">次周周二 22:00</td><td class="act">对重新提交的计划做二次反馈（修改上限一周）</td><td class="src">闭环归档</td></tr>
+        <tr><td class="t">周内例会</td><td class="act">汇报教研员带教情况；确定带教人员并组织专业问题交流会</td><td class="src">带教记录</td></tr>
+        <tr><td class="t">每周约 1 次（隔周）</td><td class="act">听课并填写听课反馈，及时对接 TR / M / S / DOS 解决问题（由每月 ≥2 次折算）</td><td class="src">听课反馈表</td></tr>
+        <tr><td class="t">每周持续</td><td class="act">审核教研员上传讲义：命名规范、统一标准，不规范给予「驳回」；建立并完善本学科资源库、试卷库</td><td class="src">资源库增量</td></tr>
+        <tr><td class="t">每周持续</td><td class="act">课题打磨跟进：一位老师一个学生的 6–8 次课（年级、性格、程度、教学计划），按季度折算约每 1–2 周 1 次</td><td class="src">课题打磨记录</td></tr>
+        <tr><td class="t">每周五</td><td class="act">形成带教案例、解决问题案例、学员问题案例；本周问题归档</td><td class="src">案例库</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 4 每日 ========== -->
+<section id="s4">
+  <div class="crumb">季度<i>›</i>月度<i>›</i>周度<i>›</i><b>每天</b></div>
+  <div class="sec-head">
+    <h2>每日节奏 · 定当日必做与留痕</h2>
+    <p><b>说明：</b>原表最细粒度只到「周」（每周教研反馈、每周例会），以下「每天」层是把周 / 月频次动作下沉后的推排建议，用于落地打卡，可按校区实际增减。硬时点仍以原文为准。</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>每日必做（不分星期，天天执行）</h3><span>推排 · 建议节奏</span></div>
+    <table>
+      <thead><tr><th style="width:130px">频次</th><th>当日动作</th><th style="width:170px">当日留痕</th></tr></thead>
+      <tbody>
+        <tr><td class="t"><span class="tick"></span>每日</td><td class="act">审核教研员当日上传讲义：命名规范、统一标准，不规范的给予「驳回」并说明原因</td><td class="src">审核 / 驳回记录</td></tr>
+        <tr><td class="t"><span class="tick"></span>每日</td><td class="act">学科资源库与试卷库增量维护：讲义、汇编（同步 / 专题 / 备考 / 毕业班）、试卷分类汇总</td><td class="src">资源库增量</td></tr>
+        <tr><td class="t"><span class="tick"></span>每日</td><td class="act">教研员任务包当日答疑与质量指导（讲义制作、资源整理、主题汇编、试卷出具）</td><td class="src">指导记录</td></tr>
+        <tr><td class="t"><span class="tick"></span>每日</td><td class="act">响应校区提出的教研需求，针对性解决教研流程、教研标准、教研质量、新师带教的问题</td><td class="src">需求处理记录</td></tr>
+        <tr><td class="t"><span class="tick"></span>每日</td><td class="act">带教与课题打磨当日留痕（年级、性格、程度、教学计划），形成案例素材</td><td class="src">带教 / 打磨日志</td></tr>
+        <tr><td class="t"><span class="tick"></span>每日</td><td class="act">教研员进步率与学科备考清单的过程跟进（目标制定 → 过程跟进 → 结果达成）</td><td class="src">数据 / 清单更新</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>周一至周五 · 每天的重点</h3><span>把周度硬节点落到具体某一天</span></div>
+    <table>
+      <thead><tr><th style="width:110px">星期</th><th>当日重点</th><th style="width:150px">硬时点</th></tr></thead>
+      <tbody>
+        <tr><td class="t">周一</td><td class="act">上周教研反馈邮件；本周教研会 / 例会准备；排定本周带教、听课、检查安排</td><td class="src"><b>17:00 前</b> 反馈邮件</td></tr>
+        <tr><td class="t">周二</td><td class="act">月度教研计划审核反馈（每月第 1 周）/ 对重新提交计划的二次反馈（次周）；点评目标针对性与可落地性</td><td class="src"><b>22:00 前</b></td></tr>
+        <tr><td class="t">周三</td><td class="act">听课并填写反馈表，及时对接 TR / M / S / DOS 解决问题；集中处理本周上传讲义审核与「驳回」</td><td class="src">—</td></tr>
+        <tr><td class="t">周四</td><td class="act">教研员带教例会汇报；按需组织专业问题交流会；课题打磨跟进 1 次课</td><td class="src">周内例会</td></tr>
+        <tr><td class="t">周五</td><td class="act">三类案例归档（带教案例 / 解决问题案例 / 学员问题案例）；资源库与试卷库周盘点；整理周报素材</td><td class="src">—</td></tr>
+        <tr><td class="t">周日</td><td class="act">周报汇总（与校区固定周报节奏衔接，非原表内容）</td><td class="src">周报</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>日内节奏建议</h3><span>推排 · 可选，供排日程参考</span></div>
+    <table>
+      <thead><tr><th style="width:130px">时段</th><th>安排</th></tr></thead>
+      <tbody>
+        <tr><td class="t">上午</td><td class="act">讲义 / 资源审核、任务包答疑、确认当日优先级；处理「驳回」与反馈</td></tr>
+        <tr><td class="t">下午</td><td class="act">听课、参与校区教研会、带教交流、定点支持校区（外勤 / 线上）</td></tr>
+        <tr><td class="t">收尾 15 分钟</td><td class="act">当日记录归档（审核、指导、带教、案例素材），列出次日待办与待跟进事项</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 5 待确认 ========== -->
+<section id="s5">
+  <div class="crumb">编制说明 · 待确认项</div>
+  <div class="sec-head">
+    <h2>待确认项与编制说明</h2>
+    <p>以下为原表未给出、存在歧义或由推排产生之处，落地前建议由教研经理确认后锁定版本。</p>
+  </div>
+  <div class="panel">
+    <div class="panel-hd"><h3>需确认 / 需校准</h3><span>共 8 项</span></div>
+    <div style="padding:20px">
+      <ul class="chk">
+        <li><b>「每天」层为推排</b>：原表最细只到周，日清单 / 日内时段为按周月频次折算的建议，需确认是否纳入打卡、是否固定到时段。</li>
+        <li><b>「周一中午17:00前」表述冲突</b>：sheet2 C5 原文如此，「中午」与「17:00」不一致，需确认是 12:00 还是 17:00。</li>
+        <li><b>27财年起止月份</b>：本表按 2026.3–2027.2（Mar–Aug / Sep–Feb）推排，须以集团学科教研年历为准。</li>
+        <li><b>大考 / 专业考 / 技能考 / 押题大赛绝对日期</b>：原表只给相对时点（考前 2 个月、考后 1–2 周等），需由校区「教学事件」日历确定。</li>
+        <li><b>sheet1「专业考」只有 3 分与 5 分两档</b>，缺 4 分档（原表如此，未擅自补）。</li>
+        <li><b>验收档位取值</b>：本规划统一取 sheet1 的 5 分档作锚点；若按 3 分档起步，Q1 / Q2 目标需下调（讲义库 60%、试卷收集 80%、整体进步率 65%）。</li>
+        <li><b>隔周听课、周日周报、日内时段</b>为按频次折算的推排节奏，非原表逐条明文，可按校区实际调整。</li>
+        <li><b>四级归属</b>：季度规划由集团教研年历驱动，月 / 周 / 日为校区执行层；若集团另有季度考核口径，季度卡片需相应替换。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-hd"><h3>数据来源对照</h3><span>原文出处</span></div>
+    <table>
+      <thead><tr><th style="width:170px">本表内容</th><th>来源</th></tr></thead>
+      <tbody>
+        <tr><td class="t">季度目标 / 验收锚点</td><td class="act">sheet1「27财年教研经理岗位职责」：人员管理、教学质量、资源管理、项目管理、常规管理、教法研究 6 维度，3/4/5 分档</td></tr>
+        <tr><td class="t">季度 / 月 / 周时点</td><td class="act">sheet2「27财年教研主管岗位职责」：季度工作规划、教研反馈、教研支持、教研计划审核、专业考、两本一测检查、听课、课题打磨、大考试卷收集、教研员任务包、教研员带教等</td></tr>
+        <tr><td class="t">每日层</td><td class="act">由 sheet2「审核教研员上传讲义」「建立并完善本学科资源库」「教研员任务包」「教研支持」「教研员带教」「进步率管理」等动作按日下沉推排，非原表明文</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-note">整理自《教研部岗位职责.xls》· sheet1 38 行 / sheet2 26 行 · 两表均无公式 · 原文件未做任何修改</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll('nav button'));
+  var secs=Array.prototype.slice.call(document.querySelectorAll('section'));
+  function go(i){
+    btns.forEach(function(b,k){b.classList.toggle('on',k===i)});
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  btns.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key>='1'&&e.key<='5'){e.preventDefault();go(parseInt(e.key,10)-1);}
+  });
+  var tb=document.getElementById('themeBtn');
+  tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    document.documentElement.setAttribute('data-theme',d?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
