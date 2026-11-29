@@ -251,6 +251,65 @@ body.supervisor-page .viewbar{display:none}
 .fbline{border-left:2px solid var(--qing);padding:7px 10px;margin-top:8px;background:var(--panel);font-size:11px;color:var(--text-2);line-height:1.7}
 .fbok{color:var(--qing)}.fbwarn{color:var(--red-lit)}
 @media(max-width:768px){.logic{grid-template-columns:1fr}.disp .dl{grid-template-columns:1fr}}
+
+/* ---- 精简：首屏聚焦、次要折叠 ---- */
+.hero{padding:20px 0 14px}
+.hero .kicker{margin-bottom:5px;font-size:9.5px}
+.hero h2{font-size:22px;line-height:1.3}
+.hero p{font-size:11.5px;margin-top:5px;max-width:none;line-height:1.55}
+.hero .subline{font-size:12px;margin-top:3px}
+.motto{margin:7px 0 0;padding:0;border:0;background:none;font-size:11px;color:var(--text-3);line-height:1.5}
+.crumb{font-family:var(--mono);font-size:10.5px;color:var(--text-3);margin-top:9px;letter-spacing:.02em}
+.crumb span{color:var(--gold);margin:0 7px}
+.todaybar{margin-top:11px;padding:8px 13px;gap:8px}
+.todaybar .d{font-size:14px}
+.todaybar .pill{font-size:10px;padding:2px 7px}
+.todaybar .qi{font-size:10.5px}
+.side{gap:13px;padding:20px 16px}
+.wuxing{display:none}
+.side nav{gap:0}
+.side nav a{padding:6px 9px;font-size:12px}
+.side nav .navgrp{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--text-3);padding:11px 9px 4px;border-top:1px dashed var(--line);margin-top:7px}
+.side nav .navgrp:first-child{border-top:0;margin-top:0}
+.side .foot{gap:6px}
+.side .foot .btn{font-size:11px;padding:7px 9px}
+.side .foot p{display:none}
+.sec-hd{margin-bottom:11px;padding-bottom:8px;gap:8px}
+.sec-hd h3{font-size:17px}
+.sec-hd .desc{font-size:10.5px}
+.card{padding:14px}
+.card h4{font-size:13px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.focus{background:var(--panel);border:1px solid var(--line-strong);border-left:3px solid var(--red-lit);border-radius:var(--radius);padding:14px 18px;margin-bottom:12px}
+.focus .fh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.focus .fh b{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--text)}
+.focus .fh span{font-size:10.5px;color:var(--text-3)}
+.focus ul{list-style:none}
+.focus li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+.focus li:last-child{border-bottom:0}
+.focus li .num{font-family:var(--mono);font-size:11px;color:var(--gold);width:18px;flex:none;padding-top:2px}
+.focus li .ft{flex:1;font-size:13px;color:var(--text-2);line-height:1.55}
+.focus li.key .ft{color:var(--gold-lit)}
+.focus li .fw{font-family:var(--mono);font-size:10px;color:var(--text-3);white-space:nowrap;padding-top:2px}
+.focus .fempty{font-size:12px;color:var(--text-3)}
+.flowbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 13px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px}
+.flowbar .fl{font-size:10px;color:var(--text-3);font-family:var(--mono);letter-spacing:.08em}
+.flowbar .fs{font-size:11px;color:var(--text-2)}
+.flowbar .fa{color:var(--gold);font-family:var(--mono);font-size:11px}
+.flowbar .spacer{flex:1}
+.flowbar .btn{padding:5px 9px;font-size:11px}
+.caret{font-family:var(--mono);font-size:10px;color:var(--gold);margin-left:7px}
+.fsummary,.logicfold>summary,.reffold>summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:13px;color:var(--gold-lit);padding:2px 0 9px}
+.fsummary::-webkit-details-marker,.logicfold>summary::-webkit-details-marker,.reffold>summary::-webkit-details-marker{display:none}
+.fsummary small,.logicfold>summary small{font-family:var(--sans);font-size:10.5px;color:var(--text-3)}
+.logicfold,.reffold{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px}
+.logicfold .logic{margin:6px 0 0}
+.refbar{margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.refbar span{font-size:10.5px;color:var(--text-3)}
+body:not(.refs-open) .refsec{display:none}
+.sup-empty{padding:13px;text-align:center;font-size:11.5px;color:var(--text-3);border:1px dashed var(--line);border-radius:6px}
+.dup-note{margin:0 0 10px!important;padding:7px 12px;font-size:10.5px;line-height:1.55;border-left-width:2px}
+@media(max-width:768px){.focus li .fw{display:none}.flowbar .fs{display:none}}
 </style>
 </head>
 <body class="supervisor-page" data-view="supervisor">
@@ -275,17 +334,22 @@ body.supervisor-page .viewbar{display:none}
     <div class="wx"><b>→</b>校准时间口径设置<span>首次</span></div>
   </div>
   <nav id="nav">
+    <div class="navgrp mgr-only">指挥台</div>
     <a href="#m1" class="on mgr-only"><i>01</i>今日指挥台</a>
     <a href="#m2" class="mgr-only"><i>02</i>近 7 日 · 周报</a>
+    <div class="navgrp mgr-only">管理动作</div>
+    <a href="#m9" class="mgr-only"><i>09</i>下发任务</a>
+    <a href="#m10" class="mgr-only"><i>10</i>反馈复核</a>
+    <div class="navgrp mgr-only">参考资料</div>
     <a href="#m3" class="mgr-only"><i>03</i>周度五日</a>
     <a href="#m4" class="mgr-only"><i>04</i>月度节点</a>
     <a href="#m5" class="mgr-only"><i>05</i>季度目标</a>
     <a href="#m6" class="mgr-only"><i>06</i>每日日课</a>
-    <a href="#m7" class="mgr-only"><i>07</i>时间口径设置</a>
-    <a href="#m8" class="mgr-only"><i>08</i>口径 · 待确认</a>
-    <a href="#m9" class="mgr-only"><i>09</i>管理逻辑 · 下发</a>
-    <a href="#m10" class="mgr-only"><i>10</i>反馈汇总 · 复核</a>
-    <a href="#m11" class="sup-only"><i>11</i>主管台 · 今日应办</a>
+    <a href="#m7" class="mgr-only"><i>07</i>时间口径</a>
+    <a href="#m8" class="mgr-only"><i>08</i>口径 · 札记</a>
+    <div class="navgrp sup-only">主管台</div>
+    <a href="#m11" class="sup-only"><i>11</i>今日应办</a>
+    <a href="#supRef" class="sup-only"><i>12</i>参考资料</a>
   </nav>
   <div class="foot">
     <button class="btn" id="themeBtn" type="button">◐ 玄夜 / 素昼</button>
@@ -300,23 +364,29 @@ body.supervisor-page .viewbar{display:none}
     <div class="kicker">Teaching &amp; Research Command Desk</div>
     <h2 id="heroTitle">四时有序，以教促学</h2>
     <div class="subline" id="heroSub">季度定目标，今日定动作</div>
-    <p id="heroDesc">按本机日期与时间口径设置，自动定位财年、季度、月份与星期并生成今日应办；上层目标逐层拆到月、周、日，下层动作按状态、维度留痕，回流成近 7 日完成率与验收锚点。</p>
+    <p id="heroDesc">今日要事已置顶；周月季节点、分档标准与口径设置收在下方参考资料。</p>
     <div class="motto">教研的价值不在于把流程做齐，而在于把「学生为什么没学会」追问到可改进的那一步。</div>
-    <div class="chain">
-      <div class="node" style="--c:var(--red-lit)"><div class="n">季度</div><div class="s">Q1 – Q4</div><div class="t">定目标<br>定里程碑</div></div>
-      <div class="gen">拆解 →</div>
-      <div class="node" style="--c:var(--gold)"><div class="n">月度</div><div class="s">月内节点</div><div class="t">定硬时点<br>定交付物</div></div>
-      <div class="gen">拆解 →</div>
-      <div class="node" style="--c:var(--gold)"><div class="n">周度</div><div class="s">周一至周五</div><div class="t">定星期重点<br>定例会节奏</div></div>
-      <div class="gen">落地 →</div>
-      <div class="node" style="--c:var(--gold)"><div class="n">每天</div><div class="s">当日必做</div><div class="t">执行 · 留痕<br>回流统计</div></div>
-    </div>
+    <div class="crumb">季度定目标 <span>→</span> 月度定节点 <span>→</span> 周度定重点 <span>→</span> 每天做留痕</div>
     <div class="todaybar" id="todaybar"></div>
   </div>
 
   <section id="m1" class="mgr-only">
     <div class="sec-hd"><span class="no">01 / 今日</span><h3>今日指挥台</h3><span class="desc">状态 / 备注 / 顺延 / 新增 · 数据存本机</span></div>
-    <div class="grid2">
+    <div class="focus mgr-only">
+      <div class="fh"><b>今天先做这三件</b><span id="focusMgrHint"></span></div>
+      <ul id="focusMgrList"></ul>
+    </div>
+    <div class="flowbar mgr-only">
+      <span class="fl">管理动线</span>
+      <span class="fs">① 看要事</span><span class="fa">→</span>
+      <span class="fs">② 下发任务</span><span class="fa">→</span>
+      <span class="fs">③ 切主管视角看效果</span><span class="fa">→</span>
+      <span class="fs">④ 导出下发包</span>
+      <span class="spacer"></span>
+      <button class="btn sm" id="flowGoDisp" type="button">去下发</button>
+      <button class="btn sm ghost" id="flowGoView" type="button">切视角</button>
+    </div>
+    <div class="stack">
       <div class="card">
         <h4>今日应办 <span class="acts"><button class="btn sm" id="addToggle" type="button">＋ 新增任务</button></span></h4>
         <div class="toolbar">
@@ -334,8 +404,8 @@ body.supervisor-page .viewbar{display:none}
         </div>
         <div class="aside-note">执行不留痕，复盘就没有依据；今天填下的每一条状态，是季度复盘时唯一可信的证据。</div>
       </div>
-      <div class="card">
-        <h4>验收锚点 <small>sheet1 · 5 分档</small></h4>
+      <details class="card" id="metricsFold">
+        <summary class="fsummary">验收锚点 <small>sheet1 · 5 分档</small> · 点击展开<span class="caret">▸</span></summary>
         <div class="modebar">
           <span>进度来源</span>
           <button class="btn sm" id="modeManual" type="button">手动录入</button>
@@ -343,7 +413,7 @@ body.supervisor-page .viewbar{display:none}
         </div>
         <div id="metrics"></div>
         <div style="font-size:10px;color:var(--text-3);margin-top:10px;line-height:1.7" id="metricHint"></div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -363,14 +433,19 @@ body.supervisor-page .viewbar{display:none}
     </div>
   </section>
 
-  <section id="m3" class="mgr-only">
+  <div class="refbar mgr-only" id="refbar">
+    <button class="btn sm ghost" id="refToggle" type="button">▸ 展开参考资料（周度 / 月度 / 季度 / 每日 / 口径 / 札记）</button>
+    <span>也可直接点左侧导航 03–08</span>
+  </div>
+
+  <section id="m3" class="mgr-only refsec">
     <div class="sec-hd"><span class="no">03 / 周度</span><h3>周度五日</h3><span class="desc">暗红高亮为原表硬时点</span></div>
     <div class="days" id="days"></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>周一至周五 · 当日重点表</summary><div class="inner"><table id="dayFocusTable"></table></div></details>
   </section>
 
-  <section id="m4" class="mgr-only">
+  <section id="m4" class="mgr-only refsec">
     <div class="sec-hd"><span class="no">04 / 月度</span><h3>月度节点</h3><span class="desc">精确时点均为原表原文</span></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>月内时间轴 · 展开查看</summary><div class="inner"><table id="monthTable"></table></div></details>
@@ -379,14 +454,14 @@ body.supervisor-page .viewbar{display:none}
     </div>
   </section>
 
-  <section id="m5" class="mgr-only">
+  <section id="m5" class="mgr-only refsec">
     <div class="sec-hd"><span class="no">05 / 季度</span><h3>季度目标与里程碑</h3><span class="desc">季末复盘、成果留存、下季调整</span></div>
     <div class="seasons" id="seasons"></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>每季度必做 · 展开查看</summary><div class="inner"><table id="quarterTable"></table></div></details>
   </section>
 
-  <section id="m6" class="mgr-only">
+  <section id="m6" class="mgr-only refsec">
     <div class="sec-hd"><span class="no">06 / 每日</span><h3>每日日课</h3><span class="desc">与今日指挥台状态联动 · 原表最细只到周，本层为推排</span></div>
     <div class="card"><h4>每日必做 <small>不分星期 · 天天执行</small></h4><div class="daily" id="dailyTasks"></div></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
@@ -396,7 +471,7 @@ body.supervisor-page .viewbar{display:none}
     </div>
   </section>
 
-  <section id="m7" class="mgr-only">
+  <section id="m7" class="mgr-only refsec">
     <div class="sec-hd"><span class="no">07 / 设置</span><h3>时间口径校准</h3><span class="desc">改完立即重算今日应办 · 存本机</span></div>
     <div class="grid2">
       <div class="card">
@@ -422,7 +497,7 @@ body.supervisor-page .viewbar{display:none}
     </div>
   </section>
 
-  <section id="m8" class="mgr-only">
+  <section id="m8" class="mgr-only refsec">
     <div class="sec-hd"><span class="no">08 / 口径</span><h3>数据来源与待确认</h3></div>
     <div class="note">
       <b>使用说明：</b>打开先看今日指挥台，逐条更新状态与备注；未完成的自定义任务会自动顺延并标注天数。验收锚点可切到「由勾选统计」。时间口径、考试日期在 07 设置里按实际校准。<br>
@@ -447,13 +522,16 @@ body.supervisor-page .viewbar{display:none}
 
   <section id="m9" class="mgr-only">
     <div class="sec-hd"><span class="no">09 / 管理</span><h3>管理逻辑与任务下发</h3><span class="desc">下发依据 → 检查点 → 验收标准 → 反馈闭环</span></div>
-    <div class="logic">
-      <div class="lg"><div class="ln">一 · 下发依据</div><div class="lc">每条任务挂到 sheet1 六大维度与季度目标，不凭口头派活；主管端能看见「为什么做」。</div></div>
-      <div class="lg"><div class="ln">二 · 检查点</div><div class="lc">沿用真实时点：周一 17:00 反馈、首周周二 22:00 审核、次周周二二次反馈、季末复盘。</div></div>
-      <div class="lg"><div class="ln">三 · 验收标准</div><div class="lc">对齐 3 / 4 / 5 分档，明确「做到什么程度算过」，避免只报完成不讲质量。</div></div>
-      <div class="lg"><div class="ln">四 · 反馈闭环</div><div class="lc">主管上报 → 经理复核 → 二次反馈 / 顺延；受阻或超期自动标出，不靠口头催。</div></div>
-    </div>
-    <div class="grid2">
+    <details class="logicfold">
+      <summary>管理逻辑：下发依据 → 检查点 → 验收标准 → 反馈闭环<span class="caret">▸</span></summary>
+      <div class="logic">
+        <div class="lg"><div class="ln">一 · 下发依据</div><div class="lc">每条任务挂到 sheet1 六大维度与季度目标，不凭口头派活；主管端能看见「为什么做」。</div></div>
+        <div class="lg"><div class="ln">二 · 检查点</div><div class="lc">沿用真实时点：周一 17:00 反馈、首周周二 22:00 审核、次周周二二次反馈、季末复盘。</div></div>
+        <div class="lg"><div class="ln">三 · 验收标准</div><div class="lc">对齐 3 / 4 / 5 分档，明确「做到什么程度算过」，避免只报完成不讲质量。</div></div>
+        <div class="lg"><div class="ln">四 · 反馈闭环</div><div class="lc">主管上报 → 经理复核 → 二次反馈 / 顺延；受阻或超期自动标出，不靠口头催。</div></div>
+      </div>
+    </details>
+    <div class="stack">
       <div class="card">
         <h4>下发任务 <span class="acts"><button class="btn sm" id="dispToggle" type="button">＋ 新建下发</button><button class="btn sm ghost" id="dispExport" type="button">↓ 导出下发包</button></span></h4>
         <div class="addrow" id="dispRow" hidden>
@@ -488,22 +566,39 @@ body.supervisor-page .viewbar{display:none}
 
   <section id="m11" class="sup-only">
     <div class="sec-hd"><span class="no">11 / 主管台</span><h3>教研主管工作台 · 今日应办</h3><span class="desc" id="supDesc">本机即时预演</span></div>
-    <div class="note" id="supNotice" style="margin-bottom:14px"></div>
-    <div class="grid2">
-      <div class="card">
-        <h4>今日应办 <small>sheet2 · 周月季时点</small></h4>
-        <div id="supTodayTasks"></div>
-      </div>
+    <div class="note dup-note" id="supNotice" style="margin-bottom:14px"></div>
+    <div class="focus">
+      <div class="fh"><b>今天先做这三件</b><span id="focusSupHint"></span></div>
+      <ul id="focusSupList"></ul>
+    </div>
+    <div class="flowbar" id="flowSupBar">
+      <span class="fl">今日动线</span>
+      <span class="fs">① 导入下发包</span><span class="fa">→</span>
+      <span class="fs">② 更新今日应办</span><span class="fa">→</span>
+      <span class="fs">③ 填进展反馈</span><span class="fa">→</span>
+      <span class="fs">④ 导出反馈交经理</span>
+      <span class="spacer"></span>
+      <button class="btn sm sup-page-only" id="flowImport" type="button">导入下发包</button>
+      <button class="btn sm ghost sup-page-only" id="flowExport" type="button">导出反馈</button>
+    </div>
+    <div class="stack">
       <div class="card">
         <h4>经理下发 · 待办 <span class="acts"><label class="btn sm ghost sup-page-only" style="text-align:center;cursor:pointer">↑ 导入下发包<input type="file" id="dispImport" accept=".json,application/json" hidden></label><button class="btn sm ghost sup-page-only" id="fbExport" type="button">↓ 导出反馈 JSON</button></span></h4>
         <div id="supDisp"></div>
       </div>
+      <div class="card">
+        <h4>今日应办 <small>sheet2 · 周月季时点</small></h4>
+        <div id="supTodayTasks"></div>
+      </div>
     </div>
-    <div class="card" style="margin-top:14px"><h4>周度五日 <small>暗红为原表硬时点</small></h4><div class="days" id="supDays"></div></div>
+    <details class="reffold" id="supRef">
+      <summary>参考资料：周度五日 / 月度节点 / 内容归位说明<span class="caret">▸</span></summary>
+      <div class="card" style="margin-top:12px"><h4>周度五日 <small>暗红为原表硬时点</small></h4><div class="days" id="supDays"></div></div>
     <details style="margin-top:14px"><summary>月度节点 · 展开查看</summary><div class="inner"><table id="supMonth"></table></div></details>
-    <div class="note" style="margin-top:14px">
-      <span class="serif">内容归位</span>　本区任务来自 sheet2「教研主管岗位职责」：周一 17:00 教研反馈、首周周二 22:00 计划审核、次周周二二次反馈、全月 ≥2 次听课、季度覆盖全部校区讲义检查等，均为原表时点。经理侧清单来自 sheet1 六大维度与 3·4·5 分档，为管理动作推排，非原表明文。
-    </div>
+      <div class="note" style="margin-top:12px">
+        <span class="serif">内容归位</span>　本区任务来自 sheet2「教研主管岗位职责」：周一 17:00 教研反馈、首周周二 22:00 计划审核、次周周二二次反馈、全月 ≥2 次听课、季度覆盖全部校区讲义检查等，均为原表时点。经理侧清单来自 sheet1 六大维度与 3·4·5 分档，为管理动作推排，非原表明文。
+      </div>
+    </details>
   </section>
 
   <footer>
@@ -856,16 +951,18 @@ body.supervisor-page .viewbar{display:none}
     if(ht)ht.textContent=sup?'依令而行，落到实处':'四时有序，以教促学';
     if(hs)hs.textContent=sup?'周有节点，日有留痕':'季度定目标，今日定动作';
     if(hp)hp.textContent=sup
-      ?'按 sheet2「教研主管岗位职责」的周 / 月 / 季时点生成今日应办；收到的经理下发任务连同依据、检查点与验收标准一并呈现，执行情况按状态留痕并导出反馈。'
-      :'按 sheet1「教研经理岗位职责」六大维度与 3·4·5 分档推进：季度定目标 → 下发到主管 → 按检查点验收 → 复核反馈与二次反馈。切到「主管视角」可即时预演下发后主管端呈现的效果。';
+      ?'今日要事已置顶；周月季节点与月度清单收在下方参考资料。'
+      :'今日要事已置顶；周月季节点、分档标准与口径设置收在下方参考资料。';
     var a=document.getElementById('viewMgr'),b=document.getElementById('viewSup');
     if(a&&b){a.className='btn sm'+(sup?' ghost':' on');b.className='btn sm'+(sup?' on':' ghost')}
     var notice=document.getElementById('supNotice');
     if(notice)notice.innerHTML=PAGE==='supervisor'
-      ?'<b>这是主管自己的工作台。</b>你的执行清单来自 sheet2；经理下发的任务需导入「下发包」后出现，填好的反馈导出 JSON 交经理导入。本页数据只存在你本机浏览器。'
-      :'<b>本机预演：</b>这里渲染的是「主管导入下发包后会看到的样子」，任务与反馈都在你这台电脑上，<b>不会自动同步到主管的设备</b>。要真正送达，请在 09 导出下发包交给主管，在子台导入。';
+      ?'<b>这是主管自己的工作台。</b>执行清单来自 sheet2；下发任务需导入「下发包」后出现，反馈导出 JSON 交经理导入。数据只存在本机浏览器。'
+      :'<b>本机预演：</b>这里渲染「主管导入下发包后会看到的样子」，<b>不会自动同步到主管的设备</b>；要真正送达，请在 09 导出下发包人交主管，在子台导入。';
     var desc=document.getElementById('supDesc');
     if(desc)desc.textContent=PAGE==='supervisor'?'数据存本机 · 反馈需导出交经理':'本机即时预演 · 不跨设备同步';
+    var flow=document.getElementById('flowSupBar');
+    if(flow&&PAGE==='manager')flow.innerHTML='<span class="fl">预演动线</span><span class="fs">① 在 09 发布任务</span><span class="fa">→</span><span class="fs">② 切主管视角看效果</span><span class="fa">→</span><span class="fs">③ 导出下发包交主管</span><span class="spacer"></span><button class="btn sm ghost" id="flowBackMgr" type="button">回经理视角</button>';
   }
   function renderGrade(){
     var t=document.getElementById('gradeTable');if(!t)return;
@@ -935,7 +1032,7 @@ body.supervisor-page .viewbar{display:none}
   }
   function renderSupDisp(){
     var host=document.getElementById('supDisp');if(!host)return;
-    if(!state.dispatched.length){host.innerHTML='<div class="empty">暂无经理下发任务</div>';return}
+    if(!state.dispatched.length){host.innerHTML='<div class="sup-empty">暂无经理下发任务　·　点右上「↑ 导入下发包」载入经理下发的任务，任务会连同依据、检查点与验收标准一起出现。</div>';return}
     host.innerHTML=state.dispatched.map(function(d){
       var fb=state.feedbacks[d.id]||{};
       return '<div class="disp" data-disp="'+esc(d.id)+'">'
@@ -960,7 +1057,26 @@ body.supervisor-page .viewbar{display:none}
   }
   function renderSup(){renderSupToday();renderSupDisp();renderSupStatic()}
 
-  function renderAll(){renderBar();renderToday();renderMetrics();renderWeek();renderDaily();renderEvents();renderStatic();renderGrade();renderBasisOpts();renderDispatch();renderFeedback();renderSup();fillSelects();renderView()}
+  function focusList(list){
+    var arr=list.filter(function(t){return statusOf(t)!=='done'});
+    arr.sort(function(a,b){return (b.hot?1:0)-(a.hot?1:0)});
+    return arr.slice(0,3);
+  }
+  function renderFocus(){
+    var mm=focusList(allTasks()),ss=focusList(supTasks()),fm=document.getElementById('focusMgrList'),fs=document.getElementById('focusSupList');
+    function html(arr){return arr.length?arr.map(function(t,i){
+      return '<li class="'+(t.hot?'key':'')+'"><span class="num">0'+(i+1)+'</span><span class="ft">'+esc(t.text)+'</span><span class="fw">'+esc(t.when||'')+'</span></li>';
+    }).join(''):'<div class="fempty">今日事项已全部完成</div>'}
+    if(fm)fm.innerHTML=html(mm);
+    if(fs)fs.innerHTML=html(ss);
+    var hm=document.getElementById('focusMgrHint'),hs=document.getElementById('focusSupHint');
+    var mn=allTasks().filter(function(t){return statusOf(t)!=='done'}).length;
+    var sn=supTasks().filter(function(t){return statusOf(t)!=='done'}).length;
+    if(hm)hm.textContent='未完成 '+mn+' 项 · 硬时点优先';
+    if(hs)hs.textContent='未完成 '+sn+' 项 · 硬时点优先';
+  }
+
+  function renderAll(){renderBar();renderToday();renderMetrics();renderWeek();renderDaily();renderEvents();renderStatic();renderGrade();renderBasisOpts();renderDispatch();renderFeedback();renderSup();renderFocus();fillSelects();renderView()}
 
   function fillSelects(){
     var fd=document.getElementById('fDim'),nd=document.getElementById('newDim'),cur=fd.value;
@@ -980,7 +1096,7 @@ body.supervisor-page .viewbar{display:none}
     if(el.dataset&&el.dataset.act==='status'){
       var row=el.closest('.trow'),t={id:row.dataset.id,date:row.dataset.date,dim:row.dataset.dim};
       setOv(t,{status:el.value});var c=state.custom.filter(function(x){return x.id===t.id})[0];if(c){c.status=el.value;save()}
-      renderToday();renderDaily();renderMetrics();renderWeek();renderSup();toast('状态已更新');return;
+      renderToday();renderDaily();renderMetrics();renderWeek();renderSup();renderFocus();toast('状态已更新');return;
     }
     if(el.dataset&&el.dataset.m&&el.type==='range'){
       state.metrics[el.dataset.m]=parseInt(el.value,10);save();
@@ -1062,6 +1178,16 @@ body.supervisor-page .viewbar{display:none}
       save();renderAll();toast('设置已保存并重算');return;
     }
     if(b.dataset.fold){var ds=Array.prototype.slice.call(document.querySelectorAll('details'));var open=ds.filter(function(x){return x.open}).length<ds.length/2;ds.forEach(function(x){x.open=open});return}
+    if(b.id==='flowBackMgr'){var vm=document.getElementById('viewMgr');if(vm)vm.click();return}
+    if(b.id==='flowGoDisp'){var m9=document.getElementById('m9');if(m9)m9.scrollIntoView({behavior:'smooth'});return}
+    if(b.id==='flowGoView'){var vs=document.getElementById('viewSup');if(vs)vs.click();return}
+    if(b.id==='flowImport'){var di=document.getElementById('dispImport');if(di)di.click();return}
+    if(b.id==='flowExport'){var fe=document.getElementById('fbExport');if(fe)fe.click();return}
+    if(b.id==='refToggle'){
+      var on=document.body.classList.toggle('refs-open');
+      b.textContent=on?'▾ 收起参考资料':'▸ 展开参考资料（周度 / 月度 / 季度 / 每日 / 口径 / 札记）';
+      return;
+    }
     if(b.id==='viewMgr'||b.id==='viewSup'){
       state.viewRole=b.id==='viewSup'?'supervisor':'manager';save();
       renderView();renderBar();renderToday();renderStatic();toast(state.viewRole==='supervisor'?'已切至主管视角 · 本机预演':'已切至经理视角');return;
@@ -1129,6 +1255,17 @@ body.supervisor-page .viewbar{display:none}
   });
 
   ensureLog();fillSelects();renderAll();
+  document.querySelectorAll('.side nav a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=(a.getAttribute('href')||'').slice(1),sec=document.getElementById(id);
+      if(sec&&sec.classList.contains('refsec')){
+        document.body.classList.add('refs-open');
+        var rt=document.getElementById('refToggle');
+        if(rt)rt.textContent='▾ 收起参考资料';
+      }
+    });
+  });
+
 })();
 </script>
 </body>
