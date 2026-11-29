@@ -140,11 +140,11 @@ footer{margin-top:48px;padding-top:28px;border-top:1px solid var(--border)}
 
   <div class="meta">
     <div class="m"><div class="k">SHEET 1 · 定标准</div><div class="v">教研经理岗位职责：6 大维度 / 13 个子项，3·4·5 分档年度目标与验收标准。本规划统一取 <b>5 分档</b>作为季度与财年验收锚点。</div></div>
-    <div class="m"><div class="k">SHEET 2 · 定动作</div><div class="v">教研主管岗位职责：5 大维度 / 24 项工作内容，含周、月、季度及事件触发的明确时点。时间轴主要来源于此。</div></div>
-    <div class="m"><div class="k">四级下钻逻辑</div><div class="v"><b>季度</b>定目标与里程碑 → <b>月度</b>定月内节点 → <b>周度</b>定周一至周五节奏 → <b>每天</b>定当日必做与留痕。上层不落空、下层不越界。</div></div>
+    <div class="m"><div class="k">周期说明 · 定时点</div><div class="v">新增《岗位职责对应的时间周期说明》：给每项职责补上原文「时间周期」列，经理 35 行 / 主管 23 行，含周一 17:00、首周周二 22:00、每周三 13:00 等硬时点与 12 / 3 / 6 / 9 月底三档验收节点。</div></div>
+    <div class="m"><div class="k">2027 校历 · 定事件</div><div class="v">新增《2027年校历_公校教学事件与教培联动》：<b>46 条</b>教学事件，A 已官宣 17 / B 6 / C 待官宣 23，带日期、类别、重要级、责任项目组与联动动作原文；C 类默认不生成硬提醒。</div></div>
   </div>
 
-  <div class="note"><b>时间锚点（需校准）：</b>原表仅写「27财年」，未给起止月份。以下按 <b>2026.3 – 2027.2</b> 推排（上半年 Mar–Aug / 下半年 Sep–Feb），Q1=3–5月、Q2=6–8月、Q3=9–11月、Q4=12–2月；大考 / 专业考等绝对日期须以集团学科教研年历与校区「教学事件」日历为准。<b>原表最细只到「周」，「每天」层为按周 / 月频次折算的推排建议，非原表明文。</b></div>
+  <div class="note"><b>时间基准（双轨并存）：</b>前五区仍按 <b>27财年 2026.3 – 2027.2</b> 推排（Q1=3–5月、Q2=6–8月、Q3=9–11月、Q4=12–2月），属<b>待校准假设，保留不删除</b>；新增「06 依据与事件」按 <b>2027 自然年 1–12 月</b> 落位 46 条校历事件，岗位职责 12 / 3 / 6 / 9 月底按自然季度验收。C 类 23 条含「预估 / 预计 / 待官宣」措辞，须确认后才能作为硬日期。<b>原表最细只到「周」，「每天」层为按周 / 月频次折算的推排建议，非原表明文。</b></div>
 </header>
 
 <nav>
@@ -153,8 +153,9 @@ footer{margin-top:48px;padding-top:28px;border-top:1px solid var(--border)}
   <button data-t="s3">03 周度节奏</button>
   <button data-t="s4">04 每日节奏</button>
   <button data-t="s5">05 待确认项</button>
+  <button data-t="s6">06 依据与事件</button>
   <span class="spacer"></span>
-  <span class="hint">⌘1–5 切换</span>
+  <span class="hint">⌘1–6 切换</span>
 </nav>
 
 <!-- ========== 1 季度 ========== -->
@@ -383,17 +384,21 @@ footer{margin-top:48px;padding-top:28px;border-top:1px solid var(--border)}
     <p>以下为原表未给出、存在歧义或由推排产生之处，落地前建议由教研经理确认后锁定版本。</p>
   </div>
   <div class="panel">
-    <div class="panel-hd"><h3>需确认 / 需校准</h3><span>共 8 项</span></div>
+    <div class="panel-hd"><h3>需确认 / 需校准</h3><span>共 12 项</span></div>
     <div style="padding:20px">
       <ul class="chk">
         <li><b>「每天」层为推排</b>：原表最细只到周，日清单 / 日内时段为按周月频次折算的建议，需确认是否纳入打卡、是否固定到时段。</li>
         <li><b>「周一中午17:00前」表述冲突</b>：sheet2 C5 原文如此，「中午」与「17:00」不一致，需确认是 12:00 还是 17:00。</li>
-        <li><b>27财年起止月份</b>：本表按 2026.3–2027.2（Mar–Aug / Sep–Feb）推排，须以集团学科教研年历为准。</li>
-        <li><b>大考 / 专业考 / 技能考 / 押题大赛绝对日期</b>：原表只给相对时点（考前 2 个月、考后 1–2 周等），需由校区「教学事件」日历确定。</li>
+        <li><b>27财年起止月份</b>：原表仅写「27财年」。现按用户确认以 <b>2027 自然年</b> 为新依据模块（06 / 工作台 13–16）的主轴；前五区 2026.3–2027.2 推排保留并标注待校准，须以集团学科教研年历最终确认。</li>
+        <li><b>大考 / 专业考绝对日期</b>：现已拿到 2027 校历 46 条事件，其中 <b>23 条 C 类待官宣</b>（含预估 / 预计 / 以…为准），须逐条确认后才能转硬日期；专业考仍按原表「3/6/9/12 月第二周周三」推排。</li>
         <li><b>sheet1「专业考」只有 3 分与 5 分两档</b>，缺 4 分档（原表如此，未擅自补）。</li>
         <li><b>验收档位取值</b>：本规划统一取 sheet1 的 5 分档作锚点；若按 3 分档起步，Q1 / Q2 目标需下调（讲义库 60%、试卷收集 80%、整体进步率 65%）。</li>
         <li><b>隔周听课、周日周报、日内时段</b>为按频次折算的推排节奏，非原表逐条明文，可按校区实际调整。</li>
         <li><b>四级归属</b>：季度规划由集团教研年历驱动，月 / 周 / 日为校区执行层；若集团另有季度考核口径，季度卡片需相应替换。</li>
+        <li><b>B 类 6 条未释义</b>：校历「全年总览」只统计 A 与 C，未展示 B 类；表内也未给 B 的释义，工作台与 06 区如实标注，不臆断含义。</li>
+        <li><b>专业考时点不一致</b>：经理写「第二周周三 1 点」，主管只写「第二周周三」、无「1点」；且经理该项仅 3 分与 5 分两档，其余项为三档。</li>
+        <li><b>责任主体不同</b>：校历责任方为 9 个项目组（含客服部 / 教学部 / 校区），工作台角色为教研经理 / 主管；9 组→角色的映射属推排，需确认哪些只作背景参考。</li>
+        <li><b>写法与缩写</b>：17：00 / 17:00、22：00 / 22:00 冒号全半角混用；sheet2 C15 含「TR/M/S/DOS」，表内未给口径解释。</li>
       </ul>
     </div>
   </div>
@@ -405,13 +410,85 @@ footer{margin-top:48px;padding-top:28px;border-top:1px solid var(--border)}
         <tr><td class="t">季度目标 / 验收锚点</td><td class="act">sheet1「27财年教研经理岗位职责」：人员管理、教学质量、资源管理、项目管理、常规管理、教法研究 6 维度，3/4/5 分档</td></tr>
         <tr><td class="t">季度 / 月 / 周时点</td><td class="act">sheet2「27财年教研主管岗位职责」：季度工作规划、教研反馈、教研支持、教研计划审核、专业考、两本一测检查、听课、课题打磨、大考试卷收集、教研员任务包、教研员带教等</td></tr>
         <tr><td class="t">每日层</td><td class="act">由 sheet2「审核教研员上传讲义」「建立并完善本学科资源库」「教研员任务包」「教研支持」「教研员带教」「进步率管理」等动作按日下沉推排，非原表明文</td></tr>
+        <tr><td class="t">06 · 时间周期</td><td class="act">《教研部岗位职责对应的时间周期说明.xls》：sheet「教研经理岗位职责」A2:D38、sheet「教研主管岗位职责」A2:D26，含原文「时间周期」列</td></tr>
+        <tr><td class="t">06 · 事件日历</td><td class="act">《2027年校历_公校教学事件与教培联动.xlsx》：sheet「事件明细」A1:O48（46 条）、sheet「学期节奏」A1:F7；另参考「2027周历」与「月历·竖向版」</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 6 依据与事件 ========== -->
+<section id="s6">
+  <div class="crumb">依据层 · 2027 自然年</div>
+  <div class="sec-head">
+    <h2>依据与事件 · 2027 自然年</h2>
+    <p>本区来自两份新依据表：<b>《教研部岗位职责对应的时间周期说明.xls》</b>（给每项职责补上原文「时间周期」）与 <b>《2027年校历_公校教学事件与教培联动.xlsx》</b>（46 条教学事件）。前五区四级节奏仍按 27 财年推排展示，本区按 2027 自然年落位，两者并存、不互相覆盖。</p>
+  </div>
+
+  <div class="note"><b>时间基准（双轨并存）：</b>前五区按 <b>27财年 2026.3 – 2027.2</b> 推排（Q1 3–5月 / Q2 6–8月 / Q3 9–11月 / Q4 12–2月），属<b>待校准假设，保留不删除</b>；本区与工作台 13–16 模块以 <b>2027 自然年 1–12 月</b> 为主轴，46 条校历事件按原表日期落位，岗位职责 12 / 3 / 6 / 9 月底按自然季度验收。C 类 23 条含「预估 / 预计 / 待官宣 / 以…为准」措辞，<b>须逐条确认后才能作为硬日期</b>。</div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>一、时间基准与口径</h3><span>新增依据</span></div>
+    <table>
+      <thead><tr><th style="width:170px">项</th><th>口径</th></tr></thead>
+      <tbody>
+        <tr><td class="t">时间周期说明</td><td class="act">经理 35 行（sheet1 A2:D38）/ 主管 23 行（sheet2 A2:D26）。硬时点：周一 17:00 教研反馈、每月首周周二 22:00 计划审核＋次周二次反馈、每周三 13:00 进校区检查 2–3 家、两周一次听课、专业考前 2 个月出卷 / 考前 2 周封存 / 考后 1 周批阅。</td></tr>
+        <tr><td class="t">验收节点</td><td class="act">26年12月底 → 27年3月底 → 6月底（讲义库到 9月底），每项按 3 / 4 / 5 分档递进；「专业考」仅两档。</td></tr>
+        <tr><td class="t">2027 校历</td><td class="act">46 条事件，A 已官宣 17 / B 类 6 / C 待官宣 23；7 类事件、9 个责任项目组、高 / 中 / 低重要级。表内无独立「学科」列。</td></tr>
+        <tr><td class="t">确定性</td><td class="act">周历 L 列是组合值（A,C / B,C 等），事件明细 J 列是单值 A/B/C，两者不可直接映射；B 类在原表未给释义，且「全年总览」只统计 A 与 C。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>二、46 条教学事件 · 按月速览</h3><span>A 17 / B 6 / C 23</span></div>
+    <table>
+      <thead><tr><th style="width:90px">月份</th><th style="width:80px">事件数</th><th style="width:160px">确定性分布</th><th style="width:100px">高重要级</th><th>代表事件（原文）</th></tr></thead>
+      <tbody><tr><td class="t">1 月</td><td class="act">7 条</td><td>A 6 / B 1 / C 0</td><td>3</td><td>元旦放假3天</td></tr><tr><td class="t">2 月</td><td class="act">4 条</td><td>A 2 / B 2 / C 0</td><td>2</td><td>春节放假9天（除夕至正月初八）</td></tr><tr><td class="t">3 月</td><td class="act">2 条</td><td>A 0 / B 0 / C 2</td><td>0</td><td>中考报名·高三一模·高考政策发布</td></tr><tr><td class="t">4 月</td><td class="act">3 条</td><td>A 1 / B 0 / C 2</td><td>1</td><td>清明节放假3天</td></tr><tr><td class="t">5 月</td><td class="act">4 条</td><td>A 2 / B 0 / C 2</td><td>2</td><td>劳动节放假5天</td></tr><tr><td class="t">6 月</td><td class="act">8 条</td><td>A 2 / B 1 / C 5</td><td>3</td><td>六一儿童节小学活动</td></tr><tr><td class="t">7 月</td><td class="act">3 条</td><td>A 0 / B 2 / C 1</td><td>2</td><td>暑假开始</td></tr><tr><td class="t">8 月</td><td class="act">1 条</td><td>A 0 / B 0 / C 1</td><td>0</td><td>秋季报到注册（预计）</td></tr><tr><td class="t">9 月</td><td class="act">4 条</td><td>A 2 / B 0 / C 2</td><td>1</td><td>秋季学期正式开学（2027-2028学年第一学期）</td></tr><tr><td class="t">10 月</td><td class="act">4 条</td><td>A 2 / B 0 / C 2</td><td>1</td><td>国庆节放假7天</td></tr><tr><td class="t">11 月</td><td class="act">4 条</td><td>A 0 / B 0 / C 4</td><td>1</td><td>2028届高考报名（预计）</td></tr><tr><td class="t">12 月</td><td class="act">2 条</td><td>A 0 / B 0 / C 2</td><td>0</td><td>期末复习启动与学情调研质量监测窗口</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>三、高重要级事件明细</h3><span>共 16 条 · 原文</span></div>
+    <table>
+      <thead><tr><th style="width:150px">日期</th><th>公校教学事件</th><th style="width:100px">类别</th><th style="width:60px">确定性</th><th style="width:110px">主责</th><th>教培联动动作（原文）</th></tr></thead>
+      <tbody><tr><td class="t">2027-01-16 – 2027-01-18</td><td class="act">合格考笔试（语数外政史地物化生）</td><td>考试</td><td>A</td><td>大考备考组</td><td class="src">高一高二合格考冲刺班结课；预警组筛未达标学生转寒假补强</td></tr><tr><td class="t">2027-01-19 – 2027-01-22</td><td class="act">中小学期末考试</td><td>考试</td><td>B</td><td>预警组</td><td class="src">期末冲刺班结课并出具学情诊断报告；预警组输出寒假补强名单</td></tr><tr><td class="t">2027-01-27</td><td class="act">寒假开始</td><td>学期节点</td><td>A</td><td>排课组</td><td class="src">寒假班开课（1/27–2/21）；排课组按4周排课；讲义检查组完成寒假讲义核验</td></tr><tr><td class="t">2027-02-05 – 2027-02-13</td><td class="act">春节放假9天（除夕至正月初八）</td><td>法定节假日</td><td>A</td><td>排课组</td><td class="src">校区停课与调课预案；提前发调课通知；保留线上答疑与作业打卡</td></tr><tr><td class="t">2027-02-22</td><td class="act">春季学期正式开学与行课</td><td>学期节点</td><td>B</td><td>教学部</td><td class="src">春季班开课；教学部核对公校教学进度并同步调整讲义</td></tr><tr><td class="t">2027-04-19 – 2027-04-30</td><td class="act">初三一模与中小学期中考试（预估）</td><td>考试</td><td>C</td><td>预警组</td><td class="src">期中复习短课与测评转化；预警组出期中预警名单与家长会约谈</td></tr><tr><td class="t">2027-05-01 – 2027-05-05</td><td class="act">劳动节放假5天</td><td>法定节假日</td><td>A</td><td>新生组</td><td class="src">5天假期主推短训营与体验课与转介绍；新生组主抓线索转化</td></tr><tr><td class="t">2027-05-10 – 2027-05-31</td><td class="act">初三二模·高三二模三模·理化实验考查</td><td>考试</td><td>C</td><td>大考备考组</td><td class="src">目标校定位讲座；大考备考组出压轴卷与错题专项</td></tr><tr><td class="t">2027-06-07 – 2027-06-09</td><td class="act">江苏高考（6/7语数·6/8物史与外语·6/9化地政生）</td><td>升学</td><td>A</td><td>客服部</td><td class="src">高考期间主推考后规划与志愿咨询与初升高衔接预售；客服部约访</td></tr><tr><td class="t">2027-06-17 – 2027-06-20</td><td class="act">徐州中考（预计；含八年级地生考试）</td><td>升学</td><td>C</td><td>新生组</td><td class="src">中考期间启动暑期预科与初升高衔接班预售及家长说明会</td></tr><tr><td class="t">2027-06-21 – 2027-06-30</td><td class="act">中小学期末考试（预估）</td><td>考试</td><td>C</td><td>预警组</td><td class="src">期末冲刺结课与暑期班续报；预警组输出学期学情报告</td></tr><tr><td class="t">2027-07-01</td><td class="act">暑假开始</td><td>学期节点</td><td>B</td><td>排课组</td><td class="src">暑期班主战场开课；排课组出7至8月课表；新师培训组完成暑期师资培训；讲义检查组审暑期讲义</td></tr><tr><td class="t">2027-07-01 – 2027-08-31</td><td class="act">暑假（7/1–8/31）</td><td>假期</td><td>B</td><td>教学部</td><td class="src">暑期班分两期排课；预警组跟踪续报；教学部做暑期质量巡检</td></tr><tr><td class="t">2027-09-01</td><td class="act">秋季学期正式开学（2027-2028学年第一学期）</td><td>学期节点</td><td>C</td><td>教学部</td><td class="src">秋季班开课与新生测评分班；教学部对齐新学年教材与进度</td></tr><tr><td class="t">2027-10-01 – 2027-10-07</td><td class="act">国庆节放假7天</td><td>法定节假日</td><td>A</td><td>排课组</td><td class="src">7天主推国庆集训与短期班；排课组排7天课表；同步做秋季班第一波转化</td></tr><tr><td class="t">2027-11-08 – 2027-11-12</td><td class="act">秋季期中考试（预计；高三略早）</td><td>考试</td><td>C</td><td>预警组</td><td class="src">期中复习短课与测评转化；预警组出期中预警名单；客服部约家长会后沟通</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>四、岗位职责周期原文时点</h3><span>经理 35 / 主管 23</span></div>
+    <table>
+      <thead><tr><th style="width:230px">触发规则（工作台解析）</th><th style="width:80px">经理</th><th style="width:80px">主管</th><th>时间周期原文示例</th></tr></thead>
+      <tbody><tr><td class="t">每周一 17:00</td><td>0</td><td>1</td><td class="act">周一17:00</td></tr><tr><td class="t">每周三 13:00</td><td>3</td><td>1</td><td class="act">每周周三下午1点进校区检查</td></tr><tr><td class="t">两周一次</td><td>0</td><td>1</td><td class="act">两周一次</td></tr><tr><td class="t">每月首周周二 22:00 + 次周二次反馈</td><td>0</td><td>1</td><td class="act">每月第一周周二22:00</td></tr><tr><td class="t">每月首周周四 / 周五</td><td>0</td><td>2</td><td class="act">每月第一周的周四、周五检查上个月的教研员任务</td></tr><tr><td class="t">每月</td><td>0</td><td>1</td><td class="act">每月参与新师培训</td></tr><tr><td class="t">月度反馈 + 次月规划</td><td>0</td><td>3</td><td class="act">月度反馈当月参与的校区教研会议，次月参会的规划</td></tr><tr><td class="t">3 / 6 / 9 / 12 月季度反馈</td><td>0</td><td>6</td><td class="act">12月底出具新财年的教研年历；3月，6月，9月，12月出具次季度的教研规划</td></tr><tr><td class="t">3 / 6 / 9 / 12 月第二周周三专业考</td><td>2</td><td>1</td><td class="act">3月，6月，9月，12月的第二周周三1点为专业考</td></tr><tr><td class="t">1 / 4 / 6 / 9 / 11 月考试月</td><td>6</td><td>3</td><td class="act">4月，6月，9月，11月，1月为进步率调查月</td></tr><tr><td class="t">9 月筹办 / 10 月初赛 / 11 月决赛</td><td>3</td><td>1</td><td class="act">9月开始筹办，10月校区初赛完成，11月集团决赛</td></tr><tr><td class="t">考后 1–2 周试卷收集</td><td>0</td><td>1</td><td class="act">4月，6月，9月，11月，1月为考试月</td></tr><tr><td class="t">12 / 3 / 6 / 9 月底验收节点</td><td>21</td><td>0</td><td class="act">26年12月底</td></tr><tr><td class="t">原表写「无时间要求」</td><td>0</td><td>1</td><td class="act">无时间要求</td></tr></tbody>
+    </table>
+    <div style="padding:12px 20px;font-size:12px;color:var(--text-3)">「触发规则」为工作台为生成待办而做的解析，<b>非原表字段</b>；右列为 .xls 原文，未做换算。</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>五、学期节奏四段</h3><span>校历原文 · 含跨年提示</span></div>
+    <table>
+      <thead><tr><th style="width:130px">阶段</th><th style="width:170px">起止</th><th style="width:110px">教学周数</th><th>公校主线</th><th>教培主线</th><th>关键里程碑</th></tr></thead>
+      <tbody><tr><td class="t">寒假（含秋季期末）</td><td>2027/1/27–2/21</td><td>约4周</td><td class="act">期末考与合格考·1/26散学·春节9天</td><td>寒假班4周排课·春节调课·春季班续报</td><td class="src">1/27寒假班开课｜2/5–13停课｜2/21报到</td></tr><tr><td class="t">春季学期</td><td>2027/2/22–6/30</td><td>约19周（在校约89天）</td><td class="act">开学·春假与清明连休6天·期中·一模二模·高考·中考·期末</td><td>中高考冲刺·假期短训营·期末诊断转暑期</td><td class="src">2/22开课｜4月期中｜6/7–9高考｜7/1暑假</td></tr><tr><td class="t">暑假</td><td>2027/7/1–8/31</td><td>约9周</td><td class="act">中考录取·高一新生报到</td><td>暑期班两期·新师培训·讲义检查·寒春预收</td><td class="src">7/1暑期班开课｜8/31报到</td></tr><tr><td class="t">秋季学期</td><td>2027/9/1–12/31（延续至2028年1月下旬）</td><td>约18周（本表覆盖至12月）</td><td class="act">开学·中秋·国庆·期中·秋假·期末复习</td><td>秋季班·国庆集训·期中预警·寒春续报</td><td class="src">9/1开课｜10/1–7集训｜11月期中｜12月续报</td></tr><tr><td class="t">跨年提示</td><td>2028年1月上旬至下旬</td><td>约4周</td><td class="act">期末考试·散学·寒假开始（约1/26）</td><td>寒假班预售与课表预案</td><td class="src">不在2027自然年范围；2027-2028学年校历待官宣</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd"><h3>六、与工作台的对应</h3><span>主台 / 子台 13–16 模块</span></div>
+    <table>
+      <thead><tr><th style="width:170px">工作台模块</th><th>对应本区内容</th></tr></thead>
+      <tbody>
+        <tr><td class="t">13 周期台账</td><td class="act">58 条岗位职责原文时点，按角色自动分流；可筛选、勾选留痕；区分「原表原文」与「推排触发规则」。</td></tr>
+        <tr><td class="t">14 事件日历</td><td class="act">46 条事件月 / 周视图，A/B/C 确定性、重要级、责任组、联动动作原文；C 类逐条确认官宣 / 改期。</td></tr>
+        <tr><td class="t">15 驱动任务</td><td class="act">周期规则 + 事件窗口按 T-N 生成提醒，经理侧验收 / 检查 / 警示，主管侧执行 / 反馈；C 类仅参考。</td></tr>
+        <tr><td class="t">16 口径校准</td><td class="act">时间基准、确定性口径、9 组→角色映射、待确认项与学期节奏，均标注哪些是原表、哪些是推排。</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
 <footer>
-  <div class="foot-note">整理自《教研部岗位职责.xls》· sheet1 38 行 / sheet2 26 行 · 两表均无公式 · 原文件未做任何修改</div>
+  <div class="foot-note">整理自《教研部岗位职责.xls》·《岗位职责对应的时间周期说明.xls》·《2027年校历_公校教学事件与教培联动.xlsx》· 三份原件均只读、未做任何修改 · 06 区数据经上下文转写落盘</div>
 </footer>
 
 </div>
@@ -427,7 +504,7 @@ footer{margin-top:48px;padding-top:28px;border-top:1px solid var(--border)}
   }
   btns.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
   document.addEventListener('keydown',function(e){
-    if((e.metaKey||e.ctrlKey)&&e.key>='1'&&e.key<='5'){e.preventDefault();go(parseInt(e.key,10)-1);}
+    if((e.metaKey||e.ctrlKey)&&e.key>='1'&&e.key<='6'){e.preventDefault();go(parseInt(e.key,10)-1);}
   });
   var tb=document.getElementById('themeBtn');
   tb.addEventListener('click',function(){
