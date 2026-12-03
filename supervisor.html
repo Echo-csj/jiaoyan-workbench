@@ -13,6 +13,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="教研子台">
 <title>教研主管工作台 · 27财年 · 子台</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+.jy-cloud{border:1px solid var(--line-strong);border-radius:6px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;background:var(--panel-2)}
+.jyc-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.jyc-off{color:var(--text-3)}.jyc-on{color:#4CAF50}
+.jyc-user{font-family:var(--mono);font-size:10px;color:var(--text-2);word-break:break-all}
+.jyc-in{background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--text);font-size:11px;padding:5px 7px;width:100%;font-family:var(--mono)}
+.jyc-in::placeholder{color:var(--text-3)}
+.jyc-row{display:flex;gap:6px}
+.jyc-row .btn{flex:1}
+.jyc-tip{font-size:10px;color:var(--text-3);line-height:1.5}
+</style>
+
 <style>
 :root{
   --bg:#14100F; --panel:#1C1614; --panel-2:#241C19;
@@ -773,7 +787,7 @@ body:not(.refs-open) .refsec{display:none}
   </section>
 
   <footer>
-    教研主管工作台 · 27财年 · 子台　|　纯静态单页，数据存 localStorage（jy_supervisor_v1），不上传任何数据<br>
+    教研主管工作台 · 27财年 · 子台　|　数据默认存本机；登录后可跨设备同步并收发任务/反馈（不登录不上传任何数据）<br>
     由 <a href="index.html" style="color:var(--gold)">教研经理工作台</a> 下发任务；填好的反馈导出 JSON 交经理导入。
   </footer>
 </main>
@@ -783,6 +797,14 @@ body:not(.refs-open) .refsec{display:none}
 <script>
 (function(){
   var KEY='jy_supervisor_v1', VER=3, PAGE='supervisor', LOG_ROLE='supervisor';
+  /* ==== 云端同步配置（可选；未登录时与纯本地版行为完全一致）==== */
+  var CLOUD_URL='https://zxemcyngesgxpbevdxsu.supabase.co';
+  var CLOUD_KEY='sb_publishable_b3iWR8Dd4Gng8PEeI98IWg_1cHuB2Dt';
+  var CLOUD_TABLE='jiaoyan_supervisor_state';
+  var CLOUD_ROLE='supervisor';
+  var CLOUD_DISPATCH='jiaoyan_dispatch';
+  var CLOUD_FEEDBACK='jiaoyan_feedback';
+
   var DEF={v:VER,checks:{},metrics:{},overrides:{},custom:[],dayLog:{},settings:{fyStart:3,events:[],trackStart:''},metricMode:'manual',dispatched:[],feedbacks:{},viewRole:'supervisor',activity:{},supReports:null};
   var state=load();
   function load(){
@@ -802,7 +824,161 @@ body:not(.refs-open) .refsec{display:none}
     o.v=VER;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
     return o;
   }
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('本机存储写入失败')}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('本机存储写入失败')}_sbSchedulePush()}
+  /* ==== 云端同步实现（Supabase）==== */
+  var _sb=null,_sbSess=null,_sbCh=null,_sbTimer=null,_sbApplying=false,_sbSigning=false;
+  var _teamKey='jy_cloud_team_'+KEY, _syncAtKey='jy_cloud_syncat_'+KEY;
+  function _sbC(){if(_sb)return _sb;if(window.supabase&&window.supabase.createClient)_sb=window.supabase.createClient(CLOUD_URL,CLOUD_KEY);return _sb;}
+  function _sbU(){return _sbSess&&_sbSess.user?_sbSess.user.id:null;}
+  function _sbEm(){return _sbSess&&_sbSess.user?_sbSess.user.email:null;}
+  function _sbClearToken(){try{Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k);});}catch(e){}}
+  function _sbTeam(){try{return JSON.parse(localStorage.getItem(_teamKey)||'[]')||[];}catch(e){return[];}}
+  function _sbSetTeam(a){try{localStorage.setItem(_teamKey,JSON.stringify(a||[]));}catch(e){}}
+  function _sbSyncAt(){return parseInt(localStorage.getItem(_syncAtKey)||'0',10)||0;}
+  function _sbSchedulePush(){if(_sbApplying||!_sbSess)return;if(_sbTimer)clearTimeout(_sbTimer);_sbTimer=setTimeout(function(){_sbPush();},800);}
+  async function _sbPull(){if(!_sbSess)return null;var c=_sbC();if(!c)return null;var r=await c.from(CLOUD_TABLE).select('data,updated_at').eq('user_id',_sbU()).maybeSingle();if(r.error){console.warn('[cloud] pull',r.error);return null;}return r.data;}
+  async function _sbPush(){if(!_sbSess)return;var c=_sbC();if(!c)return;var r=await c.from(CLOUD_TABLE).upsert({user_id:_sbU(),data:state,updated_at:new Date().toISOString()});if(r.error){console.warn('[cloud] push',r.error);return;}try{localStorage.setItem(_syncAtKey,String(Date.now()));}catch(e){}}
+  async function _sbSyncNow(){
+    if(!_sbSess||_sbApplying)return;
+    var r=await _sbPull();
+    if(!r){await _sbPush();return;}
+    var hasLocal=false;try{hasLocal=!!localStorage.getItem(KEY);}catch(e){}
+    if(!hasLocal){
+      _sbApplying=true;
+      try{localStorage.setItem(KEY,JSON.stringify(r.data||{}));state=load();renderAll();}catch(e){}finally{_sbApplying=false;}
+      toast('已从云端恢复数据');return;
+    }
+    var remoteAt=r.updated_at?new Date(r.updated_at).getTime():0;
+    var myAt=_sbSyncAt();
+    if(remoteAt>0&&myAt>0&&remoteAt<=myAt){await _sbPush();}
+    else{
+      try{localStorage.setItem(KEY+'_precloud_backup',localStorage.getItem(KEY)||'');}catch(e){}
+      _sbApplying=true;
+      try{localStorage.setItem(KEY,JSON.stringify(r.data||{}));state=load();renderAll();}catch(e){}finally{_sbApplying=false;}
+      toast('已载入云端数据（本机旧数据已备份）');
+    }
+  }
+  function _sbSubscribe(){
+    if(!_sbSess)return;var c=_sbC();if(!c)return;
+    try{
+      if(_sbCh){try{_sbCh.unsubscribe();}catch(e){};try{c.removeChannel(_sbCh);}catch(e){};_sbCh=null;}
+      _sbCh=c.channel(CLOUD_TABLE+':'+_sbU())
+        .on('postgres_changes',{event:'*',schema:'public',table:CLOUD_TABLE,filter:'user_id=eq.'+_sbU()},function(){_sbSyncNow();})
+        .subscribe();
+    }catch(e){console.warn('[cloud] subscribe',e);}
+  }
+  async function _sbPushDispatch(){
+    if(!_sbSess)return;
+    var team=_sbTeam();if(!team.length)return;
+    var c=_sbC();if(!c)return;
+    var payload={type:'jy_dispatch',from:_sbEm(),date:TODAY,tasks:state.dispatched};
+    var n=0;
+    for(var i=0;i<team.length;i++){
+      var r=await c.from(CLOUD_DISPATCH).insert({from_email:_sbEm(),to_email:team[i],payload:payload});
+      if(!r.error)n++;
+    }
+    if(n)toast('已云端下发给 '+n+' 位主管');
+  }
+  async function _sbReadDispatch(){
+    if(!_sbSess)return;var c=_sbC();if(!c)return;
+    var r=await c.from(CLOUD_DISPATCH).select('*').eq('to_email',_sbEm()).order('created_at',{ascending:false}).limit(1);
+    if(r.error){console.warn(r.error);return;}
+    var row=(r.data&&r.data[0])||null;
+    if(!row||!row.payload||!row.payload.tasks)return;
+    _sbApplying=true;
+    try{state.dispatched=row.payload.tasks;save();renderSup();renderDispatch();}finally{_sbApplying=false;}
+    toast('已收到经理下发（'+row.payload.tasks.length+' 条）');
+  }
+  async function _sbPushFeedback(){
+    if(!_sbSess)return;
+    var team=_sbTeam();if(!team.length)return;
+    var c=_sbC();if(!c)return;
+    var pkt=buildPacket();var n=0;
+    for(var i=0;i<team.length;i++){
+      var r=await c.from(CLOUD_FEEDBACK).insert({from_email:_sbEm(),to_email:team[i],payload:pkt});
+      if(!r.error)n++;
+    }
+    if(n)toast('已云端提交反馈');
+  }
+  async function _sbReadFeedback(){
+    if(!_sbSess)return;var c=_sbC();if(!c)return;
+    var r=await c.from(CLOUD_FEEDBACK).select('*').eq('to_email',_sbEm()).order('created_at',{ascending:false}).limit(1);
+    if(r.error){console.warn(r.error);return;}
+    var row=(r.data&&r.data[0])||null;
+    if(!row||!row.payload)return;
+    _sbApplying=true;
+    try{
+      var o=row.payload;
+      Object.keys(o.feedbacks||{}).forEach(function(k){state.feedbacks[k]=Object.assign({},state.feedbacks[k]||{},o.feedbacks[k]);});
+      if(o.days&&Object.keys(o.days).length)state.supReports={days:o.days,weeks:o.weeks||{},trackStart:o.trackStart||TODAY,importedAt:o.exportedAt||o.date,from:o.from||'教研主管'};
+      save();renderDispatch();renderFeedback();renderSup();renderAlerts();
+    }finally{_sbApplying=false;}
+    toast('已收到主管反馈');
+  }
+  async function _sbSignIn(email,pass){
+    var c=_sbC();if(!c){toast('云端未就绪，请刷新后重试');return;}
+    _sbSigning=true;_sbRender();
+    try{
+      var r=await c.auth.signInWithPassword({email:email,password:pass});
+      _sbSigning=false;
+      if(r.error){toast('登录失败：'+(r.error.message||''));_sbRender();return;}
+      _sbSess=r.data.session;toast('已登录，正在同步…');
+      await _sbSyncNow();_sbSubscribe();_sbRender();
+      if(CLOUD_ROLE==='supervisor')await _sbReadDispatch();else await _sbReadFeedback();
+    }catch(e){_sbSigning=false;toast('登录失败：'+(e.message||'网络错误'));_sbRender();}
+  }
+  async function _sbSignUp(email,pass){
+    var c=_sbC();if(!c){toast('云端未就绪');return;}
+    if(pass.length<6){toast('密码至少 6 位');return;}
+    _sbSigning=true;_sbRender();
+    try{
+      var r=await c.auth.signUp({email:email,password:pass});
+      _sbSigning=false;
+      if(r.error){toast('注册失败：'+(r.error.message||''));_sbRender();return;}
+      if(r.data&&r.data.session){_sbSess=r.data.session;toast('注册成功，已登录');await _sbSyncNow();_sbSubscribe();_sbRender();}
+      else{toast('注册成功：请到邮箱确认后，回来点「登录」');_sbRender();}
+    }catch(e){_sbSigning=false;toast('注册失败：'+(e.message||''));_sbRender();}
+  }
+  async function _sbSignOut(){
+    if(_sbCh){try{_sbCh.unsubscribe();}catch(e){};try{if(_sb&&_sb.removeChannel)_sb.removeChannel(_sbCh);}catch(e){};_sbCh=null;}
+    if(_sbTimer){clearTimeout(_sbTimer);_sbTimer=null;}
+    if(_sb){try{await _sb.auth.signOut({scope:'local'});}catch(e){}}
+    _sbClearToken();_sbSess=null;_sbRender();toast('已退出云端（本机数据保留）');
+  }
+  function _sbRender(){
+    var f=document.querySelector('.foot');if(!f)return;
+    var host=f.querySelector('.jy-cloud');
+    if(!host){host=document.createElement('div');host.className='jy-cloud';f.insertBefore(host,f.firstChild);}
+    var team=_sbTeam();
+    if(!_sbSess){
+      host.innerHTML='<div class="jyc-head">☁ 云端同步 <span class="jyc-off">未登录</span></div>'
+        +'<input class="jyc-in" id="jyc-email" type="email" placeholder="邮箱" autocomplete="username">'
+        +'<input class="jyc-in" id="jyc-pass" type="password" placeholder="密码" autocomplete="current-password">'
+        +'<div class="jyc-row"><button class="btn sm solid" id="jyc-login" type="button">登录</button>'
+        +'<button class="btn sm ghost" id="jyc-reg" type="button">注册</button></div>'
+        +'<div class="jyc-tip">'+(CLOUD_ROLE==='manager'?'登录后可跨设备同步，并向主管云端下发 / 收反馈。':'登录后可跨设备同步，并收经理下发 / 云端回传反馈。')+'不登录则完全本地、不上传。</div>';
+      document.getElementById('jyc-login').onclick=function(){var e=document.getElementById('jyc-email').value.trim(),p=document.getElementById('jyc-pass').value;if(e&&p)_sbSignIn(e,p);};
+      document.getElementById('jyc-reg').onclick=function(){var e=document.getElementById('jyc-email').value.trim(),p=document.getElementById('jyc-pass').value;if(e&&p)_sbSignUp(e,p);};
+      return;
+    }
+    var roleTxt=CLOUD_ROLE==='manager'?'经理':'主管';
+    var teamPh=CLOUD_ROLE==='manager'?'主管邮箱（多个用逗号分隔）':'经理邮箱';
+    host.innerHTML='<div class="jyc-head">☁ 已登录 <span class="jyc-on">'+roleTxt+'</span></div>'
+      +'<div class="jyc-user">'+esc(_sbEm())+'</div>'
+      +'<input class="jyc-in" id="jyc-team" type="text" placeholder="'+teamPh+'" value="'+esc(team.join(','))+'">'
+      +'<div class="jyc-row"><button class="btn sm" id="jyc-saveteam" type="button">保存对方邮箱</button>'
+      +'<button class="btn sm ghost" id="jyc-sync" type="button">立即同步</button></div>'
+      +'<div class="jyc-row"><button class="btn sm ghost" id="jyc-out" type="button">退出</button></div>';
+    document.getElementById('jyc-saveteam').onclick=function(){var v=document.getElementById('jyc-team').value;var a=v.split(/[,，;；\s]+/).map(function(s){return s.trim().toLowerCase();}).filter(Boolean);_sbSetTeam(a);toast('已保存 '+a.length+' 个邮箱');_sbRender();};
+    document.getElementById('jyc-sync').onclick=function(){_sbSyncNow().then(function(){if(CLOUD_ROLE==='supervisor')return _sbReadDispatch();else return _sbReadFeedback();});};
+    document.getElementById('jyc-out').onclick=function(){_sbSignOut();};
+  }
+  async function _sbStart(){
+    var c=_sbC();if(!c){_sbRender();return;}
+    try{var g=await c.auth.getSession();if(g&&g.data&&g.data.session){_sbSess=g.data.session;_sbRender();await _sbSyncNow();_sbSubscribe();if(CLOUD_ROLE==='supervisor')await _sbReadDispatch();else await _sbReadFeedback();return;}}catch(e){console.warn('[cloud] start',e);}
+    _sbRender();
+  }
+
   function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1900)}
   function pad(n){return ('0'+n).slice(-2)}
   function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -1719,7 +1895,7 @@ body:not(.refs-open) .refsec{display:none}
         due:document.getElementById('dispDue').value,
         checkpoint:document.getElementById('dispCheck').value.trim(),
         standard:document.getElementById('dispStd').value.trim(),at:TODAY});
-      save();['dispReq','dispDue','dispCheck','dispStd'].forEach(function(i){document.getElementById(i).value=''});
+      save();_sbPushDispatch();['dispReq','dispDue','dispCheck','dispStd'].forEach(function(i){document.getElementById(i).value=''});
       document.getElementById('dispRow').hidden=true;
       renderDispatch();renderSup();toast('已下发 · 切到主管视角可即时预览');return;
     }
@@ -1743,7 +1919,7 @@ body:not(.refs-open) .refsec{display:none}
         note:box.querySelector('[data-fb="note"]').value,
         proof:box.querySelector('[data-fb="proof"]').value,
         at:new Date().toLocaleString('zh-CN')};
-      save();renderSupDisp();renderDispatch();renderFeedback();toast('反馈已保存');return;
+      save();_sbPushFeedback();renderSupDisp();renderDispatch();renderFeedback();toast('反馈已保存');return;
     }
     if(act==='fbreview'){
       var f=state.feedbacks[b.dataset.disp];if(!f)return;
@@ -1773,6 +1949,7 @@ body:not(.refs-open) .refsec{display:none}
   });
 
   ensureLog();fillSelects();renderAll();
+  _sbStart();
   document.querySelectorAll('.side nav a').forEach(function(a){
     a.addEventListener('click',function(){
       var id=(a.getAttribute('href')||'').slice(1),sec=document.getElementById(id);
