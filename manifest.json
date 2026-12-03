@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "教研经理工作台",
+  "short_name": "教研主台",
+  "description": "教研经理个人工作节奏、跟进事项与对教研主管的管理",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "zh-CN",
+  "background_color": "#14100F",
+  "theme_color": "#9B2B38",
+  "icons": [
+    { "src": "icons/manager-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/manager-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/manager-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
