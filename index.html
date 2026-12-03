@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/manager-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/manager-512.png">
+<link rel="apple-touch-icon" href="icons/manager-192.png">
+<meta name="theme-color" content="#9B2B38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="教研主台">
 <title>教研经理工作台 · 27财年 · 主台</title>
 <style>
 :root{
@@ -442,6 +451,7 @@ body:not(.refs-open) .refsec{display:none}
   </nav>
   <div class="foot">
     <button class="btn" id="themeBtn" type="button">◐ 玄夜 / 素昼</button>
+        <button class="btn ghost" id="installBtn" type="button" style="display:none">⌂ 安装到桌面</button>
     <button class="btn ghost" id="exportBtn" type="button">↓ 导出备份 JSON</button>
     <label class="btn ghost" style="text-align:center;cursor:pointer">↑ 导入备份<input type="file" id="importFile" accept=".json,application/json" hidden></label>
     <p>纯静态单页 · 数据存本机<br>⌘1–9 跳转 · Esc 回今日</p>
@@ -1776,5 +1786,40 @@ body:not(.refs-open) .refsec{display:none}
 
 })();
 </script>
+<script>
+(function(){
+  var deferredPrompt=null;
+  var btn=document.getElementById('installBtn');
+  if(window.addEventListener){
+    window.addEventListener('beforeinstallprompt',function(e){
+      e.preventDefault();deferredPrompt=e;
+      if(btn)btn.style.display='';
+    });
+    window.addEventListener('appinstalled',function(){
+      if(btn)btn.style.display='none';
+      if(typeof toast==='function')toast('已安装到桌面');
+    });
+  }
+  if(btn)btn.addEventListener('click',function(){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(r){
+        if(r&&r.outcome==='accepted'&&typeof toast==='function')toast('已添加到桌面');
+        deferredPrompt=null;btn.style.display='none';
+      });
+    }else{
+      var ua=navigator.userAgent||'';
+      if(/iPhone|iPad|iPod/.test(ua)){if(typeof toast==='function')toast('iOS 请用 Safari「分享 → 添加到主屏幕」');}
+      else{if(typeof toast==='function')toast('请用地址栏右侧「安装」图标，或浏览器菜单里的「安装应用」');}
+    }
+  });
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
