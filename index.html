@@ -415,6 +415,23 @@ body:not(.refs-open) .refsec{display:none}
 .mini{font-size:10px;color:var(--text-3);line-height:1.8}
 @media(max-width:1024px){.calgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.calgrid{grid-template-columns:1fr}.filterbar input{min-width:100%}}
+
+/* ==== 教研部文化 ==== */
+.brand .creedline{margin-top:9px;font-family:var(--serif);font-size:10.5px;letter-spacing:.06em;color:var(--gold-lit);line-height:1.7;opacity:.9}
+.cul{margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius)}
+.cul .cul-hd{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.cul .cul-hd .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--gold)}
+.cul .cul-hd .seal{width:22px;height:22px;border:1px solid var(--gold);border-radius:4px;color:var(--gold);font-family:var(--serif);font-size:13px;line-height:20px;text-align:center;margin-left:auto}
+.cul .cul-spirit{font-family:var(--serif);font-size:17px;color:var(--gold-lit);letter-spacing:.1em;line-height:1.6}
+.cul .cul-slogan{font-family:var(--serif);font-size:12.5px;color:var(--text-2);letter-spacing:.06em;line-height:1.8;margin-top:5px}
+.cul .cul-chain{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cul .cul-v{flex:1;min-width:110px;background:var(--panel-2);border:1px solid var(--line);border-top:2px solid var(--c);border-radius:5px;padding:8px 10px}
+.cul .cul-v .n{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--c);letter-spacing:.12em}
+.cul .cul-v .s{font-family:var(--mono);font-size:9px;color:var(--text-3);letter-spacing:.14em;margin-top:2px;text-transform:uppercase}
+.cul .cul-v .t{font-family:var(--serif);font-size:10.5px;color:var(--text-3);margin-top:4px;line-height:1.5}
+footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-family:var(--serif);font-size:11px;color:var(--text-3);letter-spacing:.1em;line-height:1.7}
+@media(max-width:768px){.cul .cul-v{min-width:calc(50% - 8px)}}
+
 </style>
 </head>
 <body data-view="manager">
@@ -425,6 +442,7 @@ body:not(.refs-open) .refsec{display:none}
     <div class="seal">研</div>
     <h1>教研经理<br>工作台</h1>
     <div class="en">27 FY · Manager Desk</div>
+    <div class="creedline">教而优则研 · 研而精则传</div>
   </div>
   <div class="viewbar" id="viewbar">
     <span class="vl">视角</span>
@@ -479,6 +497,17 @@ body:not(.refs-open) .refsec{display:none}
     <div class="subline" id="heroSub">季度定目标，今日定动作</div>
     <p id="heroDesc">今日要事已置顶；周月季节点、分档标准与口径设置收在下方参考资料。</p>
     <div class="motto">教研的价值不在于把流程做齐，而在于把「学生为什么没学会」追问到可改进的那一步。</div>
+    <div class="cul">
+      <div class="cul-hd"><span class="k">教研部文化 · Department Culture</span><span class="seal">研</span></div>
+      <div class="cul-spirit">教而优则研，研而精则传</div>
+      <div class="cul-slogan">研以立标，教以传道；精诚所至，金石为开</div>
+      <div class="cul-chain">
+        <div class="cul-v" style="--c:var(--gold)"><div class="n">求真</div><div class="s">Truth</div><div class="t">以事实为据，不粉饰、不回避</div></div>
+        <div class="cul-v" style="--c:var(--ochre)"><div class="n">精研</div><div class="s">Craft</div><div class="t">把问题研到可改进的那一步</div></div>
+        <div class="cul-v" style="--c:var(--qing)"><div class="n">利他</div><div class="s">Altruism</div><div class="t">让一线更好用，让同伴少走弯路</div></div>
+        <div class="cul-v" style="--c:var(--xuan)"><div class="n">笃行</div><div class="s">Practice</div><div class="t">落到动作，留痕复盘</div></div>
+      </div>
+    </div>
     <div class="crumb">季度定目标 <span>→</span> 月度定节点 <span>→</span> 周度定重点 <span>→</span> 每天做留痕</div>
     <div class="basisbar"><b>时间基准</b><span>新模块（13–16）以 <b>2027 自然年 1–12 月</b> 为主轴：校历 46 条事件按原表日期落位，岗位职责 12 / 3 / 6 / 9 月底按自然季度验收。现有财年视图仍为「27财年 2026.3–2027.2」推排，<b>标注待校准、不删除</b>。</span></div>
     <div class="todaybar" id="todaybar"></div>
@@ -789,6 +818,7 @@ body:not(.refs-open) .refsec{display:none}
   <footer>
     教研经理工作台 · 27财年 · 主台　|　数据默认存本机；登录后可跨设备同步并收发任务/反馈（不登录不上传任何数据）<br>
     子工作台：<a href="supervisor.html" style="color:var(--gold)">教研主管工作台</a>（发给主管使用）　·　配套文件：<a href="plan.html" style="color:var(--gold)">27财年教研部工作节奏规划</a>
+    <div class="cul-foot">教研部精神　教而优则研，研而精则传　·　价值观　求真 · 精研 · 利他 · 笃行</div>
   </footer>
 </main>
 </div>
