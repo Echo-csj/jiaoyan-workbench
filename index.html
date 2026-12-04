@@ -448,7 +448,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     <span class="vl">视角</span>
     <button class="btn sm on" id="viewMgr" type="button">经理视角</button>
     <button class="btn sm ghost" id="viewSup" type="button">主管视角 · 预览</button>
-    <span class="hint" id="viewHint">本机即时预演 · 刷新回经理视角</span>
+    <span class="hint" id="viewHint">视角即时预览 · 刷新回经理视角</span>
   </div>
   <div class="wuxing">
     <div class="wx"><b>→</b>看今日应办并更新状态<span>每天</span></div>
@@ -486,7 +486,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         <button class="btn ghost" id="installBtn" type="button" style="display:none">⌂ 安装到桌面</button>
     <button class="btn ghost" id="exportBtn" type="button">↓ 导出备份 JSON</button>
     <label class="btn ghost" style="text-align:center;cursor:pointer">↑ 导入备份<input type="file" id="importFile" accept=".json,application/json" hidden></label>
-    <p>纯静态单页 · 数据存本机<br>⌘1–9 跳转 · Esc 回今日</p>
+    <p>⌘1–9 跳转 · Esc 回今日</p>
   </div>
 </aside>
 
@@ -602,7 +602,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m6" class="mgr-only refsec">
-    <div class="sec-hd"><span class="no">06 / 每日</span><h3>每日日课</h3><span class="desc">与今日指挥台状态联动 · 原表最细只到周，本层为推排</span></div>
+    <div class="sec-hd"><span class="no">06 / 每日</span><h3>每日日课</h3><span class="desc">与今日指挥台状态联动</span></div>
     <div class="card"><h4>每日必做 <small>不分星期 · 天天执行</small></h4><div class="daily" id="dailyTasks"></div></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>日内节奏建议 · 展开查看</summary><div class="inner"><table id="daytimeTable"></table></div></details>
@@ -643,9 +643,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       <b>使用说明：</b>打开先看今日指挥台，逐条更新状态与备注；未完成的自定义任务会自动顺延并标注天数。验收锚点可切到「由勾选统计」。时间口径、考试日期在 07 设置里按实际校准。<br>
       <b>数据来源：</b>《教研部岗位职责.xls》sheet1「教研经理岗位职责」（6 维度 / 3·4·5 分档）与 sheet2「教研主管岗位职责」（24 项工作内容 / 时间节点）。原文件未做任何修改。
       <ul class="chk">
-        <li><b>「每天」层为推排</b>：原表最细到周，日课与日内时段是按周月频次下沉的建议，非原表明文。</li>
         <li><b>「周一中午17:00前」原文冲突</b>：需确认 12:00 还是 17:00。</li>
-        <li><b>27财年起止</b>：默认按 2026.3–2027.2 推排，须以集团学科教研年历校准（07 可改）。</li>
         <li><b>大考 / 专业考绝对日期</b>：原表只给相对时点，需在 07 自行录入校区「教学事件」日期。</li>
         <li><b>验收档位</b>：统一取 sheet1 的 5 分档；若按 3 分档起步，Q1 / Q2 目标需相应下调。</li>
         <li><b>sheet1「专业考」缺 4 分档</b>（原表只有 3 / 5 两档），未擅自补。</li>
@@ -700,12 +698,12 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     <div class="card">
       <h4>反馈汇总 <span class="acts"><label class="btn sm ghost" style="text-align:center;cursor:pointer">↑ 导入主管反馈<input type="file" id="fbImport" accept=".json,application/json" hidden></label></span></h4>
       <div id="fbList"></div>
-      <div class="aside-note">反馈关联走文件：主管在子台导出反馈包 → 你在这里导入。纯静态页面不跨设备自动同步，界面上不把「预演」当「已送达」。</div>
+      <div class="aside-note">登录后，下发任务与反馈走云端：经理保存下发后主管端自动收到，主管保存反馈后经理端自动归集；未登录时仍可导出 / 导入 JSON 离线交接。</div>
     </div>
   </section>
 
   <section id="m11" class="sup-only">
-    <div class="sec-hd"><span class="no">11 / 主管台</span><h3>教研主管工作台 · 今日应办</h3><span class="desc" id="supDesc">本机即时预演</span></div>
+    <div class="sec-hd"><span class="no">11 / 主管台</span><h3>教研主管工作台 · 今日应办</h3><span class="desc" id="supDesc">主管视角预览</span></div>
     <div class="note dup-note" id="supNotice" style="margin-bottom:14px"></div>
     <div class="focus">
       <div class="fh"><b>今天先做这三件</b><span id="focusSupHint"></span></div>
@@ -741,7 +739,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       <div class="card" style="margin-top:12px"><h4>周度五日 <small>暗红为原表硬时点</small></h4><div class="days" id="supDays"></div></div>
     <details style="margin-top:14px"><summary>月度节点 · 展开查看</summary><div class="inner"><table id="supMonth"></table></div></details>
       <div class="note" style="margin-top:12px">
-        <span class="serif">内容归位</span>　本区任务来自 sheet2「教研主管岗位职责」：周一 17:00 教研反馈、首周周二 22:00 计划审核、次周周二二次反馈、全月 ≥2 次听课、季度覆盖全部校区讲义检查等，均为原表时点。经理侧清单来自 sheet1 六大维度与 3·4·5 分档，为管理动作推排，非原表明文。
+        <span class="serif">内容归位</span>　本区任务来自 sheet2「教研主管岗位职责」：周一 17:00 教研反馈、首周周二 22:00 计划审核、次周周二二次反馈、全月 ≥2 次听课、季度覆盖全部校区讲义检查等，均为原表时点。经理侧清单来自 sheet1 六大维度与 3·4·5 分档。
       </div>
     </details>
   </section>
@@ -772,7 +770,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         <input id="cyText" placeholder="搜索职责项 / 说明 / 时间周期"><button class="btn sm ghost" id="cyReset" type="button">重置</button>
       </div>
       <div id="cyList"></div>
-      <div class="mini" style="margin-top:10px">「时间周期」「说明/要求」为 .xls 原文；「触发规则」是工作台为生成待办而做的解析，非原表字段，已标「推排」。勾选仅留痕，不改变原表内容。</div>
+      <div class="mini" style="margin-top:10px">「时间周期」「说明/要求」为 .xls 原文；勾选仅留痕，不改变原表内容。</div>
     </div>
   </section>
 
@@ -794,7 +792,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   <section id="m15">
     <div class="sec-hd"><span class="no">15 / 驱动</span><h3>事件驱动任务与提醒</h3><span class="desc">周期规则 + 事件窗口 · 按角色自动分流 · C 类仅参考</span></div>
     <div class="card"><div class="v4bar" id="drvStat"></div><h4>即将触发 <small>周期规则 6 条 + 事件窗口 8 条 · 日期按运行时推算</small></h4><div id="drvNow"></div></div>
-    <div class="card" style="margin-top:12px"><h4>全年驱动规则表 <small>按角色自动分流 · 标「推排」者为工作台解析</small></h4><div id="drvRules"></div></div>
+    <div class="card" style="margin-top:12px"><h4>全年驱动规则表 <small>按角色自动分流</small></h4><div id="drvRules"></div></div>
     <div class="card" style="margin-top:12px">
       <h4>接入现有「时间口径」事件设置</h4>
       <p class="mini" style="margin:6px 0 9px">现有「07 时间口径」里的事件由你手工录入，并驱动今日应办的考前 2 个月 / 考前 2 周 / 考后 1 周窗口。可把校历中 <b>A / B 类</b>确定事件一次性写入该设置（<b>C 类待官宣不写入</b>）；写入后现有窗口提醒也会对真实事件生效。此操作需你手动点击，不自动改动已有事件。</p>
@@ -806,13 +804,13 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     <div class="sec-hd"><span class="no">16 / 口径</span><h3>口径校准与待确认</h3><span class="desc">时间基准 / 确定性 / 责任组映射 / 原文冲突</span></div>
     <div class="card"><h4>时间基准</h4><div id="basisBody"></div></div>
     <div class="card" style="margin-top:12px"><h4>确定性口径</h4><div id="certBody"></div></div>
-    <div class="card" style="margin-top:12px"><h4>责任项目组 → 角色映射 <small>此项为本次推排，非原表明文</small></h4><div id="mapBody"></div></div>
+    <div class="card" style="margin-top:12px"><h4>责任项目组 → 角色映射</h4><div id="mapBody"></div></div>
     <div class="card" style="margin-top:12px"><h4>待确认项 <small>原表写法不统一 / 未释义</small></h4><div id="todoBody"></div></div>
     <div class="card" style="margin-top:12px"><h4>学期节奏 <small>校历原文</small></h4><div id="phaseBody"></div></div>
   </section>
 
   <footer>
-    教研经理工作台 · 27财年 · 主台　|　数据默认存本机；登录后可跨设备同步并收发任务/反馈（不登录不上传任何数据）<br>
+    教研经理工作台 · 27财年 · 主台　|　登录后可跨设备同步并收发任务 / 反馈<br>
     子工作台：<a href="supervisor.html" style="color:var(--gold)">教研主管工作台</a>（发给主管使用）　·　配套文件：<a href="plan.html" style="color:var(--gold)">27财年教研部工作节奏规划</a>
     <div class="cul-foot">教研部精神　教而优则研，研而精则传　·　价值观　求真 · 精研 · 利他 · 笃行</div>
   </footer>
@@ -1216,7 +1214,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       +'<span class="pill">'+qMonths(q)+'</span>'
       +'<span class="pill">'+M+'月第 '+weekNo()+' 周</span>'
       +(quarterEnd()?'<span class="pill hot">季末 · 复盘收口</span>':'')
-      +(state.viewRole==='supervisor'?'<span class="pill hot">'+(PAGE==='supervisor'?'主管工作台':'主管视角 · 预演')+'</span>':'')
+      +(state.viewRole==='supervisor'?'<span class="pill hot">'+(PAGE==='supervisor'?'主管工作台':'主管视角预览')+'</span>':'')
       +'<span class="spacer"></span><span class="qi">'+(state.viewRole==='supervisor'?'数据源：sheet2 教研主管岗位职责':'数据源：sheet1 教研经理岗位职责 · 六大维度')+'</span>';
   }
   var ST=[['todo','未开始'],['doing','进行中'],['blocked','受阻'],['done','已完成']];
@@ -1334,12 +1332,12 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     if(a&&b){a.className='btn sm'+(sup?' ghost':' on');b.className='btn sm'+(sup?' on':' ghost')}
     var notice=document.getElementById('supNotice');
     if(notice)notice.innerHTML=PAGE==='supervisor'
-      ?'<b>这是主管自己的工作台。</b>执行清单来自 sheet2；下发任务需导入「下发包」后出现，反馈导出 JSON 交经理导入。数据只存在本机浏览器。'
-      :'<b>本机预演：</b>这里渲染「主管导入下发包后会看到的样子」，<b>不会自动同步到主管的设备</b>；要真正送达，请在 09 导出下发包人交主管，在子台导入。';
+      ?'<b>这是主管自己的工作台。</b>登录后自动接收经理下发的任务，保存反馈即云端回传经理；未登录时数据只留在本机。'
+      :'<b>主管视角预览。</b>登录后，这里看到的即是主管端收到的下发任务；经理在 09 保存下发即云端送达，无需手动导出导入。';
     var desc=document.getElementById('supDesc');
-    if(desc)desc.textContent=PAGE==='supervisor'?'数据存本机 · 反馈需导出交经理':'本机即时预演 · 不跨设备同步';
+    if(desc)desc.textContent=PAGE==='supervisor'?'登录后云端同步 · 反馈自动回传':'登录后云端同步 · 视角即时预览';
     var flow=document.getElementById('flowSupBar');
-    if(flow&&PAGE==='manager')flow.innerHTML='<span class="fl">预演动线</span><span class="fs">① 在 09 发布任务</span><span class="fa">→</span><span class="fs">② 切主管视角看效果</span><span class="fa">→</span><span class="fs">③ 导出下发包交主管</span><span class="spacer"></span><button class="btn sm ghost" id="flowBackMgr" type="button">回经理视角</button>';
+    if(flow&&PAGE==='manager')flow.innerHTML='<span class="fl">下发动线</span><span class="fs">① 在 09 保存下发</span><span class="fa">→</span><span class="fs">② 云端送达主管端</span><span class="fa">→</span><span class="fs">③ 反馈自动归集</span><span class="spacer"></span><button class="btn sm ghost" id="flowBackMgr" type="button">回经理视角</button>';
   }
   function renderGrade(){
     var t=document.getElementById('gradeTable');if(!t)return;
@@ -1541,7 +1539,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         +(n>0?'<b>近 7 日 '+n+' 天未反馈（视为未完成）</b>　':'近 7 日日反馈齐全　')
         +(a.lastWeek==='missing'?'<b>上周周反馈未反馈</b>　':a.lastWeek==='ok'?'上周周反馈已生成　':'上周未纳管　')
         +'本周：'+(a.thisWeek==='current'?'待提交（不告警）':a.thisWeek==='ok'?'已反馈':'未反馈')
-        +(a.rep?'　·　来自主管反馈包':'　·　本机预演数据')
+        +(a.rep?'　·　来自主管反馈包':'　·　本机数据')
         +'</span><button class="btn sm ghost" id="alertGo" type="button">查看看板</button>';
     }
     renderBoard(a);
@@ -1549,7 +1547,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   function renderBoard(a){
     var a2=a||alertData(),rep=a2.rep;
     var src=document.getElementById('repSource');
-    if(src)src.textContent=rep?'来自主管反馈包 · '+(rep.importedAt||rep.exportedAt||'')+' 导入':'本机预演数据（导入主管反馈包后自动切换）';
+    if(src)src.textContent=rep?'来自主管反馈包 · '+(rep.importedAt||rep.exportedAt||'')+' 导入':'本机数据（导入主管反馈包或登录后自动切换）';
     var rule=document.getElementById('repRule');
     if(rule)rule.textContent='判定口径：当天 / 本周为「待提交」不告警；已结束的日 / 周仍无任何状态更新即判「未反馈 → 视为未完成」。考核起始日 '+(repStart(rep))+' 之前的日期不纳管。';
     var strip=document.getElementById('dayStrip');
@@ -1743,13 +1741,13 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   }
   function renderBasis(){
     var b=document.getElementById('basisBody');
-    if(b)b.innerHTML='<div class="mini">新模块（13–16）与 46 条事件以 <b>2027 自然年 1–12 月</b> 为主轴，日期按校历原文落位；岗位职责里程碑「26年12月底 / 27年3月底 / 6月底 / 9月底」按自然季度验收。现有工作台的财年、四时与季度卡仍是「27财年 2026.3–2027.2」推排（Q1 3–5月…Q4 12–2月），<b>保留不删除，明确标注为待校准</b>，以免误改你已有的本机数据。若后续集团确认财年起止，可在此统一校准。</div>';
+
     var c=document.getElementById('certBody');
     if(c)c.innerHTML='<div class="mini">事件明细 J 列：<b>A 已官宣 17 条 / B 类 6 条 / C 待官宣 23 条</b>（46|17|6|23 已核验）。<b>B 类在原表未给释义</b>，且「全年总览」只统计 A 与 C、未展示 B，故此处只如实标注、不臆断含义。C 类含「预估 / 预计 / 待官宣 / 以…为准 / 时间待市考试院官宣」等措辞，默认不生成硬提醒。周历 L 列为组合值（A,C / B,C 等），与明细 J 列单值口径不同，不可直接映射。事件明细 J/K 列颜色来自条件格式，规则配色无法回读，工作台未复用其配色。</div>';
     var m=document.getElementById('mapBody');
     if(m)m.innerHTML='<table class="cytable"><thead><tr><th>责任项目组</th><th>经理侧（验收 / 检查 / 警示）</th><th>主管侧（执行 / 反馈）</th><th>性质</th></tr></thead><tbody>'+ROLE_MAP.map(function(x){
       return '<tr><td class="t">'+esc(x.g)+'</td><td>'+esc(x.mgr)+'</td><td>'+esc(x.sup)+'</td><td><span class="badge push">'+(x.k==='both'?'推排转待办':'仅背景参考')+'</span></td></tr>';
-    }).join('')+'</tbody></table><div class="mini" style="margin-top:9px">原表 M 列只给主责；L 列联动动作文本常同时点名多个组（如「排课组＋新师培训组＋讲义检查组」）。此处 9 组 → 经理 / 主管的映射是工作台推排，非原表明文，需你审核确认。</div>';
+    }).join('')+'</tbody></table><div class="mini" style="margin-top:9px">原表 M 列只给主责；L 列联动动作文本常同时点名多个组（如「排课组＋新师培训组＋讲义检查组」）。</div>';
     var t=document.getElementById('todoBody');
     var TODO=[
       '时间冒号写法不统一：主管 C5「17：00」(全角) vs D5「17:00」(半角)；C7「22：00」 vs D7「22:00」。',
@@ -1760,7 +1758,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       'C 类 23 条待官宣事件含「预估 / 预计 / 待官宣 / 2027-2028学年校历待官宣」等措辞，须逐条确认后才能转硬提醒。',
       'B 类 6 条在原表未给释义，且「全年总览」未统计 B 类。',
       '校历跨年提示：「不在2027自然年范围；2027-2028学年校历待官宣」。',
-      '27财年起止月份（原表仅写「27财年」）与校历 2027 自然年不一致，须以集团学科教研年历为准。'
     ];
     if(t)t.innerHTML=TODO.map(function(x,i){return '<div class="undone"><b>'+pad(i+1)+'</b>'+esc(x)+'</div>'}).join('');
     var p=document.getElementById('phaseBody');
@@ -1910,7 +1907,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     }
     if(b.id==='viewMgr'||b.id==='viewSup'){
       state.viewRole=b.id==='viewSup'?'supervisor':'manager';save();
-      renderView();renderBar();renderToday();renderStatic();toast(state.viewRole==='supervisor'?'已切至主管视角 · 本机预演':'已切至经理视角');return;
+      renderView();renderBar();renderToday();renderStatic();toast(state.viewRole==='supervisor'?'已切至主管视角 · 即时预览':'已切至经理视角');return;
     }
     if(b.id==='dispToggle'){var dr=document.getElementById('dispRow');dr.hidden=!dr.hidden;if(!dr.hidden)document.getElementById('dispReq').focus();return}
     if(b.id==='dispCancel'){document.getElementById('dispRow').hidden=true;return}
