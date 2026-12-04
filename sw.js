@@ -1,5 +1,5 @@
 /* 教研工作台 Service Worker：离线缓存 + 可安装 */
-const CACHE = 'jy-workbench-v1';
+const CACHE = 'jy-workbench-v2';
 const SHELL = [
   './',
   './index.html',
