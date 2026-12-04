@@ -499,10 +499,10 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       <div class="cul-spirit">教而优则研，研而精则传</div>
       <div class="cul-slogan">研以立标，教以传道；精诚所至，金石为开</div>
       <div class="cul-chain">
-        <div class="cul-v" style="--c:var(--gold)"><div class="n">求真</div><div class="s">Truth</div><div class="t">以事实为据，不粉饰、不回避</div></div>
-        <div class="cul-v" style="--c:var(--ochre)"><div class="n">精研</div><div class="s">Craft</div><div class="t">把问题研到可改进的那一步</div></div>
-        <div class="cul-v" style="--c:var(--qing)"><div class="n">利他</div><div class="s">Altruism</div><div class="t">让一线更好用，让同伴少走弯路</div></div>
-        <div class="cul-v" style="--c:var(--xuan)"><div class="n">笃行</div><div class="s">Practice</div><div class="t">落到动作，留痕复盘</div></div>
+        <div class="cul-v" style="--c:var(--gold)"><div class="n">求真</div></div>
+        <div class="cul-v" style="--c:var(--ochre)"><div class="n">精研</div></div>
+        <div class="cul-v" style="--c:var(--qing)"><div class="n">利他</div></div>
+        <div class="cul-v" style="--c:var(--xuan)"><div class="n">笃行</div></div>
       </div>
     </div>
     <div class="crumb">季度定目标 <span>→</span> 月度定节点 <span>→</span> 周度定重点 <span>→</span> 每天做留痕</div>
@@ -542,7 +542,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
           <button class="btn sm solid" id="addSave" type="button">添加</button>
           <button class="btn sm ghost" id="addCancel" type="button">取消</button>
         </div>
-        <div class="aside-note">执行不留痕，复盘就没有依据；今天填下的每一条状态，是季度复盘时唯一可信的证据。</div>
       </div>
       <details class="card" id="metricsFold">
         <summary class="fsummary">验收锚点 <small>sheet1 · 5 分档</small> · 点击展开<span class="caret">▸</span></summary>
@@ -563,12 +562,10 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       <div class="card">
         <h4>近 7 日完成情况 <small id="weekSummary"></small></h4>
         <div class="weekbars" id="weekbars"></div>
-        <div style="font-size:10.5px;color:var(--text-3);line-height:1.7">每日清单首次生成时会落一份快照；完成率 = 当日已完成 / 当日任务总数。新装第一天只有今天有数据，之后逐日累积。</div>
       </div>
       <div class="card">
         <h4>周报文本 <span class="acts"><button class="btn sm" id="genReport" type="button">生成</button><button class="btn sm ghost" id="copyReport" type="button">复制</button><button class="btn sm ghost" id="dlReport" type="button">下载 .txt</button></span></h4>
         <textarea id="reportBox" rows="11" placeholder="点「生成」按近 7 日记录产出周报文本，可复制或下载。"></textarea>
-        <div class="aside-note">完成率是结果，不是原因。真正值得复盘的，是那些反复顺延的事项。</div>
       </div>
     </div>
   </section>
@@ -682,7 +679,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
           <button class="btn sm ghost" id="dispCancel" type="button">取消</button>
         </div>
         <div id="dispList"></div>
-        <div class="aside-note">下发不是把活派出去，是把「依据、时点、标准」一起交出去；缺任何一项，主管端就只能靠猜。</div>
       </div>
       <div class="card">
         <h4>3 / 4 / 5 分档对照 <small>sheet1 原文摘录</small></h4>
@@ -762,7 +758,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m13">
-    <div class="sec-hd"><span class="no">13 / 台账</span><h3>岗位职责周期台账</h3><span class="desc">2027 自然年 · 原表原文时点 · 按角色自动分流</span></div>
+    <div class="sec-hd"><span class="no">13 / 台账</span><h3>岗位职责周期台账</h3></div>
     <div class="card">
       <div class="v4bar" id="cyStat"></div>
       <div class="filterbar">
@@ -770,7 +766,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         <input id="cyText" placeholder="搜索职责项 / 说明 / 时间周期"><button class="btn sm ghost" id="cyReset" type="button">重置</button>
       </div>
       <div id="cyList"></div>
-      <div class="mini" style="margin-top:10px">「时间周期」「说明/要求」为 .xls 原文；勾选仅留痕，不改变原表内容。</div>
     </div>
   </section>
 
@@ -790,9 +785,9 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m15">
-    <div class="sec-hd"><span class="no">15 / 驱动</span><h3>事件驱动任务与提醒</h3><span class="desc">周期规则 + 事件窗口 · 按角色自动分流 · C 类仅参考</span></div>
-    <div class="card"><div class="v4bar" id="drvStat"></div><h4>即将触发 <small>周期规则 6 条 + 事件窗口 8 条 · 日期按运行时推算</small></h4><div id="drvNow"></div></div>
-    <div class="card" style="margin-top:12px"><h4>全年驱动规则表 <small>按角色自动分流</small></h4><div id="drvRules"></div></div>
+    <div class="sec-hd"><span class="no">15 / 驱动</span><h3>事件驱动任务与提醒</h3></div>
+    <div class="card"><div class="v4bar" id="drvStat"></div><h4>即将触发</h4><div id="drvNow"></div></div>
+    <div class="card" style="margin-top:12px"><h4>全年驱动规则表</h4><div id="drvRules"></div></div>
     <div class="card" style="margin-top:12px">
       <h4>接入现有「时间口径」事件设置</h4>
       <p class="mini" style="margin:6px 0 9px">现有「07 时间口径」里的事件由你手工录入，并驱动今日应办的考前 2 个月 / 考前 2 周 / 考后 1 周窗口。可把校历中 <b>A / B 类</b>确定事件一次性写入该设置（<b>C 类待官宣不写入</b>）；写入后现有窗口提醒也会对真实事件生效。此操作需你手动点击，不自动改动已有事件。</p>
@@ -810,8 +805,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <footer>
-    教研经理工作台 · 27财年 · 主台　|　登录后可跨设备同步并收发任务 / 反馈<br>
-    子工作台：<a href="supervisor.html" style="color:var(--gold)">教研主管工作台</a>（发给主管使用）　·　配套文件：<a href="plan.html" style="color:var(--gold)">27财年教研部工作节奏规划</a>
     <div class="cul-foot">教研部精神　教而优则研，研而精则传　·　价值观　求真 · 精研 · 利他 · 笃行</div>
   </footer>
 </main>
@@ -1215,7 +1208,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       +'<span class="pill">'+M+'月第 '+weekNo()+' 周</span>'
       +(quarterEnd()?'<span class="pill hot">季末 · 复盘收口</span>':'')
       +(state.viewRole==='supervisor'?'<span class="pill hot">'+(PAGE==='supervisor'?'主管工作台':'主管视角预览')+'</span>':'')
-      +'<span class="spacer"></span><span class="qi">'+(state.viewRole==='supervisor'?'数据源：sheet2 教研主管岗位职责':'数据源：sheet1 教研经理岗位职责 · 六大维度')+'</span>';
+      +'<span class="spacer"></span>';
   }
   var ST=[['todo','未开始'],['doing','进行中'],['blocked','受阻'],['done','已完成']];
   function renderToday(){
@@ -1253,7 +1246,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     document.getElementById('modeAuto').className='btn sm'+(auto?'':' ghost');
     document.getElementById('metricHint').textContent=auto
       ?'自动模式：按近 30 天清单快照中该维度「已完成 / 总数」计算，反映过程活跃度，不等于财年目标达成度；手动录入值已保留，切回即可继续用。'
-      :'手动模式：拖动滑块按实际完成度记录，默认 0（未编造数据）。切到「由勾选统计」可看过程完成率。';
+      :'';
     document.getElementById('metrics').innerHTML=METRICS.map(function(m){
       var v=auto?autoPct(m.id):(state.metrics[m.id]||0);
       return '<div class="metric"><div class="top"><span class="nm">'+m.n+'</span><span class="vl">'+v+'%</span></div>'
@@ -1549,7 +1542,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     var src=document.getElementById('repSource');
     if(src)src.textContent=rep?'来自主管反馈包 · '+(rep.importedAt||rep.exportedAt||'')+' 导入':'本机数据（导入主管反馈包或登录后自动切换）';
     var rule=document.getElementById('repRule');
-    if(rule)rule.textContent='判定口径：当天 / 本周为「待提交」不告警；已结束的日 / 周仍无任何状态更新即判「未反馈 → 视为未完成」。考核起始日 '+(repStart(rep))+' 之前的日期不纳管。';
     var strip=document.getElementById('dayStrip');
     if(strip)strip.innerHTML=lastNDays(7).map(function(dk){
       var st=dayStatus(dk,rep),r=dayReport(dk,rep);
@@ -1658,7 +1650,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     var stat=document.getElementById('calStat');
     if(stat)stat.innerHTML='<span>校历事件</span><b>46</b><span>A 已官宣</span><b>'+nA+'</b><span>B 类</span><b>'+nB+'</b><span>C 待官宣</span><b class="warn">'+nC+'</b><span>高重要级</span><b>'+hi+'</b><span>当前显示</span><b>'+list.length+'</b><span style="flex:1"></span><span class="mini">'+(calViewMode==='month'?'按月视图':'按自然周视图（推算，非周历原文）')+'</span>';
     var rule=document.getElementById('calRule');
-    if(rule)rule.innerHTML='判定口径：C 类含「预估 / 预计 / 待官宣 / 以…为准」等措辞，默认带「待官宣」标记且<b>不生成硬提醒</b>；可在下方逐条「确认官宣」或「改期」。周历 L 列是组合值（A,C 等），事件明细 J 列是单值 A/B/C，两者不直接映射。B 类 6 条在原表「全年总览」里未被统计，表内也未给出 B 的释义，此处如实标注。';
     var host=document.getElementById('calList');if(!host)return;
     function card(e){
       var c=evCert(e),st=evState(e.no),d=evDate(e);
@@ -1728,7 +1719,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     var evt=future.filter(function(r){return r.src==='event'}).sort(srt).slice(0,8);
     var soon=cyc.concat(evt).sort(srt);
     var stat=document.getElementById('drvStat');
-    if(stat)stat.innerHTML='<span>当前角色</span><b>'+(role==='manager'?'教研经理':'教研主管')+'</b><span>驱动规则</span><b>'+rows.length+'</b><span>即将触发</span><b class="'+(soon.length?'warn':'')+'">'+soon.length+'</b><span style="flex:1"></span><span class="mini">日期按运行时推算 · C 类待官宣仅参考</span>';
+    if(stat)stat.innerHTML='<span>当前角色</span><b>'+(role==='manager'?'教研经理':'教研主管')+'</b><span>驱动规则</span><b>'+rows.length+'</b><span>即将触发</span><b class="'+(soon.length?'warn':'')+'">'+soon.length+'</b><span style="flex:1"></span>';
     var now=document.getElementById('drvNow');
     if(now)now.innerHTML=soon.map(function(r){
       var n=Math.round((new Date(r.due+'T00:00:00').getTime()-base)/86400000);
