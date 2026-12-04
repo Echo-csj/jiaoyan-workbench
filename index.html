@@ -510,7 +510,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </div>
 
   <section id="m1" class="mgr-only">
-    <div class="sec-hd"><span class="no">01 / 今日</span><h3>今日指挥台</h3><span class="desc">状态 / 备注 / 顺延 / 新增 · 数据存本机</span></div>
+    <div class="sec-hd"><span class="no">01 / 今日</span><h3>今日指挥台</h3></div>
     <div class="alertbar mgr-only" id="alertBar"></div>
     <div class="focus mgr-only">
       <div class="fh"><b>今天先做这三件</b><span id="focusMgrHint"></span></div>
@@ -557,7 +557,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m2" class="mgr-only">
-    <div class="sec-hd"><span class="no">02 / 近 7 日</span><h3>过程回看与周报</h3><span class="desc">完成率按当日清单快照统计</span></div>
+    <div class="sec-hd"><span class="no">02 / 近 7 日</span><h3>过程回看与周报</h3></div>
     <div class="grid2">
       <div class="card">
         <h4>近 7 日完成情况 <small id="weekSummary"></small></h4>
@@ -576,14 +576,14 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </div>
 
   <section id="m3" class="mgr-only refsec">
-    <div class="sec-hd"><span class="no">03 / 周度</span><h3>周度五日</h3><span class="desc">暗红高亮为原表硬时点</span></div>
+    <div class="sec-hd"><span class="no">03 / 周度</span><h3>周度五日</h3></div>
     <div class="days" id="days"></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>周一至周五 · 当日重点表</summary><div class="inner"><table id="dayFocusTable"></table></div></details>
   </section>
 
   <section id="m4" class="mgr-only refsec">
-    <div class="sec-hd"><span class="no">04 / 月度</span><h3>月度节点</h3><span class="desc">精确时点均为原表原文</span></div>
+    <div class="sec-hd"><span class="no">04 / 月度</span><h3>月度节点</h3></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>月内时间轴 · 展开查看</summary><div class="inner"><table id="monthTable"></table></div></details>
     <div class="note" style="margin-top:12px">
@@ -592,14 +592,14 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m5" class="mgr-only refsec">
-    <div class="sec-hd"><span class="no">05 / 季度</span><h3>季度目标与里程碑</h3><span class="desc">季末复盘、成果留存、下季调整</span></div>
+    <div class="sec-hd"><span class="no">05 / 季度</span><h3>季度目标与里程碑</h3></div>
     <div class="seasons" id="seasons"></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>每季度必做 · 展开查看</summary><div class="inner"><table id="quarterTable"></table></div></details>
   </section>
 
   <section id="m6" class="mgr-only refsec">
-    <div class="sec-hd"><span class="no">06 / 每日</span><h3>每日日课</h3><span class="desc">与今日指挥台状态联动</span></div>
+    <div class="sec-hd"><span class="no">06 / 每日</span><h3>每日日课</h3></div>
     <div class="card"><h4>每日必做 <small>不分星期 · 天天执行</small></h4><div class="daily" id="dailyTasks"></div></div>
     <div class="foldbar"><button class="btn sm ghost" data-fold="all" type="button">展开 / 收起全部表格</button></div>
     <details><summary>日内节奏建议 · 展开查看</summary><div class="inner"><table id="daytimeTable"></table></div></details>
@@ -609,17 +609,17 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m7" class="mgr-only refsec">
-    <div class="sec-hd"><span class="no">07 / 设置</span><h3>时间口径校准</h3><span class="desc">改完立即重算今日应办 · 存本机</span></div>
+    <div class="sec-hd"><span class="no">07 / 设置</span><h3>时间口径校准</h3></div>
     <div class="grid2">
       <div class="card">
         <h4>财年与季度</h4>
-        <div class="field"><label>财年起始月（默认 3 月，即 2026.3–2027.2 为 27 财年）</label><select id="setFyStart"></select><span class="hint">季度按起始月起每 3 个月一季：Q1 / Q2 / Q3 / Q4。月内周次按自然周推算。</span></div>
+        <div class="field"><label>财年起始月（默认 3 月，即 2026.3–2027.2 为 27 财年）</label><select id="setFyStart"></select></div>
         <div class="field"><label>验收锚点进度来源</label><select id="setMode"><option value="manual">手动录入</option><option value="auto">由勾选统计（近 30 天该维度任务完成率）</option></select></div>
         <button class="btn solid" id="setSave" type="button">保存并重算</button>
       </div>
       <div class="card">
         <h4>考试 / 教学事件日期</h4>
-        <div class="field"><span class="hint">添加后，今日清单会按「考前 2 个月出卷 / 考前 2 周定稿封存 / 考后 1 周批阅反馈 / 考后 1–2 周试卷收集上传」自动生成提醒。默认留空，不臆造日期。</span></div>
+        <div class="field"></div>
         <div class="addrow" style="margin-top:0">
           <input type="text" id="evName" placeholder="名称，如：期中 / 专业考" style="flex:1;min-width:110px">
           <input type="date" id="evDate">
@@ -637,8 +637,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   <section id="m8" class="mgr-only refsec">
     <div class="sec-hd"><span class="no">08 / 口径</span><h3>数据来源与待确认</h3></div>
     <div class="note">
-      <b>使用说明：</b>打开先看今日指挥台，逐条更新状态与备注；未完成的自定义任务会自动顺延并标注天数。验收锚点可切到「由勾选统计」。时间口径、考试日期在 07 设置里按实际校准。<br>
-      <b>数据来源：</b>《教研部岗位职责.xls》sheet1「教研经理岗位职责」（6 维度 / 3·4·5 分档）与 sheet2「教研主管岗位职责」（24 项工作内容 / 时间节点）。原文件未做任何修改。
       <ul class="chk">
         <li><b>「周一中午17:00前」原文冲突</b>：需确认 12:00 还是 17:00。</li>
         <li><b>大考 / 专业考绝对日期</b>：原表只给相对时点，需在 07 自行录入校区「教学事件」日期。</li>
@@ -656,7 +654,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m9" class="mgr-only">
-    <div class="sec-hd"><span class="no">09 / 管理</span><h3>管理逻辑与任务下发</h3><span class="desc">下发依据 → 检查点 → 验收标准 → 反馈闭环</span></div>
+    <div class="sec-hd"><span class="no">09 / 管理</span><h3>管理逻辑与任务下发</h3></div>
     <details class="logicfold">
       <summary>管理逻辑：下发依据 → 检查点 → 验收标准 → 反馈闭环<span class="caret">▸</span></summary>
       <div class="logic">
@@ -690,11 +688,10 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m10" class="mgr-only">
-    <div class="sec-hd"><span class="no">10 / 反馈</span><h3>主管反馈汇总与复核</h3><span class="desc">导入主管反馈包后按任务归集</span></div>
+    <div class="sec-hd"><span class="no">10 / 反馈</span><h3>主管反馈汇总与复核</h3></div>
     <div class="card">
       <h4>反馈汇总 <span class="acts"><label class="btn sm ghost" style="text-align:center;cursor:pointer">↑ 导入主管反馈<input type="file" id="fbImport" accept=".json,application/json" hidden></label></span></h4>
       <div id="fbList"></div>
-      <div class="aside-note">登录后，下发任务与反馈走云端：经理保存下发后主管端自动收到，主管保存反馈后经理端自动归集；未登录时仍可导出 / 导入 JSON 离线交接。</div>
     </div>
   </section>
 
@@ -735,13 +732,12 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       <div class="card" style="margin-top:12px"><h4>周度五日 <small>暗红为原表硬时点</small></h4><div class="days" id="supDays"></div></div>
     <details style="margin-top:14px"><summary>月度节点 · 展开查看</summary><div class="inner"><table id="supMonth"></table></div></details>
       <div class="note" style="margin-top:12px">
-        <span class="serif">内容归位</span>　本区任务来自 sheet2「教研主管岗位职责」：周一 17:00 教研反馈、首周周二 22:00 计划审核、次周周二二次反馈、全月 ≥2 次听课、季度覆盖全部校区讲义检查等，均为原表时点。经理侧清单来自 sheet1 六大维度与 3·4·5 分档。
       </div>
     </details>
   </section>
 
   <section id="m12" class="mgr-only">
-    <div class="sec-hd"><span class="no">12 / 反馈</span><h3>日 / 周反馈看板</h3><span class="desc">未反馈视为未完成 · 自然周（周一至周日）</span></div>
+    <div class="sec-hd"><span class="no">12 / 反馈</span><h3>日 / 周反馈看板</h3></div>
     <div class="card">
       <h4>近 7 日反馈 <small id="repSource"></small></h4>
       <div class="daystrip" id="dayStrip"></div>
@@ -770,7 +766,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
   </section>
 
   <section id="m14">
-    <div class="sec-hd"><span class="no">14 / 日历</span><h3>2027 教学事件日历</h3><span class="desc">46 条事件 · A 已官宣 / B / C 待官宣 · 月 / 周视图</span></div>
+    <div class="sec-hd"><span class="no">14 / 日历</span><h3>2027 教学事件日历</h3></div>
     <div class="card">
       <div class="v4bar" id="calStat"></div>
       <div class="filterbar">
@@ -790,13 +786,12 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     <div class="card" style="margin-top:12px"><h4>全年驱动规则表</h4><div id="drvRules"></div></div>
     <div class="card" style="margin-top:12px">
       <h4>接入现有「时间口径」事件设置</h4>
-      <p class="mini" style="margin:6px 0 9px">现有「07 时间口径」里的事件由你手工录入，并驱动今日应办的考前 2 个月 / 考前 2 周 / 考后 1 周窗口。可把校历中 <b>A / B 类</b>确定事件一次性写入该设置（<b>C 类待官宣不写入</b>）；写入后现有窗口提醒也会对真实事件生效。此操作需你手动点击，不自动改动已有事件。</p>
       <button class="btn sm" id="syncEvents" type="button">同步 A / B 类事件到现有设置</button>
     </div>
   </section>
 
   <section id="m16">
-    <div class="sec-hd"><span class="no">16 / 口径</span><h3>口径校准与待确认</h3><span class="desc">时间基准 / 确定性 / 责任组映射 / 原文冲突</span></div>
+    <div class="sec-hd"><span class="no">16 / 口径</span><h3>口径校准与待确认</h3></div>
     <div class="card"><h4>时间基准</h4><div id="basisBody"></div></div>
     <div class="card" style="margin-top:12px"><h4>确定性口径</h4><div id="certBody"></div></div>
     <div class="card" style="margin-top:12px"><h4>责任项目组 → 角色映射</h4><div id="mapBody"></div></div>
@@ -1245,7 +1240,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     document.getElementById('modeManual').className='btn sm'+(auto?' ghost':'');
     document.getElementById('modeAuto').className='btn sm'+(auto?'':' ghost');
     document.getElementById('metricHint').textContent=auto
-      ?'自动模式：按近 30 天清单快照中该维度「已完成 / 总数」计算，反映过程活跃度，不等于财年目标达成度；手动录入值已保留，切回即可继续用。'
+      ?''
       :'';
     document.getElementById('metrics').innerHTML=METRICS.map(function(m){
       var v=auto?autoPct(m.id):(state.metrics[m.id]||0);
@@ -1281,7 +1276,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       done.forEach(function(x){lines.push('  ✓ '+x)});
       undone.forEach(function(x){lines.push('  ○ '+x)});
     });
-    lines.push('','说明：由本机教研管理工作台生成，含推排事项，请按实际复核。');
     return lines.join('\n');
   }
   function renderDaily(){
@@ -1580,7 +1574,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         +'<span>今日：'+(td.activity>0?'<b>已自动反馈（'+td.activity+' 次状态更新，完成 '+td.pct+'%）</b>':'<b class="warn">尚无状态更新</b>')+'</span>'
         +'<span>近 7 日缺反馈 <b class="'+(a2.miss.length?'warn':'')+'">'+a2.miss.length+'</b> 天</span>'
         +'<span>本周：'+(a2.thisWeek==='current'?'待提交':'已反馈')+'（'+tw.reportedDays+'/7 天有更新）</span>'
-        +'<span style="flex:1"></span><span style="font-size:10px;color:var(--text-3)">按状态更新自动判定，无需手动提交</span>';
+        +'<span style="flex:1"></span>';
     }
     var det=document.getElementById('supRepDetail');
     if(det)det.innerHTML=lastNDays(7).map(function(dk){
@@ -1622,7 +1616,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     var rows=all.filter(function(c){return (!fd||c.dim===fd)&&(!fk||c.drv.kind===fk)&&(!ft||(c.item+c.req+c.period).indexOf(ft)>=0)});
     var done=all.filter(function(c){return cyState(role,c.row).done}).length;
     var stat=document.getElementById('cyStat');
-    if(stat)stat.innerHTML='<span>当前角色</span><b>'+(role==='manager'?'教研经理':'教研主管')+'</b><span>原表条目</span><b>'+all.length+'</b><span>已勾选留痕</span><b>'+done+'</b><span>筛选结果</span><b>'+rows.length+'</b><span style="flex:1"></span><span class="mini">时点均为 .xls 原文；2027 自然年基准</span>';
+    if(stat)stat.innerHTML='<span>当前角色</span><b>'+(role==='manager'?'教研经理':'教研主管')+'</b><span>原表条目</span><b>'+all.length+'</b><span>已勾选留痕</span><b>'+done+'</b><span>筛选结果</span><b>'+rows.length+'</b><span style="flex:1"></span>';
     var host=document.getElementById('cyList');if(!host)return;
     var groups={};rows.forEach(function(c){(groups[c.dim]=groups[c.dim]||[]).push(c)});
     var html=Object.keys(groups).map(function(d){
@@ -1648,7 +1642,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         &&(!ft||(e.name+e.action+e.source+e.note+e.owner).indexOf(ft)>=0);
     });
     var stat=document.getElementById('calStat');
-    if(stat)stat.innerHTML='<span>校历事件</span><b>46</b><span>A 已官宣</span><b>'+nA+'</b><span>B 类</span><b>'+nB+'</b><span>C 待官宣</span><b class="warn">'+nC+'</b><span>高重要级</span><b>'+hi+'</b><span>当前显示</span><b>'+list.length+'</b><span style="flex:1"></span><span class="mini">'+(calViewMode==='month'?'按月视图':'按自然周视图（推算，非周历原文）')+'</span>';
+    if(stat)stat.innerHTML='<span>校历事件</span><b>46</b><span>A 已官宣</span><b>'+nA+'</b><span>B 类</span><b>'+nB+'</b><span>C 待官宣</span><b class="warn">'+nC+'</b><span>高重要级</span><b>'+hi+'</b><span>当前显示</span><b>'+list.length+'</b><span style="flex:1"></span>';
     var rule=document.getElementById('calRule');
     var host=document.getElementById('calList');if(!host)return;
     function card(e){
@@ -1734,11 +1728,10 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     var b=document.getElementById('basisBody');
 
     var c=document.getElementById('certBody');
-    if(c)c.innerHTML='<div class="mini">事件明细 J 列：<b>A 已官宣 17 条 / B 类 6 条 / C 待官宣 23 条</b>（46|17|6|23 已核验）。<b>B 类在原表未给释义</b>，且「全年总览」只统计 A 与 C、未展示 B，故此处只如实标注、不臆断含义。C 类含「预估 / 预计 / 待官宣 / 以…为准 / 时间待市考试院官宣」等措辞，默认不生成硬提醒。周历 L 列为组合值（A,C / B,C 等），与明细 J 列单值口径不同，不可直接映射。事件明细 J/K 列颜色来自条件格式，规则配色无法回读，工作台未复用其配色。</div>';
     var m=document.getElementById('mapBody');
     if(m)m.innerHTML='<table class="cytable"><thead><tr><th>责任项目组</th><th>经理侧（验收 / 检查 / 警示）</th><th>主管侧（执行 / 反馈）</th><th>性质</th></tr></thead><tbody>'+ROLE_MAP.map(function(x){
       return '<tr><td class="t">'+esc(x.g)+'</td><td>'+esc(x.mgr)+'</td><td>'+esc(x.sup)+'</td><td><span class="badge push">'+(x.k==='both'?'推排转待办':'仅背景参考')+'</span></td></tr>';
-    }).join('')+'</tbody></table><div class="mini" style="margin-top:9px">原表 M 列只给主责；L 列联动动作文本常同时点名多个组（如「排课组＋新师培训组＋讲义检查组」）。</div>';
+    }).join('')+'</tbody></table>';
     var t=document.getElementById('todoBody');
     var TODO=[
       '时间冒号写法不统一：主管 C5「17：00」(全角) vs D5「17:00」(半角)；C7「22：00」 vs D7「22:00」。',
