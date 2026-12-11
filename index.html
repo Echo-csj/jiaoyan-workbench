@@ -490,7 +490,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     <div class="gate-msg" id="gateMsg"></div>
     <button class="gate-forgot" id="gateForgot" type="button">忘记密码？发送重置邮件</button>
     <div class="gate-note">账号由管理员统一开通；如需新增账号，请联系管理员。</div>
-    <button class="gate-local" id="gateLocal" type="button">本机体验 · 暂不登录（数据仅存本机）›</button>
   </div>
 </div>
 <div class="app">
@@ -1014,7 +1013,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     if(_sbCh){try{_sbCh.unsubscribe();}catch(e){};try{if(_sb&&_sb.removeChannel)_sb.removeChannel(_sbCh);}catch(e){};_sbCh=null;}
     if(_sbTimer){clearTimeout(_sbTimer);_sbTimer=null;}
     if(_sb){try{await _sb.auth.signOut({scope:'local'});}catch(e){}}
-    _sbClearToken();_sbSess=null;_sbRender();toast('已退出云端（本机数据保留）');
+    _sbClearToken();try{localStorage.removeItem('jy_gate_local_'+KEY);}catch(e){};_sbSess=null;_sbRender();toast('已退出，请重新登录');
   }
   function _sbRender(){
     var f=document.querySelector('.foot');if(!f)return;
@@ -1026,7 +1025,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         +'<input class="jyc-in" id="jyc-email" type="email" placeholder="邮箱" autocomplete="username">'
         +'<input class="jyc-in" id="jyc-pass" type="password" placeholder="密码" autocomplete="current-password">'
         +'<div class="jyc-row"><button class="btn sm solid" id="jyc-login" type="button">登录</button></div>'
-        +'<div class="jyc-tip">'+(CLOUD_ROLE==='manager'?'登录后可跨设备同步，并向主管云端下发 / 收反馈。':'登录后可跨设备同步，并收经理下发 / 云端回传反馈。')+'不登录则完全本地、不上传。</div>';
+        +'<div class="jyc-tip">'+(CLOUD_ROLE==='manager'?'登录后可跨设备同步，并向主管云端下发 / 收反馈。':'登录后可跨设备同步，并收经理下发 / 云端回传反馈。')+'</div>';
       document.getElementById('jyc-login').onclick=function(){var e=document.getElementById('jyc-email').value.trim(),p=document.getElementById('jyc-pass').value;if(e&&p)_sbSignIn(e,p);};
       return;
     }
@@ -2024,17 +2023,13 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     var gate=document.getElementById('gate');
     var bar=document.getElementById('statebar');
     if(!gate)return;
-    var logged=!!_sbSess, local=_gateMode();
-    gate.hidden = !!(logged||local);           // 已登录 或 已选本机体验 → 关闭门禁
+    var logged=!!_sbSess;
+    gate.hidden = !!logged;                    // 严格门禁：只有登录才可见工作台
     if(bar){
       if(logged){
         bar.hidden=false;bar.className='statebar on';
         bar.innerHTML='<span class="sb-l"><span class="sb-dot"></span>已登录 · '+(CLOUD_ROLE==='manager'?'经理端':'主管端')+' · <span class="sb-mail">'+esc(_sbEm())+'</span></span><button class="sb-cta" id="sbOut" type="button">退出登录</button>';
         var bo=document.getElementById('sbOut');if(bo)bo.onclick=function(){_sbSignOut();};
-      }else if(local){
-        bar.hidden=false;bar.className='statebar';
-        bar.innerHTML='<span class="sb-l"><span class="sb-dot"></span>本机模式 · 未登录 · 数据仅存本机</span><button class="sb-cta" id="sbLogin" type="button">登录解锁云端 ›</button>';
-        var bl=document.getElementById('sbLogin');if(bl)bl.onclick=function(){_gateSetLocal(false);_gateRefresh();};
       }else{bar.hidden=true;bar.innerHTML='';}
     }
   }
@@ -2059,7 +2054,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     }catch(e2){}
   }
   function _gateBind(){
-    var li=document.getElementById('gateLogin'),lo=document.getElementById('gateLocal'),fp=document.getElementById('gateForgot');
+    var li=document.getElementById('gateLogin'),fp=document.getElementById('gateForgot');
     if(li)li.onclick=function(){
       var e=document.getElementById('gateEmail').value.trim(),p=document.getElementById('gatePass').value;
       if(!e||!p){_gateMsg('请填写邮箱和密码');return;}
@@ -2073,7 +2068,6 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         return _sbSyncNow().then(function(){_sbSubscribe();_sbRender();if(CLOUD_ROLE==='supervisor')return _sbReadDispatch();else return _sbReadFeedback();}).then(function(){toast('已登录，云端已同步');});
       }).catch(function(err){_gateMsg('登录失败：'+_gateErr(err.message||'网络错误'));});
     };
-    if(lo)lo.onclick=function(){_gateSetLocal(true);_gateRefresh();toast('已进入本机体验模式');};
     // 门禁输入框回车 = 登录
     var pe=document.getElementById('gatePass');if(pe)pe.onkeydown=function(ev){if(ev.key==='Enter'&&li)li.click();};
     // 记住邮箱：登录/注册时保存
