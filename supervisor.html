@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="day">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="教研子台">
 <title>教研主管工作台 · 27财年 · 子台</title>
+<script>
+(function(){try{var t=localStorage.getItem('jy_theme');document.documentElement.setAttribute('data-theme',t==='night'?'night':'day');}catch(e){}})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -43,6 +46,9 @@
 .gate-msg{font-size:11.5px;color:var(--red-lit);min-height:17px;margin-top:8px;line-height:1.5}
 .gate-local{display:block;width:100%;margin-top:14px;padding-top:14px;border:none;border-top:1px solid var(--line);background:none;color:var(--text-3);font-family:var(--mono);font-size:11px;cursor:pointer;letter-spacing:.03em}
 .gate-local:hover{color:var(--gold)}
+.gate-remember{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);cursor:pointer;font-family:var(--sans)}
+.gate-remember input{width:auto;accent-color:var(--gold);cursor:pointer}
+.gate-btnbusy{opacity:.6;pointer-events:none}
 .statebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;margin-bottom:16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;background:var(--panel-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--text-2)}
 .statebar[hidden]{display:none}
 .statebar .sb-l{display:flex;align-items:center;gap:8px;min-width:0}
@@ -473,6 +479,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     <div class="gate-field">
       <input id="gateEmail" type="email" placeholder="邮箱" autocomplete="username">
       <input id="gatePass" type="password" placeholder="密码" autocomplete="current-password">
+      <label class="gate-remember"><input id="gateRemember" type="checkbox" checked> 记住邮箱</label>
     </div>
     <div class="gate-btns">
       <button class="btn solid" id="gateLogin" type="button">登录</button>
@@ -1984,7 +1991,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     }
     if(b.id==='themeBtn'){
       var dark=document.documentElement.getAttribute('data-theme')!=='day';
-      document.documentElement.setAttribute('data-theme',dark?'day':'night');toast(dark?'已切至素昼':'已切至玄夜');return;
+      var nt=dark?'day':'night';document.documentElement.setAttribute('data-theme',nt);try{localStorage.setItem('jy_theme',nt);}catch(e){}toast(dark?'已切至素昼':'已切至玄夜');return;
     }
   });
   function download(text,name,type){
@@ -2030,39 +2037,69 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     }
   }
   function _gateMsg(t){var m=document.getElementById('gateMsg');if(m)m.textContent=t||'';}
+  function _gateErr(raw){
+    var s=String(raw||'').toLowerCase();
+    if(s.indexOf('invalid login credentials')>=0) return '邮箱或密码不正确，请检查后重试';
+    if(s.indexOf('email not confirmed')>=0||s.indexOf('email_not_confirmed')>=0) return '账号尚未验证：请先到注册邮箱点确认链接，再回来登录';
+    if(s.indexOf('rate limit')>=0||s.indexOf('too many')>=0) return '操作过于频繁，请稍后再试（约 1 小时后自动恢复）';
+    if(s.indexOf('user already registered')>=0) return '该邮箱已注册，请直接点「登录」';
+    if(s.indexOf('password should be at least')>=0) return '密码至少需要 6 位';
+    if(s.indexOf('unable to validate email')>=0||s.indexOf('invalid format')>=0) return '邮箱格式不正确，请检查';
+    if(s.indexOf('failed to fetch')>=0||s.indexOf('network')>=0||s.indexOf('load failed')>=0) return '网络连接失败，请检查网络后重试';
+    return String(raw||'操作失败，请重试');
+  }
+  var _mailKey='jy_gate_mail_'+KEY;
+  function _gateLoadMail(){try{var v=localStorage.getItem(_mailKey);var el=document.getElementById('gateEmail');if(v&&el)el.value=v;}catch(e){}}
+  function _gateSaveMail(e){
+    try{
+      var cb=document.getElementById('gateRemember');
+      if(cb&&cb.checked)localStorage.setItem(_mailKey,e);else localStorage.removeItem(_mailKey);
+    }catch(e2){}
+  }
   function _gateBind(){
     var li=document.getElementById('gateLogin'),rg=document.getElementById('gateReg'),lo=document.getElementById('gateLocal');
     if(li)li.onclick=function(){
       var e=document.getElementById('gateEmail').value.trim(),p=document.getElementById('gatePass').value;
       if(!e||!p){_gateMsg('请填写邮箱和密码');return;}
+      _gateSaveMail(e);
       _gateMsg('正在登录…');
       var c=_sbC();if(!c){_gateMsg('云端未就绪，请刷新重试');return;}
       c.auth.signInWithPassword({email:e,password:p}).then(function(r){
-        if(r.error){_gateMsg('登录失败：'+(r.error.message||'请检查邮箱和密码'));return;}
+        if(r.error){_gateMsg('登录失败：'+_gateErr(r.error.message));return;}
         _gateMsg('登录成功，正在同步…');
         _sbSess=r.data.session;_gateSetLocal(false);_gateRefresh();
         return _sbSyncNow().then(function(){_sbSubscribe();_sbRender();if(CLOUD_ROLE==='supervisor')return _sbReadDispatch();else return _sbReadFeedback();}).then(function(){toast('已登录，云端已同步');});
-      }).catch(function(err){_gateMsg('登录失败：'+(err.message||'网络错误'));});
+      }).catch(function(err){_gateMsg('登录失败：'+_gateErr(err.message||'网络错误'));});
     };
     if(rg)rg.onclick=function(){
       var e=document.getElementById('gateEmail').value.trim(),p=document.getElementById('gatePass').value;
       if(!e||!p){_gateMsg('请填写邮箱和密码');return;}
       if(p.length<6){_gateMsg('密码至少 6 位');return;}
+      _gateSaveMail(e);
       _gateMsg('正在注册…');
       var c=_sbC();if(!c){_gateMsg('云端未就绪，请刷新重试');return;}
       c.auth.signUp({email:e,password:p}).then(function(r){
-        if(r.error){_gateMsg('注册失败：'+(r.error.message||'请稍后重试'));return;}
+        if(r.error){_gateMsg('注册失败：'+_gateErr(r.error.message));return;}
         if(r.data&&r.data.session){
           _gateMsg('注册成功，正在同步…');_sbSess=r.data.session;_gateSetLocal(false);_gateRefresh();
           return _sbSyncNow().then(function(){_sbSubscribe();_sbRender();}).then(function(){toast('注册成功，已登录');});
-        }else{_gateMsg('注册成功：请到邮箱点确认链接，再回来登录');}
-      }).catch(function(err){_gateMsg('注册失败：'+(err.message||'网络错误'));});
+        }else{_gateMsg('注册成功！请到邮箱点确认链接，再回来登录。若没收到邮件，检查垃圾箱或稍后重试');}
+      }).catch(function(err){_gateMsg('注册失败：'+_gateErr(err.message||'网络错误'));});
     };
     if(lo)lo.onclick=function(){_gateSetLocal(true);_gateRefresh();toast('已进入本机体验模式');};
     // 门禁输入框回车 = 登录
     var pe=document.getElementById('gatePass');if(pe)pe.onkeydown=function(ev){if(ev.key==='Enter'&&li)li.click();};
+    // 记住邮箱：登录/注册时保存
+    if(li)li._saveMail=function(){var e=document.getElementById('gateEmail');if(e)_gateSaveMail(e.value.trim());};
+    // session 过期/退出：任意 auth 事件都刷新门禁状态
+    try{var cc=_sbC();if(cc&&cc.auth&&cc.auth.onAuthStateChange){cc.auth.onAuthStateChange(function(ev,sess){
+      if(ev==='SIGNED_OUT'){_sbSess=null;_gateRefresh();}
+      else if(ev==='SIGNED_IN'&&sess){_sbSess=sess;_gateRefresh();}
+      else if(ev==='TOKEN_REFRESHED'&&sess){_sbSess=sess;}
+    });}}catch(e){}
   }
   _gateBind();
+  _gateLoadMail();
   _gateRefresh();
   document.querySelectorAll('.side nav a').forEach(function(a){
     a.addEventListener('click',function(){
