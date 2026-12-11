@@ -46,6 +46,9 @@
 .gate-msg{font-size:11.5px;color:var(--red-lit);min-height:17px;margin-top:8px;line-height:1.5}
 .gate-local{display:block;width:100%;margin-top:14px;padding-top:14px;border:none;border-top:1px solid var(--line);background:none;color:var(--text-3);font-family:var(--mono);font-size:11px;cursor:pointer;letter-spacing:.03em}
 .gate-local:hover{color:var(--gold)}
+.gate-forgot{display:block;width:100%;margin-top:2px;padding:0;border:none;background:none;color:var(--gold);font-family:var(--sans);font-size:11.5px;cursor:pointer;text-align:center}
+.gate-forgot:hover{text-decoration:underline}
+.gate-note{font-size:10.5px;color:var(--text-3);line-height:1.6;text-align:center;margin-top:10px}
 .gate-remember{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);cursor:pointer;font-family:var(--sans)}
 .gate-remember input{width:auto;accent-color:var(--gold);cursor:pointer}
 .gate-btnbusy{opacity:.6;pointer-events:none}
@@ -483,9 +486,10 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     </div>
     <div class="gate-btns">
       <button class="btn solid" id="gateLogin" type="button">登录</button>
-      <button class="btn" id="gateReg" type="button">注册</button>
     </div>
     <div class="gate-msg" id="gateMsg"></div>
+    <button class="gate-forgot" id="gateForgot" type="button">忘记密码？发送重置邮件</button>
+    <div class="gate-note">账号由管理员统一开通；如需新增账号，请联系管理员。</div>
     <button class="gate-local" id="gateLocal" type="button">本机体验 · 暂不登录（数据仅存本机）›</button>
   </div>
 </div>
@@ -1021,11 +1025,9 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
       host.innerHTML='<div class="jyc-head">☁ 云端同步 <span class="jyc-off">未登录</span></div>'
         +'<input class="jyc-in" id="jyc-email" type="email" placeholder="邮箱" autocomplete="username">'
         +'<input class="jyc-in" id="jyc-pass" type="password" placeholder="密码" autocomplete="current-password">'
-        +'<div class="jyc-row"><button class="btn sm solid" id="jyc-login" type="button">登录</button>'
-        +'<button class="btn sm ghost" id="jyc-reg" type="button">注册</button></div>'
+        +'<div class="jyc-row"><button class="btn sm solid" id="jyc-login" type="button">登录</button></div>'
         +'<div class="jyc-tip">'+(CLOUD_ROLE==='manager'?'登录后可跨设备同步，并向主管云端下发 / 收反馈。':'登录后可跨设备同步，并收经理下发 / 云端回传反馈。')+'不登录则完全本地、不上传。</div>';
       document.getElementById('jyc-login').onclick=function(){var e=document.getElementById('jyc-email').value.trim(),p=document.getElementById('jyc-pass').value;if(e&&p)_sbSignIn(e,p);};
-      document.getElementById('jyc-reg').onclick=function(){var e=document.getElementById('jyc-email').value.trim(),p=document.getElementById('jyc-pass').value;if(e&&p)_sbSignUp(e,p);};
       return;
     }
     var roleTxt=CLOUD_ROLE==='manager'?'经理':'主管';
@@ -2057,7 +2059,7 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
     }catch(e2){}
   }
   function _gateBind(){
-    var li=document.getElementById('gateLogin'),rg=document.getElementById('gateReg'),lo=document.getElementById('gateLocal');
+    var li=document.getElementById('gateLogin'),lo=document.getElementById('gateLocal'),fp=document.getElementById('gateForgot');
     if(li)li.onclick=function(){
       var e=document.getElementById('gateEmail').value.trim(),p=document.getElementById('gatePass').value;
       if(!e||!p){_gateMsg('请填写邮箱和密码');return;}
@@ -2071,26 +2073,23 @@ footer .cul-foot{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line
         return _sbSyncNow().then(function(){_sbSubscribe();_sbRender();if(CLOUD_ROLE==='supervisor')return _sbReadDispatch();else return _sbReadFeedback();}).then(function(){toast('已登录，云端已同步');});
       }).catch(function(err){_gateMsg('登录失败：'+_gateErr(err.message||'网络错误'));});
     };
-    if(rg)rg.onclick=function(){
-      var e=document.getElementById('gateEmail').value.trim(),p=document.getElementById('gatePass').value;
-      if(!e||!p){_gateMsg('请填写邮箱和密码');return;}
-      if(p.length<6){_gateMsg('密码至少 6 位');return;}
-      _gateSaveMail(e);
-      _gateMsg('正在注册…');
-      var c=_sbC();if(!c){_gateMsg('云端未就绪，请刷新重试');return;}
-      c.auth.signUp({email:e,password:p}).then(function(r){
-        if(r.error){_gateMsg('注册失败：'+_gateErr(r.error.message));return;}
-        if(r.data&&r.data.session){
-          _gateMsg('注册成功，正在同步…');_sbSess=r.data.session;_gateSetLocal(false);_gateRefresh();
-          return _sbSyncNow().then(function(){_sbSubscribe();_sbRender();}).then(function(){toast('注册成功，已登录');});
-        }else{_gateMsg('注册成功！请到邮箱点确认链接，再回来登录。若没收到邮件，检查垃圾箱或稍后重试');}
-      }).catch(function(err){_gateMsg('注册失败：'+_gateErr(err.message||'网络错误'));});
-    };
     if(lo)lo.onclick=function(){_gateSetLocal(true);_gateRefresh();toast('已进入本机体验模式');};
     // 门禁输入框回车 = 登录
     var pe=document.getElementById('gatePass');if(pe)pe.onkeydown=function(ev){if(ev.key==='Enter'&&li)li.click();};
     // 记住邮箱：登录/注册时保存
     if(li)li._saveMail=function(){var e=document.getElementById('gateEmail');if(e)_gateSaveMail(e.value.trim());};
+    // 忘记密码：通过 Supabase 发送重置邮件
+    if(fp)fp.onclick=function(){
+      var e=document.getElementById('gateEmail').value.trim();
+      if(!e){_gateMsg('请先填写邮箱，再点忘记密码');return;}
+      _gateMsg('正在发送重置邮件…');fp.disabled=true;
+      var c=_sbC();if(!c){_gateMsg('云端未就绪，请刷新重试');fp.disabled=false;return;}
+      c.auth.resetPasswordForEmail(e).then(function(r){
+        fp.disabled=false;
+        if(r.error){_gateMsg('发送失败：'+_gateErr(r.error.message));return;}
+        _gateMsg('重置邮件已发送，请到邮箱点链接设置新密码，再回来登录');
+      }).catch(function(err){fp.disabled=false;_gateMsg('发送失败：'+_gateErr(err.message||'网络错误'));});
+    };
     // session 过期/退出：任意 auth 事件都刷新门禁状态
     try{var cc=_sbC();if(cc&&cc.auth&&cc.auth.onAuthStateChange){cc.auth.onAuthStateChange(function(ev,sess){
       if(ev==='SIGNED_OUT'){_sbSess=null;_gateRefresh();}
